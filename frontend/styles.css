@@ -1,0 +1,437 @@
+/* ==========================================================================
+   PROTEONIQ - Modern Gen-Z Bioinformatics Theme (Plus Jakarta Sans & Outfit)
+   Color Palette: Deep Obsidian (#090D16), Electric Blue (#38BDF8), Indigo (#818CF8), Violet (#C084FC), Mint (#34D399)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+/* --- Root Variables --- */
+:root {
+  --bg-dark: #090D16;
+  --bg-card: rgba(15, 23, 42, 0.7);
+  --bg-card-hover: rgba(30, 41, 59, 0.85);
+  --border-glass: rgba(255, 255, 255, 0.08);
+  --border-glow: rgba(56, 189, 248, 0.3);
+  
+  --accent-cyan: #38BDF8;
+  --accent-indigo: #818CF8;
+  --accent-purple: #C084FC;
+  --accent-mint: #34D399;
+  --accent-rose: #FB7185;
+  --accent-amber: #FBBF24;
+  
+  --text-main: #F8FAFC;
+  --text-muted: #94A3B8;
+  --text-dim: #64748B;
+  
+  --gradient-hero: linear-gradient(135deg, #38BDF8 0%, #818CF8 50%, #C084FC 100%);
+  --gradient-glow: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(192, 132, 252, 0.12));
+  --gradient-card: linear-gradient(145deg, rgba(15, 23, 42, 0.8) 0%, rgba(9, 13, 22, 0.9) 100%);
+  
+  --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Outfit', sans-serif;
+  --font-code: 'Space Grotesk', monospace;
+  
+  --shadow-glass: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  --radius-xl: 20px;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+}
+
+/* --- Global Reset & Streamlit Override --- */
+.stApp {
+  background-color: var(--bg-dark) !important;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(129, 140, 248, 0.1) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(56, 189, 248, 0.1) 0px, transparent 50%),
+    radial-gradient(at 50% 100%, rgba(192, 132, 252, 0.08) 0px, transparent 50%) !important;
+  font-family: var(--font-main) !important;
+  color: var(--text-main) !important;
+}
+
+/* Make sure Streamlit Main Body Content is 100% Visible & Front-and-Center */
+.stApp > header {
+  background: transparent !important;
+  backdrop-filter: blur(12px);
+}
+
+.main .block-container {
+  padding-top: 2rem !important;
+  padding-bottom: 3rem !important;
+  max-width: 1250px !important;
+  position: relative !index: 2 !important;
+}
+
+/* --- Horizontal Continuous ATGC DNA Strips Background --- */
+.dna-horizontal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.50; /* Higher vibrant opacity for maximum visibility */
+  font-family: var(--font-code);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 8px;
+  overflow: hidden;
+  user-select: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+}
+
+.dna-h-row {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  animation: dna-h-scroll 22s linear infinite;
+  width: 200vw;
+}
+
+.dna-h-row:nth-child(even) {
+  animation-direction: reverse;
+  animation-duration: 28s;
+}
+
+.dna-h-row:nth-child(3n) {
+  animation-duration: 24s;
+  animation-delay: -5s;
+}
+
+/* Base Color Accents */
+.base-a { color: #00F2FE; text-shadow: 0 0 12px rgba(0, 242, 254, 0.75); margin: 0 5px; vertical-align: middle; }
+.base-t { color: #C084FC; text-shadow: 0 0 12px rgba(192, 132, 252, 0.75); margin: 0 5px; vertical-align: middle; }
+.base-g { color: #34D399; text-shadow: 0 0 12px rgba(52, 211, 153, 0.75); margin: 0 5px; vertical-align: middle; }
+.base-c { color: #FBBF24; text-shadow: 0 0 12px rgba(251, 191, 36, 0.75); margin: 0 5px; vertical-align: middle; }
+
+@keyframes dna-h-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.dna-strip:nth-child(5) { animation-duration: 20s; animation-delay: -12s; }
+
+/* Hide default Streamlit footer & menu */
+footer { visibility: hidden !important; }
+#MainMenu { visibility: hidden !important; }
+
+/* Scrollbar customization */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-cyan);
+}
+
+/* --- Sidebar Styling --- */
+section[data-testid="stSidebar"] {
+  background: rgba(11, 15, 25, 0.85) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border-right: 1px solid var(--border-glass) !important;
+  z-index: 10 !important;
+}
+
+section[data-testid="stSidebar"] .block-container {
+  padding-top: 1.5rem !important;
+  padding-bottom: 2rem !important;
+}
+
+div[data-testid="stSidebar"] div[role="radiogroup"] {
+  gap: 6px !important;
+}
+
+div[data-testid="stSidebar"] div[role="radiogroup"] label {
+  background: rgba(255, 255, 255, 0.02) !important;
+  border: 1px solid rgba(255, 255, 255, 0.04) !important;
+  border-radius: var(--radius-md) !important;
+  padding: 10px 14px !important;
+  color: var(--text-muted) !important;
+  font-weight: 500 !important;
+  font-size: 0.9rem !important;
+  transition: all 0.2s ease !important;
+  cursor: pointer !important;
+}
+
+div[data-testid="stSidebar"] div[role="radiogroup"] label:hover {
+  background: rgba(56, 189, 248, 0.08) !important;
+  border-color: var(--border-glow) !important;
+  color: var(--text-main) !important;
+  transform: translateX(3px) !important;
+}
+
+div[data-testid="stSidebar"] div[role="radiogroup"] label[aria-checked="true"] {
+  background: var(--gradient-glow) !important;
+  border: 1px solid var(--accent-cyan) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 15px rgba(56, 189, 248, 0.2) !important;
+  font-weight: 600 !important;
+}
+
+/* --- Gen-Z Cards & Glass Panels --- */
+.glass-card {
+  background: var(--gradient-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-glass);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.glass-card:hover {
+  border-color: rgba(56, 189, 248, 0.3);
+  box-shadow: 0 15px 35px -10px rgba(56, 189, 248, 0.15);
+  transform: translateY(-2px);
+}
+
+.glass-metric {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  text-align: center;
+}
+
+.glass-metric-val {
+  font-size: 1.8rem;
+  font-weight: 800;
+  font-family: var(--font-heading);
+  background: var(--gradient-hero);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.glass-metric-lbl {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+/* --- Typography --- */
+h1, h2, h3, h4 {
+  font-family: var(--font-heading) !important;
+  letter-spacing: -0.02em !important;
+}
+
+.gradient-title {
+  background: var(--gradient-hero);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800 !important;
+  font-family: var(--font-heading) !important;
+}
+
+/* --- Pills & Badges --- */
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-right: 8px;
+  margin-bottom: 6px;
+  font-family: var(--font-code);
+}
+
+.badge-blue {
+  background: rgba(56, 189, 248, 0.12);
+  color: var(--accent-cyan);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.badge-purple {
+  background: rgba(192, 132, 252, 0.12);
+  color: var(--accent-purple);
+  border: 1px solid rgba(192, 132, 252, 0.3);
+}
+
+.badge-cyan {
+  background: rgba(52, 211, 153, 0.12);
+  color: var(--accent-mint);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+}
+
+.badge-warning {
+  background: rgba(251, 191, 36, 0.12);
+  color: var(--accent-amber);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+.badge-danger {
+  background: rgba(251, 113, 133, 0.12);
+  color: var(--accent-rose);
+  border: 1px solid rgba(251, 113, 133, 0.3);
+}
+
+/* --- Clinical Disclaimer Banner --- */
+.disclaimer-box {
+  background: rgba(251, 191, 36, 0.06);
+  border: 1px solid rgba(251, 191, 36, 0.25);
+  border-left: 4px solid var(--accent-amber);
+  border-radius: var(--radius-lg);
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  font-size: 0.88rem;
+  color: #FDE68A;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+/* --- Streamlit Buttons --- */
+.stButton > button {
+  background: var(--gradient-hero) !important;
+  color: #090D16 !important;
+  font-weight: 700 !important;
+  border: none !important;
+  border-radius: 9999px !important;
+  padding: 10px 24px !important;
+  transition: all 0.2s ease !important;
+  box-shadow: 0 4px 15px rgba(56, 189, 248, 0.25) !important;
+  font-family: var(--font-main) !important;
+}
+
+.stButton > button:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 25px rgba(56, 189, 248, 0.4) !important;
+  color: #090D16 !important;
+}
+
+/* --- Form Controls --- */
+.stTextInput > div > div > input,
+.stSelectbox > div > div > div,
+.stTextArea > div > div > textarea {
+  background: rgba(15, 23, 42, 0.8) !important;
+  border: 1px solid var(--border-glass) !important;
+  border-radius: var(--radius-md) !important;
+  color: var(--text-main) !important;
+  font-family: var(--font-main) !important;
+}
+
+.stTextInput > div > div > input:focus,
+.stSelectbox > div > div > div:focus,
+.stTextArea > div > div > textarea:focus {
+  border-color: var(--accent-cyan) !important;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.3) !important;
+}
+
+/* --- Tabs Styling --- */
+.stTabs [data-baseweb="tab-list"] {
+  gap: 6px !important;
+  background: rgba(15, 23, 42, 0.5) !important;
+  padding: 6px !important;
+  border-radius: 9999px !important;
+  border: 1px solid var(--border-glass) !important;
+}
+
+.stTabs [data-baseweb="tab"] {
+  border-radius: 9999px !important;
+  color: var(--text-muted) !important;
+  font-weight: 500 !important;
+  font-family: var(--font-heading) !important;
+}
+
+.stTabs [aria-selected="true"] {
+  background: var(--gradient-glow) !important;
+  border: 1px solid var(--accent-cyan) !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+
+/* --- Biotx.ai & Pixl.bio Inspired Terminal & Component Styling --- */
+.terminal-window {
+  background: #030712;
+  border: 1px solid rgba(0, 242, 254, 0.25);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  font-family: var(--font-code);
+  color: #00F2FE;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), inset 0 0 15px rgba(0, 242, 254, 0.05);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.terminal-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.term-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.term-dot-red { background: #FF5F56; }
+.term-dot-yellow { background: #FFBD2E; }
+.term-dot-green { background: #27C93F; }
+
+.term-title {
+  font-size: 0.76rem;
+  color: #64748B;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  margin-left: auto;
+}
+
+.bio-card {
+  background: rgba(11, 15, 25, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 20px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bio-card:hover {
+  border-color: rgba(0, 242, 254, 0.4);
+  box-shadow: 0 12px 30px rgba(0, 242, 254, 0.12);
+  transform: translateY(-3px);
+}
+
+.pulse-indicator {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34D399;
+  box-shadow: 0 0 10px #34D399;
+  margin-right: 6px;
+  animation: pulse-glow 2s infinite;
+}
+
+@keyframes pulse-glow {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+}

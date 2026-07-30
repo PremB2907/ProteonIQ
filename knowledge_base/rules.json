@@ -1,0 +1,158 @@
+{
+  "version": "1.0.0",
+  "domain": "Protein Clinical Intelligence",
+  "rules": [
+    {
+      "rule_id": "RULE_TP53_LOF",
+      "name": "TP53 Loss of Function Cancer Susceptibility",
+      "category": "Oncology",
+      "conditions": [
+        {"attribute": "protein_symbol", "operator": "==", "value": "TP53"},
+        {"attribute": "functional_state", "operator": "==", "value": "Loss of Function"}
+      ],
+      "conclusions": [
+        {"attribute": "disease_association", "value": "Li-Fraumeni Syndrome & Broad Tumorigenesis"},
+        {"attribute": "disease_mechanism", "value": "Loss of G1/S DNA damage checkpoint allows damaged genome propagation."},
+        {"attribute": "severity", "value": "Critical"},
+        {"attribute": "suggested_tests", "value": ["Germline TP53 Gene Sequencing", "Whole-Body MRI Screening", "Circulating Tumor DNA (ctDNA) Panel"]},
+        {"attribute": "prognosis_insight", "value": "High lifetime risk (>90%) of early-onset malignancies (sarcoma, breast, brain, adrenocortical)."},
+        {"attribute": "evidence_level", "value": "Level 1A (Established Consensus)"}
+      ],
+      "explanation": "TP53 encodes Cellular Tumor Antigen p53 ('Guardian of the Genome'). Loss-of-function mutations impair transcriptional activation of p21/CDKN1A and BAX, preventing cell cycle arrest and apoptosis following DNA double-strand breaks.",
+      "pmids": ["29979965", "30867590"]
+    },
+    {
+      "rule_id": "RULE_CFTR_F508DEL",
+      "name": "CFTR F508del Misfolding & Ion Transport Defect",
+      "category": "Genetic Disorders",
+      "conditions": [
+        {"attribute": "protein_symbol", "operator": "==", "value": "CFTR"},
+        {"attribute": "mutation_type", "operator": "==", "value": "F508del"}
+      ],
+      "conclusions": [
+        {"attribute": "disease_association", "value": "Cystic Fibrosis (Autosomal Recessive)"},
+        {"attribute": "disease_mechanism", "value": "Deletion of Phenylalanine 508 causes ER quality control degradation of CFTR chloride channel."},
+        {"attribute": "severity", "value": "High"},
+        {"attribute": "suggested_tests", "value": ["Sweat Chloride Quantitation (>60 mEq/L)", "CFTR Variant Targeted Panel", "Nasal Potential Difference (NPD)"]},
+        {"attribute": "prognosis_insight", "value": "Decline in FEV1 pulmonary capacity, pancreatic exocrine insufficiency, and chronic Pseudomonas colonization."},
+        {"attribute": "evidence_level", "value": "Level 1A (Clinical Standard)"}
+      ],
+      "explanation": "CFTR F508del destabilizes the nucleotide-binding domain 1 (NBD1), triggering premature endoplasmic reticulum-associated degradation (ERAD) and severe loss of epithelial apical chloride conductance.",
+      "pmids": ["31697801", "23832044"]
+    },
+    {
+      "rule_id": "RULE_BRCA1_TRUNC",
+      "name": "BRCA1 Truncating Mutation & Homologous Recombination Deficiency",
+      "category": "Oncology",
+      "conditions": [
+        {"attribute": "protein_symbol", "operator": "==", "value": "BRCA1"},
+        {"attribute": "functional_state", "operator": "==", "value": "Homologous Recombination Deficiency"}
+      ],
+      "conclusions": [
+        {"attribute": "disease_association", "value": "Hereditary Breast and Ovarian Cancer (HBOC) Syndrome"},
+        {"attribute": "disease_mechanism", "value": "Inability to repair DNA double-strand breaks via error-free HRR pathway leads to PARP inhibitor sensitivity."},
+        {"attribute": "severity", "value": "High"},
+        {"attribute": "suggested_tests", "value": ["BRCA1/2 Germline Sequencing", "Genomic Instability Score (GIS)", "CA-125 Tumor Marker & Transvaginal Ultrasound"]},
+        {"attribute": "prognosis_insight", "value": "Elevated lifetime risk of high-grade serous ovarian carcinoma (40-60%) and invasive ductal breast carcinoma (60-80%)."},
+        {"attribute": "evidence_level", "value": "Level 1A (NCCN Guidelines)"}
+      ],
+      "explanation": "BRCA1 forms a complex with BARD1 and RAD51 to coordinate double-strand break repair. Defective BRCA1 shifts DNA repair to error-prone Non-Homologous End Joining (NHEJ).",
+      "pmids": ["29748508", "30521870"]
+    },
+    {
+      "rule_id": "RULE_EGFR_L858R",
+      "name": "EGFR L858R Kinase Activation & TKI Sensitivity",
+      "category": "Oncology",
+      "conditions": [
+        {"attribute": "protein_symbol", "operator": "==", "value": "EGFR"},
+        {"attribute": "mutation_type", "operator": "==", "value": "L858R"}
+      ],
+      "conclusions": [
+        {"attribute": "disease_association", "value": "Non-Small Cell Lung Cancer (NSCLC) Adenocarcinoma"},
+        {"attribute": "disease_mechanism", "value": "Constitutive autophosphorylation of tyrosine kinase domain activates downstream MAPK/ERK and PI3K/AKT proliferation cascades."},
+        {"attribute": "severity", "value": "High"},
+        {"attribute": "suggested_tests", "value": ["EGFR Exon 21 Mutation PCR/NGS", "Liquid Biopsy ctDNA EGFR Assay", "Chest High-Resolution CT Scan"]},
+        {"attribute": "prognosis_insight", "value": "Favorable response to 3rd generation EGFR Tyrosine Kinase Inhibitors (Osimertinib)."},
+        {"attribute": "evidence_level", "value": "Level 1A (FDA Diagnostic Marker)"}
+      ],
+      "explanation": "L858R substitution in Exon 21 disrupts the hydrophobic latch of the EGFR kinase domain, forcing the receptor into an active monomeric conformation independent of EGF ligand binding.",
+      "pmids": ["29136421", "24688008"]
+    },
+    {
+      "rule_id": "RULE_ACE2_SARS",
+      "name": "ACE2 Receptor Spike Protein Binding",
+      "category": "Infectious Pathophysiology",
+      "conditions": [
+        {"attribute": "protein_symbol", "operator": "==", "value": "ACE2"},
+        {"attribute": "pathogen_interaction", "operator": "==", "value": "SARS-CoV-2 Spike RBD"}
+      ],
+      "conclusions": [
+        {"attribute": "disease_association", "value": "COVID-19 Respiratory System & Endothelial Pathophysiology"},
+        {"attribute": "disease_mechanism", "value": "Viral entry via ACE2 downregulation shifts Angiotensin II balance toward pro-inflammatory Ang II/AT1R signaling."},
+        {"attribute": "severity", "value": "Moderate to High"},
+        {"attribute": "suggested_tests", "value": ["RT-PCR SARS-CoV-2 Detection", "Serum Inflammatory Markers (CRP, D-Dimer, IL-6)", "Troponin & Cardiac Biomarkers"]},
+        {"attribute": "prognosis_insight", "value": "Risk of acute lung injury (ARDS), microvascular thrombosis, and systemic hyperinflammation."},
+        {"attribute": "evidence_level", "value": "Level 1A (Global Consensus)"}
+      ],
+      "explanation": "ACE2 normally cleaves Angiotensin II into protective Angiotensin-(1-7). Spike protein engagement triggers TMPRSS2 priming and ACE2 internalization, compounding vasoconstriction and vascular leakage.",
+      "pmids": ["32142651", "32225176"]
+    },
+    {
+      "rule_id": "RULE_INS_DEFICIT",
+      "name": "Preproinsulin Processing Defect & Metabolic Dysregulation",
+      "category": "Endocrinology",
+      "conditions": [
+        {"attribute": "protein_symbol", "operator": "==", "value": "INS"},
+        {"attribute": "functional_state", "operator": "==", "value": "Insulin Deficiency"}
+      ],
+      "conclusions": [
+        {"attribute": "disease_association", "value": "Type 1 Diabetes Mellitus / Severe Insulin Penia"},
+        {"attribute": "disease_mechanism", "value": "Autoimmune destruction of pancreatic beta cells or proinsulin cleaving enzyme mutations eliminates GLUT4 membrane translocation."},
+        {"attribute": "severity", "value": "High"},
+        {"attribute": "suggested_tests", "value": ["Fasting Plasma Glucose & HbA1c", "Serum C-Peptide Level", "Anti-GAD65 and IA-2 Autoantibodies"]},
+        {"attribute": "prognosis_insight", "value": "Requires exogenous basal-bolus insulin substitution to prevent Diabetic Ketoacidosis (DKA)."},
+        {"attribute": "evidence_level", "value": "Level 1A (ADA Guidelines)"}
+      ],
+      "explanation": "Insulin signaling through IR/IRS-1/PI3K/Akt pathway drives cellular glucose uptake in skeletal muscle and adipose tissue. Deficiency triggers unchecked gluconeogenesis and lipolysis.",
+      "pmids": ["30139778", "27028962"]
+    },
+    {
+      "rule_id": "RULE_APP_AMYLOID",
+      "name": "APP Amyloidogenic Cleavage & Neurofibrillary Degeneration",
+      "category": "Neurodegenerative",
+      "conditions": [
+        {"attribute": "protein_symbol", "operator": "==", "value": "APP"},
+        {"attribute": "cleavage_pathway", "operator": "==", "value": "Beta-Gamma Secretase"}
+      ],
+      "conclusions": [
+        {"attribute": "disease_association", "value": "Alzheimer's Disease (Early / Late Onset)"},
+        {"attribute": "disease_mechanism", "value": "Proteolytic cleavage by BACE1 and gamma-secretase generates neurotoxic Abeta-42 oligomers and amyloid plaques."},
+        {"attribute": "severity", "value": "High"},
+        {"attribute": "suggested_tests", "value": ["CSF Amyloid Beta 42/40 Ratio & Phospho-Tau 181", "Amyloid PET Brain Scan", "APOE Genotyping"]},
+        {"attribute": "prognosis_insight", "value": "Progressive synaptic deterioration, hippocampal atrophy, and cognitive/executive dysfunction."},
+        {"attribute": "evidence_level", "value": "Level 1A (NIA-AA Criteria)"}
+      ],
+      "explanation": "Amyloid Precursor Protein (APP) processing shifts from non-amyloidogenic alpha-secretase pathway to sequential BACE1/presenilin cleavage, liberating hydrophobic Abeta-42 peptides that aggregate into cytotoxic plaques.",
+      "pmids": ["30673476", "29254823"]
+    },
+    {
+      "rule_id": "RULE_TNF_INFLAM",
+      "name": "TNF-alpha Overexpression & Systemic Autoimmune Cascade",
+      "category": "Immunology",
+      "conditions": [
+        {"attribute": "protein_symbol", "operator": "==", "value": "TNF"},
+        {"attribute": "expression_level", "operator": "==", "value": "Hyper-Elevated"}
+      ],
+      "conclusions": [
+        {"attribute": "disease_association", "value": "Rheumatoid Arthritis & Inflammatory Bowel Disease (IBD)"},
+        {"attribute": "disease_mechanism", "value": "Trimerization with TNFR1 drives NF-kB nuclear translocation, inducing IL-6, IL-1beta, and MMP matrix degradation."},
+        {"attribute": "severity", "value": "Moderate to High"},
+        {"attribute": "suggested_tests", "value": ["Serum TNF-alpha ELISA", "High-Sensitivity CRP & Erythrocyte Sedimentation Rate (ESR)", "Rheumatoid Factor & Anti-CCP Antibodies"]},
+        {"attribute": "prognosis_insight", "value": "Joint space narrowing, pannus formation, mucosal ulceration; responsive to anti-TNF biologics (Adalimumab, Infliximab)."},
+        {"attribute": "evidence_level", "value": "Level 1A (ACR/EULAR Consensus)"}
+      ],
+      "explanation": "Tumor Necrosis Factor (TNF) acts as a master pro-inflammatory cytokine. Overproduction drives persistent leukocyte recruitment, synovial fibroblast activation, and osteoclast-mediated bone erosion.",
+      "pmids": ["30224647", "28345700"]
+    }
+  ]
+}

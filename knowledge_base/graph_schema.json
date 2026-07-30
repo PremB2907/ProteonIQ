@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "node_types": {
+    "Protein": {
+      "color": "#00F2FE",
+      "shape": "ellipse",
+      "icon": "dna"
+    },
+    "Gene": {
+      "color": "#4FACFE",
+      "shape": "box",
+      "icon": "bi-dna"
+    },
+    "Function": {
+      "color": "#38EF7D",
+      "shape": "dot",
+      "icon": "gear"
+    },
+    "Disease": {
+      "color": "#FF4B4B",
+      "shape": "diamond",
+      "icon": "activity"
+    },
+    "Symptom": {
+      "color": "#FF9F43",
+      "shape": "triangle",
+      "icon": "exclamation-triangle"
+    },
+    "Test": {
+      "color": "#9D50BB",
+      "shape": "star",
+      "icon": "clipboard-check"
+    },
+    "Treatment": {
+      "color": "#11998E",
+      "shape": "hexagon",
+      "icon": "capsule"
+    },
+    "Reference": {
+      "color": "#A8C0FF",
+      "shape": "square",
+      "icon": "book"
+    }
+  },
+  "edge_relations": [
+    {"from": "Protein", "relation": "ENCODED_BY", "to": "Gene"},
+    {"from": "Protein", "relation": "PERFORMS_FUNCTION", "to": "Function"},
+    {"from": "Protein", "relation": "ASSOCIATED_WITH", "to": "Disease"},
+    {"from": "Disease", "relation": "MANIFESTS_SYMPTOM", "to": "Symptom"},
+    {"from": "Disease", "relation": "EVALUATED_BY", "to": "Test"},
+    {"from": "Disease", "relation": "MANAGED_BY", "to": "Treatment"},
+    {"from": "Disease", "relation": "EVIDENCED_BY", "to": "Reference"}
+  ]
+}
