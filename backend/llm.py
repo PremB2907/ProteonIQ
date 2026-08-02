@@ -16,6 +16,20 @@ except ImportError:
     HAS_GENAI_LIB = False
 
 
+from pathlib import Path
+
+ENV_PATH = Path(__file__).parent.parent / ".env"
+if ENV_PATH.exists():
+    try:
+        with open(ENV_PATH, "r", encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if line and not line.startswith("#") and "=" in line:
+                    k, v = line.split("=", 1)
+                    os.environ.setdefault(k.strip(), v.strip().strip("'\""))
+    except Exception as e:
+        print(f"[LLMClient] Note: Could not load .env file: {e}")
+
 PERSONA_PROMPTS = {
     "Beginner": """
 You are an enthusiastic science communicator. Explain the given protein, its structure, and biological function using simple terms, relatable everyday analogies, and clear concepts suitable for a high school student or curious beginner. Avoid overly complex jargon.
