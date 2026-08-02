@@ -42,7 +42,7 @@ def render_protein_analysis_page() -> None:
         )
 
     with search_col2:
-        search_button = st.button("🔍 Search", use_container_width="stretch")
+        search_button = st.button("🔍 Search", width="stretch")
 
     # Execute Search
     target_query = query_input.strip() if query_input else current_target
@@ -121,7 +121,7 @@ def render_protein_analysis_page() -> None:
             """,
             unsafe_allow_html=True,
         )
-        st.plotly_chart(render_plddt_gauge(mean_score), use_container_width="stretch")
+        st.plotly_chart(render_plddt_gauge(mean_score), width="stretch")
 
         m_col1, m_col2 = st.columns(2)
         with m_col1:
@@ -150,7 +150,7 @@ def render_protein_analysis_page() -> None:
     st.markdown("<br/>", unsafe_allow_html=True)
     st.plotly_chart(
         render_plddt_chart(profile.plddt_scores, symbol=profile.symbol),
-        use_container_width="stretch",
+        width="stretch",
     )
 
     # --- 3D Structure & Sequence Tabs ---
@@ -181,7 +181,7 @@ def render_protein_analysis_page() -> None:
 
     with tab_aa:
         st.plotly_chart(
-            render_amino_acid_bar(profile.sequence), use_container_width="stretch"
+            render_amino_acid_bar(profile.sequence), width="stretch"
         )
 
     # --- Data Export & Download Actions ---
@@ -203,7 +203,7 @@ def render_protein_analysis_page() -> None:
             data=json_data,
             file_name=f"{profile.symbol}_proteoniq_profile.json",
             mime="application/json",
-            use_container_width="stretch",
+            width="stretch",
         )
 
     with down_col2:
@@ -212,12 +212,12 @@ def render_protein_analysis_page() -> None:
             data=obj_mesh_data,
             file_name=f"{profile.symbol}_spatial_3d_mesh.obj",
             mime="text/plain",
-            use_container_width="stretch",
+            width="stretch",
         )
 
     with down_col3:
         st.link_button(
             label="🌐 Download AlphaFold PDB File",
             url=profile.pdb_url or f"https://alphafold.ebi.ac.uk/entry/{profile.uniprot_id}",
-            use_container_width="stretch",
+            width="stretch",
         )
