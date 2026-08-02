@@ -65,7 +65,7 @@ def render_reports_page() -> None:
 
     st.markdown("<br/>", unsafe_allow_html=True)
 
-    if st.button("🚀 Generate PDF Clinical Report", use_container_width=True):
+    if st.button("🚀 Generate PDF Clinical Report", use_container_width="stretch"):
         with st.spinner(f"Compiling PDF report for {target_protein}..."):
             profile = search_coordinator.search(target_protein)
 
@@ -101,5 +101,5 @@ def render_reports_page() -> None:
             data=pdf_bytes,
             file_name=f"{target_protein}_ProteonIQ_Report.pdf",
             mime="application/pdf",
-            use_container_width=True,
+            use_container_width="stretch",
         )

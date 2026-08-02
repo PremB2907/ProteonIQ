@@ -94,7 +94,7 @@ def render_voice_assistant_page() -> None:
     </script>
     """
 
-    st.components.v1.html(voice_js_component, height=260)
+    st.html(voice_js_component, height=260)
 
     # Manual or preset question option
     user_query = st.text_input("Or Enter / Edit Voice Query Manually:", value=f"What are the primary pathogenic mutations and drug targets in {selected_protein}?", key="voice_query_input")
@@ -155,4 +155,4 @@ def render_voice_assistant_page() -> None:
                 }}
             </script>
             """
-            st.components.v1.html(tts_html, height=70)
+            st.html(tts_html, height=70)

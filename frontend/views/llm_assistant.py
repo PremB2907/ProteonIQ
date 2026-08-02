@@ -72,16 +72,16 @@ def render_llm_assistant_page() -> None:
     active_prompt = ""
 
     with chip_col1:
-        if st.button(f"🔍 Overview of {profile.symbol}", use_container_width=True):
+        if st.button(f"🔍 Overview of {profile.symbol}", use_container_width="stretch"):
             active_prompt = preset_q1
     with chip_col2:
-        if st.button(f"🧬 Disease Mutations", use_container_width=True):
+        if st.button(f"🧬 Disease Mutations", use_container_width="stretch"):
             active_prompt = preset_q2
     with chip_col3:
-        if st.button(f"🧊 3D Structure & pLDDT", use_container_width=True):
+        if st.button(f"🧊 3D Structure & pLDDT", use_container_width="stretch"):
             active_prompt = preset_q3
     with chip_col4:
-        if st.button(f"🧪 Diagnostic Tests", use_container_width=True):
+        if st.button(f"🧪 Diagnostic Tests", use_container_width="stretch"):
             active_prompt = preset_q4
 
     st.markdown("<br/>", unsafe_allow_html=True)
@@ -99,7 +99,7 @@ def render_llm_assistant_page() -> None:
         )
 
     with q_col2:
-        ask_btn = st.button("💬 Ask Agent", use_container_width=True)
+        ask_btn = st.button("💬 Ask Agent", use_container_width="stretch")
 
     # Process Dynamic Question Execution
     question_to_submit = custom_question.strip() if custom_question else active_prompt

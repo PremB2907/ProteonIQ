@@ -134,7 +134,7 @@ def render_comparison_page() -> None:
         height=380,
     )
 
-    st.plotly_chart(fig_radar, use_container_width=True)
+    st.plotly_chart(fig_radar, use_container_width="stretch")
 
     # --- Comprehensive Comparison Table ---
     st.markdown("<br/>", unsafe_allow_html=True)

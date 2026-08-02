@@ -98,7 +98,7 @@ def render_ai_reasoning_page() -> None:
                 )
 
             st.markdown("<br/>", unsafe_allow_html=True)
-            run_fc_btn = st.button("🚀 Execute Forward Chaining", use_container_width=True)
+            run_fc_btn = st.button("🚀 Execute Forward Chaining", use_container_width="stretch")
 
         with col_right:
             st.markdown("<h4 style='color: #F1F5F9;'>2. Inference Execution & Step Trace</h4>", unsafe_allow_html=True)
@@ -136,7 +136,7 @@ def render_ai_reasoning_page() -> None:
 
         # Visual Reasoning Graph
         st.markdown("<br/>", unsafe_allow_html=True)
-        st.plotly_chart(visual_reasoning_graph.build_trace_graph(traces), use_container_width=True)
+        st.plotly_chart(visual_reasoning_graph.build_trace_graph(traces), use_container_width="stretch")
 
         # Fired Rules Explanation Section
         if traces:
@@ -198,7 +198,7 @@ def render_ai_reasoning_page() -> None:
                 index=0,
             )
 
-            solve_btn = st.button("🎯 Prove Hypothesis", use_container_width=True)
+            solve_btn = st.button("🎯 Prove Hypothesis", use_container_width="stretch")
 
         with b_col2:
             st.markdown("<h4 style='color: #F1F5F9;'>Hypothesis Verification Trace</h4>", unsafe_allow_html=True)

@@ -63,12 +63,12 @@ def render_settings_page() -> None:
     col_c1, col_c2 = st.columns(2)
 
     with col_c1:
-        if st.button("🗑️ Clear Local SQLite Cache", use_container_width=True):
+        if st.button("🗑️ Clear Local SQLite Cache", use_container_width="stretch"):
             db.clear_cache()
             st.success("Local SQLite protein cache cleared!")
 
     with col_c2:
-        if st.button("🔄 Reload Knowledge Base Rules", use_container_width=True):
+        if st.button("🔄 Reload Knowledge Base Rules", use_container_width="stretch"):
             rule_base.load_rules()
             st.success(f"Rule Base reloaded! Total Rules: {len(rule_base.rules)}")
 

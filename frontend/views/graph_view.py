@@ -103,4 +103,4 @@ def render_graph_page() -> None:
 
     with graph_col:
         fig = knowledge_graph_builder.render_graph_plotly(G, selected_categories=selected_cats)
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, use_container_width="stretch")
