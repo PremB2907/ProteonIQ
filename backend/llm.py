@@ -1,23 +1,14 @@
 """
-ProteonIQ - Multi-Provider LLM Explanation Engine (Groq & Gemini Support)
-Supports Groq API (LLaMA-3) and Google Gemini API for persona-driven explainable AI.
+ProteonIQ - Groq LLaMA-3 Explanation Engine
+Dedicated Groq API integration (LLaMA-3.3 70B) for persona-driven explainable AI.
 """
 
 import os
+from pathlib import Path
 from typing import Dict, Any, Optional
 import requests
 
-try:
-    from google import genai
-    from google.genai import types
-
-    HAS_GENAI_LIB = True
-except ImportError:
-    HAS_GENAI_LIB = False
-
-
-from pathlib import Path
-
+# Automatically load environment variables from root .env file if available
 ENV_PATH = Path(__file__).parent.parent / ".env"
 if ENV_PATH.exists():
     try:
@@ -49,23 +40,14 @@ DEFAULT_GROQ_KEY = os.getenv("GROQ_API_KEY", "")
 
 
 class UnifiedLLMClient:
-    """Client for Groq LLaMA-3 and Google Gemini APIs providing persona-driven biological explanations."""
+    """Dedicated Groq LLaMA-3 API client providing persona-driven biological explanations."""
 
     def __init__(self, api_key: Optional[str] = None):
-        self.api_key = api_key or os.getenv("GROQ_API_KEY") or os.getenv("GEMINI_API_KEY") or DEFAULT_GROQ_KEY
-        self.gemini_client = None
-        self._init_gemini()
-
-    def _init_gemini(self) -> None:
-        if HAS_GENAI_LIB and self.api_key and not self.api_key.startswith("gsk_"):
-            try:
-                self.gemini_client = genai.Client(api_key=self.api_key)
-            except Exception as e:
-                print(f"[LLMClient] Gemini initialization note: {e}")
+        self.api_key = api_key or os.getenv("GROQ_API_KEY") or DEFAULT_GROQ_KEY
 
     def _query_groq(self, prompt: str, system_prompt: str = "") -> Optional[str]:
         """Queries Groq API via LLaMA 3.3 70B model."""
-        key_to_use = self.api_key if (self.api_key and self.api_key.startswith("gsk_")) else os.getenv("GROQ_API_KEY", "")
+        key_to_use = self.api_key if self.api_key else os.getenv("GROQ_API_KEY", "")
         if not key_to_use:
             return None
 
@@ -80,7 +62,6 @@ class UnifiedLLMClient:
             messages.append({"role": "system", "content": system_prompt})
         messages.append({"role": "user", "content": prompt})
 
-        # Models to try: llama-3.3-70b-versatile, llama3-70b-8192, llama3-8b-8192
         models_to_try = ["llama-3.3-70b-versatile", "llama3-70b-8192", "llama3-8b-8192"]
 
         for model in models_to_try:
@@ -113,30 +94,10 @@ Context Information:
 Task: Please provide a detailed explanation of this protein according to your assigned persona ({persona}).
 Make sure to explain ONLY facts derived from or consistent with the provided context. Do NOT speculate or make up unverified diagnostic claims.
 """
+        res = self._query_groq(prompt=user_prompt, system_prompt=system_prompt)
+        if res:
+            return res
 
-        # 1. Try Groq API (LLaMA-3)
-        if self.api_key.startswith("gsk_") or DEFAULT_GROQ_KEY:
-            res = self._query_groq(prompt=user_prompt, system_prompt=system_prompt)
-            if res:
-                return res
-
-        # 2. Try Gemini API
-        if self.gemini_client:
-            try:
-                response = self.gemini_client.models.generate_content(
-                    model="gemini-2.5-flash",
-                    contents=user_prompt,
-                    config=types.GenerateContentConfig(
-                        system_instruction=system_prompt,
-                        temperature=0.3,
-                    ),
-                )
-                if response and response.text:
-                    return response.text
-            except Exception as e:
-                print(f"[LLMClient] Gemini API call failed: {e}")
-
-        # 3. Fallback Engine
         return self._generate_fallback_explanation(protein_symbol, persona, context_text)
 
     def ask_agent(self, user_question: str, protein_symbol: str, context_text: str, persona: str = "College Student") -> str:
@@ -151,27 +112,9 @@ User Question: {user_question}
 
 Task: Answer the user's question directly, accurately, and thoroughly in the persona of a {persona}. Ground your response in real biological knowledge and the provided context.
 """
-        # Try Groq API
-        if self.api_key.startswith("gsk_") or DEFAULT_GROQ_KEY:
-            res = self._query_groq(prompt=full_prompt, system_prompt=system_prompt)
-            if res:
-                return res
-
-        # Try Gemini API
-        if self.gemini_client:
-            try:
-                response = self.gemini_client.models.generate_content(
-                    model="gemini-2.5-flash",
-                    contents=full_prompt,
-                    config=types.GenerateContentConfig(
-                        system_instruction=system_prompt,
-                        temperature=0.3,
-                    ),
-                )
-                if response and response.text:
-                    return response.text
-            except Exception as e:
-                print(f"[LLMClient] Gemini ask_agent call failed: {e}")
+        res = self._query_groq(prompt=full_prompt, system_prompt=system_prompt)
+        if res:
+            return res
 
         return f"### AI Agent Answer ({persona} Mode)\n\nRegarding **{protein_symbol}**: {user_question}\n\n{self._generate_fallback_explanation(protein_symbol, persona, context_text)}"
 
@@ -179,22 +122,9 @@ Task: Answer the user's question directly, accurately, and thoroughly in the per
         """Explains biological signaling cascades or pathways."""
         prompt = f"Explain the biological pathway '{pathway_name}' involving protein {protein_symbol} in a clear step-by-step manner."
 
-        # Try Groq
         res = self._query_groq(prompt=prompt)
         if res:
             return res
-
-        # Try Gemini
-        if self.gemini_client:
-            try:
-                response = self.gemini_client.models.generate_content(
-                    model="gemini-2.5-flash",
-                    contents=prompt,
-                )
-                if response and response.text:
-                    return response.text
-            except Exception as e:
-                print(f"[LLMClient] Gemini Pathway call failed: {e}")
 
         return f"""
 ### Biological Pathway Overview: {pathway_name} ({protein_symbol})
@@ -209,22 +139,9 @@ Task: Answer the user's question directly, accurately, and thoroughly in the per
         """Summarizes a research paper into structured bullet points."""
         prompt = f"Summarize the following scientific paper into 3 key takeaways, biological significance, and clinical relevance:\nTitle: {paper_title}\nAbstract: {abstract_text}"
 
-        # Try Groq
         res = self._query_groq(prompt=prompt)
         if res:
             return res
-
-        # Try Gemini
-        if self.gemini_client:
-            try:
-                response = self.gemini_client.models.generate_content(
-                    model="gemini-2.5-flash",
-                    contents=prompt,
-                )
-                if response and response.text:
-                    return response.text
-            except Exception as e:
-                print(f"[LLMClient] Gemini Paper summary failed: {e}")
 
         return f"""
 ### 📄 Research Article Executive Summary
@@ -247,7 +164,6 @@ When everything is working normally, {symbol} monitors cell health and makes sur
         elif persona == "Medical Student":
             return f"""
 ### 🩺 Clinical Pathophysiology Overview: {symbol}
-
 - **Molecular Mechanism**: {symbol} functions in critical cellular homeostasis. Pathogenic mutations disrupt tertiary folding, leading to loss-of-function phenotypes or dominant-negative inhibition.
 - **Clinical Presentation**: Patients with alterations present with systemic manifestations corresponding to tissue-specific expression patterns.
 - **Diagnostic Panel**: Evaluate via targeted NGS sequencing, functional serum assays, and structural biomarker screening.
@@ -255,7 +171,6 @@ When everything is working normally, {symbol} monitors cell health and makes sur
         elif persona == "Researcher":
             return f"""
 ### 🔬 Structural Biology & Domain Analysis: {symbol}
-
 - **Structural Architecture**: High AlphaFold pLDDT scores in core globular domains confirm stable secondary structure elements (alpha-helices and beta-sheets).
 - **Binding Kinetics**: Active site residues coordinate cofactor engagement. Disruption of key salt bridges impairs enzymatic catalytic turnover.
 - **Therapeutic Druggability**: Small-molecule allosteric modulators or gene replacement vectors represent primary research avenues.
