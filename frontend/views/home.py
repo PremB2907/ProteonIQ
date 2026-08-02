@@ -18,7 +18,7 @@ def render_home_page() -> None:
         <div class="glass-card" style="padding: 36px; background: linear-gradient(135deg, rgba(18, 26, 43, 0.9) 0%, rgba(157, 80, 187, 0.15) 100%);">
             <div style="max-width: 800px;">
                 <div style="display: flex; gap: 8px; margin-bottom: 12px;">
-                    <span class="badge-pill badge-blue">IEEE Academic Architecture</span>
+                    <span class="badge-pill badge-blue">Next-Gen Bio-AI Platform</span>
                     <span class="badge-pill badge-purple">Symbolic AI + LLM</span>
                     <span class="badge-pill badge-cyan">AlphaFold Integrated</span>
                 </div>

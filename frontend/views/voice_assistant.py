@@ -4,6 +4,7 @@ Uses Web Speech API (SpeechRecognition & SpeechSynthesis) for hands-free queries
 """
 
 import streamlit as st
+import streamlit.components.v1 as components
 from backend.llm import UnifiedLLMClient
 
 llm_client = UnifiedLLMClient()
@@ -15,14 +16,14 @@ def render_voice_assistant_page() -> None:
         <div style="margin-bottom: 24px;">
             <div style="display: flex; align-items: center; gap: 10px;">
                 <span class="pulse-indicator"></span>
-                <span style="font-family: 'Space Grotesk', monospace; font-size: 0.8rem; color: #C084FC; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700;">
+                <span style="font-family: 'Space Grotesk', monospace; font-size: 0.8rem; color: #00F2FE; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 800;">
                     Voice-Activated Bio-Assistant Interface
                 </span>
             </div>
             <h1 class="gradient-title" style="font-size: 2.3rem; margin: 4px 0;">
                 🎙️ Voice-Activated AI Lab Assistant
             </h1>
-            <p style="color: #94A3B8; font-size: 0.95rem; margin-top: 2px;">
+            <p style="color: #A0AEC0; font-size: 0.95rem; margin-top: 2px;">
                 Hands-free voice recognition, natural language query processing, and automated spoken audio responses.
             </p>
         </div>
@@ -35,21 +36,21 @@ def render_voice_assistant_page() -> None:
 
     # Web Speech API HTML/JS Component
     voice_js_component = f"""
-    <div style="background: rgba(11, 15, 25, 0.9); border: 1px solid rgba(192, 132, 252, 0.3); border-radius: 16px; padding: 24px; text-align: center; margin-bottom: 24px;">
-        <div id="mic-status" style="font-family: 'Space Grotesk', monospace; font-size: 1.1rem; color: #C084FC; font-weight: 700; margin-bottom: 16px;">
-            🎙️ Click 'Start Listening' or type your prompt below
+    <div style="background: #0D111D; border: 2px solid #00F2FE; border-radius: 10px; padding: 24px; text-align: center; margin-bottom: 24px; box-shadow: 4px 4px 0px #FF007F;">
+        <div id="mic-status" style="font-family: 'Space Grotesk', monospace; font-size: 1.1rem; color: #00F2FE; font-weight: 800; margin-bottom: 16px;">
+            🎙️ Click 'Start Voice Input' or type your prompt below
         </div>
         
-        <button id="start-btn" onclick="startSpeechRecognition()" style="background: linear-gradient(135deg, #818CF8, #C084FC); color: white; border: none; border-radius: 9999px; padding: 12px 30px; font-weight: 700; font-size: 1rem; cursor: pointer; box-shadow: 0 4px 20px rgba(192, 132, 252, 0.4);">
+        <button id="start-btn" onclick="startSpeechRecognition()" style="background: #00F2FE; color: #05070F; border: 2px solid #FFFFFF; border-radius: 8px; padding: 12px 30px; font-weight: 900; font-size: 1rem; cursor: pointer; box-shadow: 3px 3px 0px #000;">
             🎤 Start Voice Input
         </button>
-        <button id="stop-btn" onclick="stopSpeechRecognition()" style="background: rgba(255,255,255,0.1); color: #CBD5E1; border: 1px solid rgba(255,255,255,0.2); border-radius: 9999px; padding: 12px 24px; font-weight: 600; margin-left: 10px; cursor: pointer;">
+        <button id="stop-btn" onclick="stopSpeechRecognition()" style="background: #FF007F; color: #FFFFFF; border: 2px solid #FFFFFF; border-radius: 8px; padding: 12px 24px; font-weight: 800; margin-left: 10px; cursor: pointer; box-shadow: 3px 3px 0px #000;">
             ⏹️ Stop
         </button>
         
         <div style="margin-top: 20px; text-align: left;">
-            <label style="font-size: 0.8rem; color: #94A3B8; font-weight: 700; text-transform: uppercase;">Transcript / Recognized Voice Query:</label>
-            <input type="text" id="speech-transcript" placeholder="Listening for speech..." style="width: 100%; background: #030712; border: 1px solid rgba(0, 242, 254, 0.3); border-radius: 10px; padding: 12px; color: #00F2FE; font-family: 'Space Grotesk', monospace; font-size: 1rem; margin-top: 6px;" readonly />
+            <label style="font-size: 0.8rem; color: #A0AEC0; font-weight: 800; text-transform: uppercase;">Transcript / Recognized Voice Query:</label>
+            <input type="text" id="speech-transcript" placeholder="Listening for speech..." style="width: 100%; background: #03050C; border: 2px solid #00FF66; border-radius: 8px; padding: 12px; color: #00FF66; font-family: 'Space Grotesk', monospace; font-size: 1rem; margin-top: 6px;" readonly />
         </div>
     </div>
 
@@ -94,7 +95,7 @@ def render_voice_assistant_page() -> None:
     </script>
     """
 
-    st.html(voice_js_component)
+    components.html(voice_js_component, height=260)
 
     # Manual or preset question option
     user_query = st.text_input("Or Enter / Edit Voice Query Manually:", value=f"What are the primary pathogenic mutations and drug targets in {selected_protein}?", key="voice_query_input")
@@ -121,8 +122,8 @@ def render_voice_assistant_page() -> None:
 
             st.markdown(
                 f"""
-                <div class="bio-card" style="border-color: rgba(192, 132, 252, 0.4); margin-top: 16px;">
-                    <div style="font-size: 0.8rem; color: #C084FC; font-weight: 700; font-family: 'Space Grotesk', monospace; text-transform: uppercase;">
+                <div class="bio-card" style="border-color: #00F2FE; margin-top: 16px;">
+                    <div style="font-size: 0.8rem; color: #00F2FE; font-weight: 800; font-family: 'Space Grotesk', monospace; text-transform: uppercase;">
                         🔊 AI Voice Assistant Response ({persona})
                     </div>
                     <div style="margin-top: 10px;">
@@ -136,7 +137,7 @@ def render_voice_assistant_page() -> None:
             # HTML5 Text-To-Speech player
             tts_html = f"""
             <div style="margin-top: 14px; text-align: center;">
-                <button onclick="speakText()" style="background: rgba(52, 211, 153, 0.15); color: #34D399; border: 1px solid rgba(52, 211, 153, 0.4); border-radius: 9999px; padding: 10px 20px; font-weight: 700; font-size: 0.9rem; cursor: pointer;">
+                <button onclick="speakText()" style="background: #00FF66; color: #05070F; border: 2px solid #FFFFFF; border-radius: 8px; padding: 10px 20px; font-weight: 900; font-size: 0.9rem; cursor: pointer; box-shadow: 3px 3px 0px #000;">
                     🔊 Play Spoken Audio Response
                 </button>
             </div>
@@ -155,4 +156,4 @@ def render_voice_assistant_page() -> None:
                 }}
             </script>
             """
-            st.html(tts_html)
+            components.html(tts_html, height=70)
