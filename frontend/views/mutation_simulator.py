@@ -80,6 +80,8 @@ def render_mutation_simulator_page() -> None:
                 if h["mut"] in AMINO_ACID_PROPERTIES:
                     st.session_state["sim_mut_aa"] = h["mut"]
 
+        aa_keys = list(AMINO_ACID_PROPERTIES.keys())
+
         # Ensure widget keys are initialized in session state
         if "sim_wt_aa" not in st.session_state:
             st.session_state["sim_wt_aa"] = "R"
@@ -96,7 +98,6 @@ def render_mutation_simulator_page() -> None:
         with c3:
             mut_aa = st.selectbox("Mutant (MUT)", options=aa_keys, key="sim_mut_aa")
 
-        aa_keys = list(AMINO_ACID_PROPERTIES.keys())
         wt_name = AMINO_ACID_PROPERTIES[wt_aa]["name"]
         mut_name = AMINO_ACID_PROPERTIES[mut_aa]["name"]
 
