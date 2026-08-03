@@ -32,7 +32,10 @@ def render_voice_assistant_page() -> None:
     )
 
     selected_protein = st.session_state.get("selected_protein", "TP53")
-    persona = st.selectbox("Assistant Persona Mode", options=["Beginner", "College Student", "Medical Student", "Researcher"], index=2, key="voice_persona")
+    if "voice_persona" not in st.session_state:
+        st.session_state["voice_persona"] = "Medical Student"
+
+    persona = st.selectbox("Assistant Persona Mode", options=["Beginner", "College Student", "Medical Student", "Researcher"], key="voice_persona")
 
     # Web Speech API HTML/JS Component
     voice_js_component = f"""

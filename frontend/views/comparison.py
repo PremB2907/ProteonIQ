@@ -27,11 +27,15 @@ def render_comparison_page() -> None:
     # Protein Selectors Row
     col_sel_a, col_sel_b = st.columns(2)
 
+    if "comp_protein_a_select" not in st.session_state:
+        st.session_state["comp_protein_a_select"] = "TP53"
+    if "comp_protein_b_select" not in st.session_state:
+        st.session_state["comp_protein_b_select"] = "BRCA1"
+
     with col_sel_a:
         protein_a_sym = st.selectbox(
             "Select Protein A Target",
             options=["TP53", "CFTR", "BRCA1", "EGFR", "ACE2", "INS", "APP", "TNF"],
-            index=0,
             key="comp_protein_a_select",
         )
 
@@ -39,7 +43,6 @@ def render_comparison_page() -> None:
         protein_b_sym = st.selectbox(
             "Select Protein B Target",
             options=["TP53", "CFTR", "BRCA1", "EGFR", "ACE2", "INS", "APP", "TNF"],
-            index=2,  # Defaults to BRCA1
             key="comp_protein_b_select",
         )
 

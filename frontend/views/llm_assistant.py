@@ -43,11 +43,13 @@ def render_llm_assistant_page() -> None:
     # Top Controls Row: Persona Selector & API Key Settings
     col_persona, col_key = st.columns([1, 1])
 
+    if "llm_persona_selector" not in st.session_state:
+        st.session_state["llm_persona_selector"] = "College Student"
+
     with col_persona:
         selected_persona = st.selectbox(
             "Select Educational Persona Level",
             options=["Beginner", "College Student", "Medical Student", "Researcher"],
-            index=1,
             key="llm_persona_selector",
         )
 
@@ -89,10 +91,12 @@ def render_llm_assistant_page() -> None:
     # Dynamic Chat / Custom Question Input Box
     q_col1, q_col2 = st.columns([5, 1])
 
+    if active_prompt:
+        st.session_state["custom_agent_question_input"] = active_prompt
+
     with q_col1:
         custom_question = st.text_input(
             "Ask ANY Custom Question to the ProteonIQ AI Agent...",
-            value=active_prompt,
             placeholder=f"e.g. What happens if {profile.symbol} is mutated? How does it interact with downstream pathways?",
             key="custom_agent_question_input",
             label_visibility="collapsed",

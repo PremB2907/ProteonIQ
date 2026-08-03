@@ -44,8 +44,7 @@ def render_drug_docking_page() -> None:
 
     with col_ctrl:
         st.markdown("<h3 style='font-size: 1.1rem; color: #F8FAFC;'>Target & Ligand Selection</h3>", unsafe_allow_html=True)
-        default_lig_idx = ligand_names.index(st.session_state["docking_ligand_select"]) if st.session_state["docking_ligand_select"] in ligand_names else 0
-        selected_ligand_name = st.selectbox("Select Small Molecule / Drug", options=ligand_names, index=default_lig_idx, key="docking_ligand_select")
+        selected_ligand_name = st.selectbox("Select Small Molecule / Drug", options=ligand_names, key="docking_ligand_select")
 
         docking_res = DrugDockingEngine.run_docking_simulation(selected_protein, selected_ligand_name)
 

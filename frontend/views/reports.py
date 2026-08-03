@@ -37,13 +37,13 @@ def render_reports_page() -> None:
         unsafe_allow_html=True,
     )
 
-    col1, col2 = st.columns(2)
+    if "report_protein_select" not in st.session_state:
+        st.session_state["report_protein_select"] = "TP53"
 
     with col1:
         target_protein = st.selectbox(
             "Select Target Protein for Report",
             options=["TP53", "CFTR", "BRCA1", "EGFR", "ACE2", "INS", "APP", "TNF"],
-            index=0,
             key="report_protein_select",
         )
 

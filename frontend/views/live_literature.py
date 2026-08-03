@@ -33,14 +33,14 @@ def render_live_literature_page() -> None:
 
     selected_protein = st.session_state.get("selected_protein", "TP53")
 
-    if st.session_state.get("_last_lit_protein") != selected_protein:
+    if "lit_search_input" not in st.session_state or st.session_state.get("_last_lit_protein") != selected_protein:
         st.session_state["_last_lit_protein"] = selected_protein
         st.session_state["lit_search_input"] = f"{selected_protein} structural mechanism"
         st.session_state.pop("lit_articles_cache", None)
 
     col_search, col_filter = st.columns([2.5, 1])
     with col_search:
-        search_query = st.text_input("Search Keyword or Protein Target", value=f"{selected_protein} structural mechanism", key="lit_search_input")
+        search_query = st.text_input("Search Keyword or Protein Target", key="lit_search_input")
     with col_filter:
         max_articles = st.slider("Max Results", min_value=2, max_value=10, value=5, key="lit_max_res")
 
