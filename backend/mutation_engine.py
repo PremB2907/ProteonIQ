@@ -42,6 +42,24 @@ KNOWN_HOTSPOTS = {
     "EGFR": [
         {"position": 858, "wt": "L", "mut": "R", "disease": "Non-Small Cell Lung Cancer (NSCLC)", "impact": "Kinase Activation Loop Constitutive Hyperactivation"},
         {"position": 790, "wt": "T", "mut": "M", "disease": "Gefitinib/Erlotinib Resistance", "impact": "Gatekeeper Steric Hindrance Clash"},
+    ],
+    "CFTR": [
+        {"position": 508, "wt": "F", "mut": "DEL", "disease": "Cystic Fibrosis (Autosomal Recessive)", "impact": "NBD1 Domain Misfolding & Proteasomal Degradation"},
+        {"position": 551, "wt": "G", "mut": "D", "disease": "Severe Gating Defect Cystic Fibrosis", "impact": "ATP-Dependent Channel Opening Failure"},
+    ],
+    "ACE2": [
+        {"position": 31, "wt": "K", "mut": "E", "disease": "Altered Pathogen Interaction", "impact": "Disrupts SARS-CoV-2 Spike RBD Electrostatic Interface"},
+        {"position": 353, "wt": "K", "mut": "A", "disease": "Receptor Binding Alteration", "impact": "Loss of Critical Hydrophobic Contact with Viral Spike"},
+    ],
+    "INS": [
+        {"position": 89, "wt": "R", "mut": "C", "disease": "Neonatal Diabetes Mellitus", "impact": "Disrupts Proinsulin Processing & Disulfide Bond Formation"},
+    ],
+    "APP": [
+        {"position": 717, "wt": "V", "mut": "I", "disease": "Early-Onset Familial Alzheimer's Disease", "impact": "Increases Abeta-42/40 Toxic Amyloid Peptide Ratio"},
+        {"position": 693, "wt": "E", "mut": "Q", "disease": "Dutch-type Cerebral Amyloid Angiopathy", "impact": "Accelerates Vascular Amyloid Fibril Aggregation"},
+    ],
+    "TNF": [
+        {"position": 29, "wt": "L", "mut": "P", "disease": "Severe Inflammatory Response Syndrome", "impact": "Alters Trimer Interface Stability"},
     ]
 }
 
@@ -89,7 +107,7 @@ class MutationSimulatorEngine:
         # Check if known clinical hotspot
         hotspot_match = None
         for item in KNOWN_HOTSPOTS.get(protein_symbol.upper(), []):
-            if item["position"] == position and item["wt"].upper() == wt_aa.upper() and item["mut"].upper() == mut_aa.upper():
+            if item["position"] == position:
                 hotspot_match = item
                 break
 

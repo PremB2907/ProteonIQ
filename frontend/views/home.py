@@ -168,4 +168,5 @@ def render_home_page() -> None:
             if st.button(f"Analyze {sym}", key=f"btn_home_{sym}"):
                 st.session_state["selected_protein"] = sym
                 st.session_state["current_page"] = "Protein Analysis"
+                st.session_state["sidebar_radio_selection"] = "🧬 Protein Analysis"
                 st.rerun()

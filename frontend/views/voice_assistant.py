@@ -97,19 +97,26 @@ def render_voice_assistant_page() -> None:
 
     components.html(voice_js_component, height=260)
 
-    # Manual or preset question option
-    user_query = st.text_input("Or Enter / Edit Voice Query Manually:", value=f"What are the primary pathogenic mutations and drug targets in {selected_protein}?", key="voice_query_input")
+    # Sync query text if target protein changed
+    if "voice_query_input" not in st.session_state or st.session_state.get("_last_voice_protein") != selected_protein:
+        st.session_state["_last_voice_protein"] = selected_protein
+        st.session_state["voice_query_input"] = f"What are the primary pathogenic mutations and drug targets in {selected_protein}?"
+
+    user_query = st.text_input("Or Enter / Edit Voice Query Manually:", key="voice_query_input")
 
     c_preset1, c_preset2, c_preset3 = st.columns(3)
     with c_preset1:
         if st.button(f"🗣️ Summarize {selected_protein} Function"):
             st.session_state["voice_query_input"] = f"Summarize biological function and clinical role of {selected_protein}"
+            st.rerun()
     with c_preset2:
         if st.button("🗣️ Explain Drug Targets"):
             st.session_state["voice_query_input"] = f"What are the FDA approved drugs and small molecules targeting {selected_protein}?"
+            st.rerun()
     with c_preset3:
         if st.button("🗣️ Mutation Hotspots"):
             st.session_state["voice_query_input"] = f"List key pathogenic mutation hotspots in {selected_protein}"
+            st.rerun()
 
     if st.button("🚀 Process Voice Query & Generate Response", type="primary"):
         with st.spinner("AI Voice Engine Processing..."):

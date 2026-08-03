@@ -67,6 +67,82 @@ DRUG_LIGAND_DATABASE = {
             "clinical_phase": "FDA Approved",
             "description": "Exploits synthetic lethality in BRCA1/2 deficient tumor cells by trapping PARP1/2 on damaged DNA."
         }
+    ],
+    "CFTR": [
+        {
+            "name": "Ivacaftor (Kalydeco)",
+            "type": "CFTR Potentiator",
+            "smiles": "CC(C)(C)C1=CC(=C(C=C1)O)C2=NC(=O)C3=CC=CC=C3N2",
+            "affinity_kcal": -9.6,
+            "ki_nm": 8.5,
+            "contact_residues": ["Phe312", "Phe905", "Phe935"],
+            "hbonds": 3,
+            "clinical_phase": "FDA Approved",
+            "description": "Increases channel open probability (gating) at the lipid-protein interface of CFTR."
+        },
+        {
+            "name": "Elexacaftor (Trikafta Component)",
+            "type": "CFTR Corrector",
+            "smiles": "CC1=CC=C(C=C1)C2=CC=C(O2)C(=O)NC3=CC=C(C=C3)S(=O)(=O)N",
+            "affinity_kcal": -10.1,
+            "ki_nm": 4.2,
+            "contact_residues": ["Leu227", "Phe236", "Tyr304"],
+            "hbonds": 4,
+            "clinical_phase": "FDA Approved",
+            "description": "Acts as a structural chaperone facilitating F508del CFTR trafficking to plasma membrane."
+        }
+    ],
+    "ACE2": [
+        {
+            "name": "Nirmatrelvir (Paxlovid Component)",
+            "type": "Protease Inhibitor & ACE2 Axis Modulator",
+            "smiles": "CC1(C2C1C(N(C2)C(=O)C(C(C)(C)C)NC(=O)C(F)(F)F)C(=O)NC(CC3CCN2)C=N)C",
+            "affinity_kcal": -9.8,
+            "ki_nm": 3.1,
+            "contact_residues": ["His34", "Lys31", "Glu35"],
+            "hbonds": 4,
+            "clinical_phase": "FDA Approved",
+            "description": "Blocks catalytic domain and interferes with viral entry interface."
+        }
+    ],
+    "INS": [
+        {
+            "name": "Zinc Hexamer Complex Ligand",
+            "type": "Allosteric Stabilizer",
+            "smiles": "Zn+2.[O-]C(=O)C",
+            "affinity_kcal": -8.2,
+            "ki_nm": 55.0,
+            "contact_residues": ["HisB10", "GluB13", "LeuB17"],
+            "hbonds": 6,
+            "clinical_phase": "Pharmacological Standard",
+            "description": "Coordinates central zinc ions to stabilize insulin hexameric storage conformation."
+        }
+    ],
+    "APP": [
+        {
+            "name": "Semagacestat",
+            "type": "Gamma-Secretase Inhibitor",
+            "smiles": "CC(C)CC(C(=O)NC(C)C(=O)NC1CCC2=CC=CC=C21)NC(=O)C",
+            "affinity_kcal": -9.3,
+            "ki_nm": 12.0,
+            "contact_residues": ["Val715", "Ile718", "Thr719"],
+            "hbonds": 3,
+            "clinical_phase": "Phase III Investigational",
+            "description": "Inhibits presenilin-mediated cleavage of APP transmembrane domain to reduce amyloid-beta release."
+        }
+    ],
+    "TNF": [
+        {
+            "name": "Infliximab Interfacing Peptide",
+            "type": "TNF-alpha Trimer Inhibitor",
+            "smiles": "CCC(C)C(C(=O)NC(CC1=CC=CC=C1)C(=O)O)NC(=O)C",
+            "affinity_kcal": -10.5,
+            "ki_nm": 1.5,
+            "contact_residues": ["Tyr59", "Ser60", "Leu57", "Lys98"],
+            "hbonds": 5,
+            "clinical_phase": "FDA Approved Biologic Target",
+            "description": "Interferes with TNF-alpha receptor 1 binding site to neutralize pro-inflammatory cascade."
+        }
     ]
 }
 

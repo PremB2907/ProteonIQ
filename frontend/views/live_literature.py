@@ -33,6 +33,11 @@ def render_live_literature_page() -> None:
 
     selected_protein = st.session_state.get("selected_protein", "TP53")
 
+    if st.session_state.get("_last_lit_protein") != selected_protein:
+        st.session_state["_last_lit_protein"] = selected_protein
+        st.session_state["lit_search_input"] = f"{selected_protein} structural mechanism"
+        st.session_state.pop("lit_articles_cache", None)
+
     col_search, col_filter = st.columns([2.5, 1])
     with col_search:
         search_query = st.text_input("Search Keyword or Protein Target", value=f"{selected_protein} structural mechanism", key="lit_search_input")
@@ -44,7 +49,7 @@ def render_live_literature_page() -> None:
             articles = pubmed_client.search_literature(search_query, max_results=max_articles)
             st.session_state["lit_articles_cache"] = articles
 
-    articles = st.session_state.get("lit_articles_cache", pubmed_client.search_literature(selected_protein, max_results=4))
+    articles = st.session_state.get("lit_articles_cache", pubmed_client.search_literature(search_query, max_results=max_articles))
 
     if articles:
         st.markdown(f"<div style='font-size: 0.9rem; color: #94A3B8; margin-bottom: 14px;'>Displaying <b>{len(articles)}</b> recent peer-reviewed articles from NCBI PubMed:</div>", unsafe_allow_html=True)

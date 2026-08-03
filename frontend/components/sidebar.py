@@ -1,8 +1,17 @@
-"""
-ProteonIQ - Modern Sidebar Navigation Component
-"""
-
+import socket
 import streamlit as st
+
+
+def get_network_url() -> str:
+    """Detects active local network IP address and constructs Streamlit network URL."""
+    try:
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s.connect(("8.8.8.8", 80))
+        ip = s.getsockname()[0]
+        s.close()
+        return f"http://{ip}:8501"
+    except Exception:
+        return "http://localhost:8501"
 
 
 PAGE_OPTIONS = {
@@ -20,6 +29,14 @@ PAGE_OPTIONS = {
     "Reports": "📄 PDF Reports",
     "Settings": "⚙️ Settings",
 }
+
+
+def _on_radio_change():
+    selected_label = st.session_state.get("sidebar_radio_selection")
+    for key, label in PAGE_OPTIONS.items():
+        if label == selected_label:
+            st.session_state["current_page"] = key
+            break
 
 
 def render_sidebar() -> str:
@@ -53,24 +70,22 @@ def render_sidebar() -> str:
             unsafe_allow_html=True,
         )
 
-        # Radio button selection mapped to friendly names
         labels = list(PAGE_OPTIONS.values())
         keys = list(PAGE_OPTIONS.keys())
 
-        # Determine current selection index
-        current_page = st.session_state.get("current_page", "Home")
-        default_index = keys.index(current_page) if current_page in keys else 0
+        # Ensure default session state key exists
+        if "sidebar_radio_selection" not in st.session_state:
+            st.session_state["sidebar_radio_selection"] = labels[0]
 
         selected_label = st.radio(
             label="Select Navigation View",
             options=labels,
-            index=default_index,
             label_visibility="collapsed",
             key="sidebar_radio_selection",
         )
 
         # Map back selected label to page key
-        selected_key = keys[labels.index(selected_label)]
+        selected_key = keys[labels.index(selected_label)] if selected_label in labels else keys[0]
         st.session_state["current_page"] = selected_key
 
         # Quick preset protein shortcut box
@@ -80,19 +95,43 @@ def render_sidebar() -> str:
             unsafe_allow_html=True,
         )
 
+        protein_options = ["TP53", "CFTR", "BRCA1", "EGFR", "ACE2", "INS", "APP", "TNF"]
+        if "preset_protein_selector" not in st.session_state:
+            st.session_state["preset_protein_selector"] = protein_options[0]
+
         preset_protein = st.selectbox(
             "Select Protein Target",
-            options=["TP53", "CFTR", "BRCA1", "EGFR", "ACE2", "INS", "APP", "TNF"],
-            index=0,
+            options=protein_options,
             key="preset_protein_selector",
             label_visibility="collapsed",
         )
         st.session_state["selected_protein"] = preset_protein
 
+        # Dynamic Network URL QR Code Card
+        net_url = get_network_url()
+        qr_api_url = f"https://api.qrserver.com/v1/create-qr-code/?size=130x130&data={net_url}&color=00F2FE&bgcolor=0D111D"
+
+        st.markdown(
+            f"""
+            <div style="margin-top: 20px; padding: 12px; background: rgba(18, 26, 43, 0.7); border: 1px solid rgba(0, 242, 254, 0.3); border-radius: 12px; text-align: center;">
+                <div style="font-size: 0.75rem; font-weight: 800; color: #00F2FE; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; font-family: 'Space Grotesk', monospace;">
+                    📱 Scan Network URL QR
+                </div>
+                <div style="font-size: 0.7rem; color: #94A3B8; font-family: monospace; margin-bottom: 8px; word-break: break-all;">
+                    {net_url}
+                </div>
+                <div style="display: flex; justify-content: center;">
+                    <img src="{qr_api_url}" width="120" height="120" style="border-radius: 8px; border: 1.5px solid #00F2FE;" alt="Network QR Code" />
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
         # Footer Status Card
         st.markdown(
             """
-            <div style="margin-top: 30px; padding: 12px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 10px; font-size: 0.78rem; color: #94A3B8; text-align: center;">
+            <div style="margin-top: 14px; padding: 12px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 10px; font-size: 0.78rem; color: #94A3B8; text-align: center;">
                 <span style="color: #38EF7D;">●</span> Engine Operational<br/>
                 <span style="font-size: 0.72rem; color: #64748B;">Knowledge Base: 8 Rules Loaded</span>
             </div>

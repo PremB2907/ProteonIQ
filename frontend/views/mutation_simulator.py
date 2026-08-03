@@ -51,18 +51,50 @@ def render_mutation_simulator_page() -> None:
         unsafe_allow_html=True,
     )
 
+    # Track protein changes to reset simulator inputs appropriately
+    hotspots = KNOWN_HOTSPOTS.get(selected_protein.upper(), [])
+    if st.session_state.get("_sim_last_protein") != selected_protein:
+        st.session_state["_sim_last_protein"] = selected_protein
+        if hotspots:
+            h = hotspots[0]
+            st.session_state["sim_pos"] = h["position"]
+            if h["wt"] in AMINO_ACID_PROPERTIES:
+                st.session_state["sim_wt_aa"] = h["wt"]
+            if h["mut"] in AMINO_ACID_PROPERTIES:
+                st.session_state["sim_mut_aa"] = h["mut"]
+
     col_ctrl, col_view = st.columns([1, 1.2])
 
     with col_ctrl:
         st.markdown("<h3 style='font-size: 1.1rem; color: #F8FAFC;'>Mutation Configuration</h3>", unsafe_allow_html=True)
-        
+
+        if hotspots:
+            preset_options = ["-- Select Known Clinical Hotspot --"] + [f"⚡ {h['wt']}{h['position']}{h['mut']}: {h['disease']}" for h in hotspots]
+            selected_preset = st.selectbox("Known Clinical Hotspots", options=preset_options, index=0, key=f"sim_hotspot_sel_{selected_protein}")
+            if selected_preset and selected_preset != "-- Select Known Clinical Hotspot --":
+                idx = preset_options.index(selected_preset) - 1
+                h = hotspots[idx]
+                if h["wt"] in AMINO_ACID_PROPERTIES:
+                    st.session_state["sim_wt_aa"] = h["wt"]
+                st.session_state["sim_pos"] = h["position"]
+                if h["mut"] in AMINO_ACID_PROPERTIES:
+                    st.session_state["sim_mut_aa"] = h["mut"]
+
+        # Ensure widget keys are initialized in session state
+        if "sim_wt_aa" not in st.session_state:
+            st.session_state["sim_wt_aa"] = "R"
+        if "sim_pos" not in st.session_state:
+            st.session_state["sim_pos"] = 273
+        if "sim_mut_aa" not in st.session_state:
+            st.session_state["sim_mut_aa"] = "H"
+
         c1, c2, c3 = st.columns([1, 1, 1])
         with c1:
-            wt_aa = st.selectbox("Wild-Type (WT)", options=list(AMINO_ACID_PROPERTIES.keys()), index=1, key="sim_wt_aa")
+            wt_aa = st.selectbox("Wild-Type (WT)", options=aa_keys, key="sim_wt_aa")
         with c2:
-            position = st.number_input("Residue Position", min_value=1, max_value=3000, value=273, step=1, key="sim_pos")
+            position = st.number_input("Residue Position", min_value=1, max_value=3000, step=1, key="sim_pos")
         with c3:
-            mut_aa = st.selectbox("Mutant (MUT)", options=list(AMINO_ACID_PROPERTIES.keys()), index=7, key="sim_mut_aa")
+            mut_aa = st.selectbox("Mutant (MUT)", options=aa_keys, key="sim_mut_aa")
 
         aa_keys = list(AMINO_ACID_PROPERTIES.keys())
         wt_name = AMINO_ACID_PROPERTIES[wt_aa]["name"]

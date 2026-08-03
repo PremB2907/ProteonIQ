@@ -32,10 +32,14 @@ def render_protein_analysis_page() -> None:
 
     current_target = st.session_state.get("selected_protein", "TP53")
 
+    # Keep search text input in sync if target changed via sidebar or home page
+    if "protein_search_text_input" not in st.session_state or st.session_state.get("_last_synced_protein_target") != current_target:
+        st.session_state["protein_search_text_input"] = current_target
+        st.session_state["_last_synced_protein_target"] = current_target
+
     with search_col1:
         query_input = st.text_input(
             "Search Protein by Symbol, UniProt ID, or Gene Name",
-            value=current_target,
             placeholder="e.g. TP53, P04637, CFTR, BRCA1, EGFR, ACE2...",
             key="protein_search_text_input",
             label_visibility="collapsed",
@@ -46,7 +50,9 @@ def render_protein_analysis_page() -> None:
 
     # Execute Search
     target_query = query_input.strip() if query_input else current_target
-    st.session_state["selected_protein"] = target_query
+    if target_query != current_target:
+        st.session_state["selected_protein"] = target_query
+        st.session_state["_last_synced_protein_target"] = target_query
 
     with st.spinner(f"Querying UniProt & AlphaFold databases for '{target_query}'..."):
         profile = search_coordinator.search(target_query)
