@@ -125,7 +125,7 @@
     {
       "path": "research/manuscript/figures/figure_01_system_architecture.pdf",
       "size_bytes": 3566,
-      "sha256": "bb01a251c799e21a8d8922e095015d576e977316cbe25ebb70ebfa1d413933c6"
+      "sha256": "df24fb72633392c782fded88dc0d58255f19634c1626f8016f06ac6d67028698"
     },
     {
       "path": "research/manuscript/figures/figure_01_system_architecture.png",
@@ -140,7 +140,7 @@
     {
       "path": "research/manuscript/figures/figure_02_evidence_reasoning_workflow.pdf",
       "size_bytes": 2971,
-      "sha256": "86c53a7332dc75d5917cbe08a7c40f267334d9019631fe2f2ee87688f3a42c7b"
+      "sha256": "6a596c4482edcce27f16b737aa2b866c4358caae3e1c39fc682aade392315f20"
     },
     {
       "path": "research/manuscript/figures/figure_02_evidence_reasoning_workflow.png",
@@ -155,7 +155,7 @@
     {
       "path": "research/manuscript/figures/figure_03_mutation_benchmark.pdf",
       "size_bytes": 2815,
-      "sha256": "99b87efdceffd7af43a4e170caacae0a57613ed1957dee031e0353bc2c08c900"
+      "sha256": "cb72e68b0e7046c196f8690dba547ed5d516b411c1667faa34c4dcb9666dcbf2"
     },
     {
       "path": "research/manuscript/figures/figure_03_mutation_benchmark.png",
@@ -170,7 +170,7 @@
     {
       "path": "research/manuscript/figures/figure_04_variant_mapping.pdf",
       "size_bytes": 2431,
-      "sha256": "22b8fc3c3a21eeee0f0531088c8077f4e07214ac5a6dab10c96a261834bb0fb6"
+      "sha256": "94b69c07961282aa3a8b5013a799092b25ac26169ec77e709d4eca47a2a2b17d"
     },
     {
       "path": "research/manuscript/figures/figure_04_variant_mapping.png",
@@ -185,7 +185,7 @@
     {
       "path": "research/manuscript/figures/figure_05_reasoning_scaling.pdf",
       "size_bytes": 2094,
-      "sha256": "73991b6ba217bc18195fe8d631086f3159f63a731f4f54d1a81934c02290060a"
+      "sha256": "bb092d1930ac44d849ae77968baa84a180dd177dc24c6067b96ec25cded4e396"
     },
     {
       "path": "research/manuscript/figures/figure_05_reasoning_scaling.png",
@@ -200,7 +200,7 @@
     {
       "path": "research/manuscript/figures/figure_06_grounding_evaluation.pdf",
       "size_bytes": 2610,
-      "sha256": "e187dc8f44d420a11569333e0634ceddb39360ff1ed3a6ffc6d2fce546709cb4"
+      "sha256": "ce7a6e3f716db8b01ce32ffef13bfc2fc85d5fcea7ddcf391f74e440f548efd2"
     },
     {
       "path": "research/manuscript/figures/figure_06_grounding_evaluation.png",
@@ -215,7 +215,7 @@
     {
       "path": "research/manuscript/figures/figure_07_ablation_missingness.pdf",
       "size_bytes": 12276,
-      "sha256": "dd76e51ab6579a3e247041e7f83028f58dc9c337297f6b9cde3812bf14b4d64a"
+      "sha256": "12f189ae3c6828377c4723a3f89798f0d53f91fc15f0b1f12e52de4de33a2853"
     },
     {
       "path": "research/manuscript/figures/figure_07_ablation_missingness.png",
@@ -230,7 +230,7 @@
     {
       "path": "research/manuscript/figures/figure_08_ablation_results.pdf",
       "size_bytes": 2799,
-      "sha256": "c81d1c05f144b5b57daab65ba5eda5ebeaadc6c967135a86d0195b8fefab8bd2"
+      "sha256": "0356ab539a168f4e4c7d4dcb089d129ab493dfb2bdb94d69982e923e5b585302"
     },
     {
       "path": "research/manuscript/figures/figure_08_ablation_results.png",
@@ -245,7 +245,7 @@
     {
       "path": "research/manuscript/figures/figure_10_reproducibility_workflow.pdf",
       "size_bytes": 2598,
-      "sha256": "2b9896b9c0bae644c79a9b1650bd648c0c113bc2ee09ae84929324efbec531b2"
+      "sha256": "faabdbdf33bb971ac6e7e56252e241a08b0b85fbce5ff50796394fb213ce77a7"
     },
     {
       "path": "research/manuscript/figures/figure_10_reproducibility_workflow.png",
@@ -265,7 +265,7 @@
     {
       "path": "research/manuscript/manifests/manuscript_source_manifest.json",
       "size_bytes": 1558,
-      "sha256": "faa4716391bd547a4a9e4fb4798598414971b88e73e0102cd435f2c892e018c0"
+      "sha256": "0b684c6180807e09e5c457cbd060172ac9b199f6228472b694f503caaa72dd0d"
     },
     {
       "path": "research/manuscript/references/reference_verification.csv",
@@ -295,7 +295,7 @@
     {
       "path": "research/manuscript/scripts/__pycache__/build_manuscript_tables.cpython-311.pyc",
       "size_bytes": 22222,
-      "sha256": "e8c896c26ea67d51c1fd4daf350d09c26e8b0ba55bccb6c60e3efa53ef3c2e23"
+      "sha256": "3264c5e32a31cb0b5db5514802bba9db2595181c147291d7983f66f73c2000ab"
     },
     {
       "path": "research/manuscript/scripts/__pycache__/generate_publication_figures.cpython-311.pyc",
@@ -725,7 +725,7 @@
     {
       "path": "research/statistical_analysis/manifests/artifact_inventory.csv",
       "size_bytes": 12113,
-      "sha256": "79c55a807cba5f552995bacaa67cff9edb32a4cd549fefaa49e33d2f8da024fd"
+      "sha256": "4541abf01a110b7981b0df0ac53b43764c928f53d2fa89357ceb0d6f1eef70a9"
     },
     {
       "path": "research/statistical_analysis/reports/consolidated_manuscript_results.md",
