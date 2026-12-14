@@ -1,0 +1,56 @@
+{
+  "audit_timestamp": "2026-12-14T18:56:43+05:30",
+  "phase": "00",
+  "repository": {
+    "working_directory": "/home/prem/Prem Projects/ProteonIQ",
+    "git_present": true,
+    "branch": "main",
+    "commit_hash": "29660446447599b8a145a431e8f831c90891fde1",
+    "remote_origin": "https://github.com/PremB2907/ProteonIQ.git",
+    "upstream": "origin/main"
+  },
+  "environment": {
+    "os": "Linux 7.0.0-48-generic x86_64",
+    "python_version": "3.11 (venv) / 3.14.4 (system)",
+    "sqlite_version": "3.46.1",
+    "streamlit_installed": true,
+    "streamlit_version": "1.68.0",
+    "gpu_detected": false
+  },
+  "inventory": {
+    "python_files": 32,
+    "json_kb_files": 3,
+    "sqlite_databases": 1,
+    "test_files": 0
+  },
+  "knowledge_base_counts": {
+    "proteins": 8,
+    "rules": 8,
+    "graph_node_types": 8,
+    "graph_edge_relations": 7
+  },
+  "database_summary": {
+    "path": "data/proteoniq.db",
+    "integrity_check": "ok",
+    "tables": {
+      "protein_cache": 3,
+      "search_history": 85,
+      "settings": 0,
+      "sqlite_sequence": 1
+    }
+  },
+  "verification_results": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 1,
+    "blocked": 1,
+    "not_verified": 1
+  },
+  "issue_counts": {
+    "P0": 7,
+    "P1": 4,
+    "P2": 3,
+    "P3": 1
+  }
+}
+
