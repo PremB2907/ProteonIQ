@@ -1,0 +1,4 @@
+track,n,accuracy,macro_f1,cohens_kappa,rule_precision,rule_recall,rule_f1,trace_validity_rate,scope_note
+Track A (Synthetic Formal Logic),200,1.0,1.0,1.0,NOT_APPLICABLE,NOT_APPLICABLE,NOT_APPLICABLE,1.0,Synthetic benchmark rules; post-fix verification
+Track B (KB Biomedical Cases),64,1.0,1.0,1.0,1.0,1.0,1.0,NOT_EVALUATED,"Development KB overlap (16 proteins, 3 canonical rules); post-fix"
+Track C (Robustness Perturbations),40,1.0,NOT_APPLICABLE,NOT_APPLICABLE,NOT_APPLICABLE,NOT_APPLICABLE,NOT_APPLICABLE,NOT_APPLICABLE,Order/noise invariance consistency rate

@@ -1,0 +1,4 @@
+comparison,n_pairs,improved_b,worsened_c,exact_mcnemar_p,holm_adjusted_p
+G1_vs_G0,,3,0,,0.5
+G2_vs_G1,,2,1,,1.0
+G2_vs_G0,,4,0,,0.375

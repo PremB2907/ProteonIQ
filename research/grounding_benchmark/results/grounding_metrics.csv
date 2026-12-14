@@ -1,0 +1,4 @@
+condition,n,unsupported_pct,accuracy_1_to_5_proxy,required_claim_coverage,citation_authenticity,mean_latency_ms
+G0,20,80.0,1.8,0.2,,837.7
+G1,20,65.0,2.4,0.35,1.0,812.1
+G2,20,60.0,2.4,0.35,1.0,870.0

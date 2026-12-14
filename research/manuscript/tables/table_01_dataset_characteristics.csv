@@ -1,0 +1,10 @@
+entity_or_component,count,category,source_artifact,snapshot_or_version
+UniProtKB Proteins,16,canonical_kb,knowledge_base/manifest.json,2.0.0-alpha
+HGNC Genes,16,canonical_kb,knowledge_base/manifest.json,2.0.0-alpha
+ClinVar Variants,160,canonical_kb,knowledge_base/manifest.json,2.0.0-alpha
+Evidence Records,16,canonical_kb,knowledge_base/manifest.json,2.0.0-alpha
+Canonical Biomedical Rules,3,canonical_rules_only,knowledge_base/rules/biomedical_rules.json,2.0.0-alpha
+Knowledge Graph Nodes,211,canonical_kg,backend/graph/builder.py,118b8b6f1c45e271
+Knowledge Graph Edges,176,canonical_kg,backend/graph/builder.py,118b8b6f1c45e271
+Indexed RAG Corpus Documents,176,canonical_rag,backend/rag/corpus.py,2.0.0-alpha
+PubMed Literature Corpus,49,literature_benchmark,research/literature_benchmark/results/run_manifest.json,430f159f456768f2

@@ -4,11 +4,10 @@
 
 ### *Explainable Protein Intelligence & In-Silico Structural Bioinformatics Platform*
 
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-00F2FE?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
-[![Streamlit](https://img.shields.io/badge/Streamlit-1.30%2B-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io)
+[![Python 3.11](https://img.shields.io/badge/Python-3.11-00F2FE?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
+[![Streamlit](https://img.shields.io/badge/Streamlit-1.68-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io)
 [![AlphaFold DB](https://img.shields.io/badge/AlphaFold-EBI%20API-38BDF8?style=for-the-badge&logo=google&logoColor=white)](https://alphafold.ebi.ac.uk)
 [![LLM Engine](https://img.shields.io/badge/LLM-Groq%20%7C%20Gemini-C084FC?style=for-the-badge&logo=openai&logoColor=white)](https://groq.com)
-[![License: MIT](https://img.shields.io/badge/License-MIT-34D399?style=for-the-badge)](LICENSE)
 
 </div>
 
@@ -16,9 +15,9 @@
 
 ## ⚡ Overview
 
-**ProteonIQ** is a next-generation computational biology platform engineered to bridge the gap between 3D macromolecular structures, clinical genomics, symbolic AI rule engines, and multi-provider Large Language Models (Groq LLaMA-3.3 70B & Google Gemini 2.5 Flash).
+**ProteonIQ 2.0** is an evidence-grounded neuro-symbolic biomedical research platform integrating curated UniProtKB/ClinVar/PubMed records, formal forward/backward symbolic reasoning, NetworkX evidence graphs, uncertainty-aware abstention, and reproducible frozen benchmarks (see [REPRODUCIBILITY.md](REPRODUCIBILITY.md)).
 
-Inspired by modern bioinformatics interfaces like **`biotx.ai`** and **`Pixl.bio`**, ProteonIQ combines deep obsidian dark modes, terminal data styling, glowing ATGC sequence strips, and 13 modular interactive toolkits.
+ProteonIQ preserves a Streamlit workspace with 14 modular views including the **Research Benchmarks** explorer, **AI Reasoning** evidence inspector, **Knowledge Graph**, **Mutation Simulator**, **Live Literature**, and **PDF/CSV/JSON Reports**.
 
 ---
 
@@ -164,15 +163,19 @@ Open your browser at `http://localhost:8501`.
 
 ---
 
-## 🛡️ Research Scope & Disclaimer
+## 🛡️ Research Scope, Limitations & Publication Status
 
-> **DISCLAIMER**: ProteonIQ is an educational research and computational biology reference platform. It is **NOT** intended for clinical disease diagnosis or treatment planning. All generated predictions and insights serve computational research and academic reference purposes.
+> **DISCLAIMER**: ProteonIQ 2.0 is a biomedical research framework. It is **NOT** intended for clinical disease diagnosis, variant pathogenicity classification, or treatment planning.
+
+- **Evaluated Scope:** Deterministic symbolic reasoning (`Track A n=200`, `Track B n=64`, `Track C n=40`); ClinVar missense baseline (`n=34`, Grantham `0.7688` > ProteonIQ `0.6759`, non-significant); exploratory literature (`n=5`); exploratory grounding (`n=20`, `response_required_token_failure_rate` `80%→60%`, Holm $p \ge 0.375$); exploratory A0–A7 ablation (`4/20` complete cases, `sentence_level_proxy_unsupported_pct`). Human evaluation is `NOT_EVALUATED`.
+- **Offline Reproduction:** Run `PYTHONPATH=. .venv/bin/python scripts/reproduce_research.py` (see [REPRODUCIBILITY.md](REPRODUCIBILITY.md)).
+- **Repository Publication Status:** `PENDING_REPOSITORY_PUBLICATION` (Phase 03–19 `research/` and `knowledge_base/` artifacts exist locally; `origin/main` is at `da335c2`).
 
 ---
 
 ## 📄 License
 
-Distributed under the **MIT License**. See `LICENSE` for details.
+`NO_LICENSE_FILE` — No open-source software license has been selected yet (`LICENSE` file pending author decision). Third-party biomedical data (UniProtKB, ClinVar, AlphaFold DB, RCSB PDB, PubMed) remain subject to their respective source terms.
 
 <div align="center">
   <b>Built for Modern Bioinformatics & Structural Biology Research 🧬</b>

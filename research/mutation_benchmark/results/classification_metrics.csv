@@ -1,0 +1,4 @@
+method,n_total,n_pos,n_neg,n_proteins,coverage,auroc,auroc_ci95_low,auroc_ci95_high,average_precision
+Grantham,34,23,11,8,1.0,0.7688,0.5768,0.9341,0.8848
+Neg_BLOSUM62,34,23,11,8,1.0,0.5613,0.4545,0.679,0.684
+ProteonIQ_Heuristic,34,23,11,8,1.0,0.6759,0.4916,0.858,0.8258

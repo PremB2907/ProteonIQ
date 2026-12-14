@@ -1,0 +1,5 @@
+ref_key,reason_unverified,action_required
+uniprot_consortium,Exact year/DOI/PMID of target UniProt release paper not in local frozen artifacts,Author to supply exact citation from publisher
+alphafold_db,Exact DOI/PMID of AlphaFold DB / Nature papers not verified offline,Author to supply exact citation from publisher
+clinvar_ncbi,Exact DOI/PMID of ClinVar NAR paper not verified offline,Author to supply exact citation from publisher
+

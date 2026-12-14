@@ -1,0 +1,3 @@
+track,n,accuracy,macro_f1,observed_agreement,expected_agreement,system_reference_kappa,trace_validity_rate,median_latency_ms
+Track_A_Formal,200,1.0,1.0,1.0,0.25,1.0,1.0,0.0816
+Track_B_Biomedical,64,1.0,1.0,1.0,0.25,1.0,,

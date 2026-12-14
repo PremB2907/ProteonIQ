@@ -1,0 +1,33 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "n_questions": 20,
+  "summary": [
+    {
+      "condition": "G0",
+      "n": 20,
+      "unsupported_pct": 80.0,
+      "accuracy_1_to_5_proxy": 1.8,
+      "required_claim_coverage": 0.2,
+      "citation_authenticity": null,
+      "mean_latency_ms": 837.7
+    },
+    {
+      "condition": "G1",
+      "n": 20,
+      "unsupported_pct": 65.0,
+      "accuracy_1_to_5_proxy": 2.4,
+      "required_claim_coverage": 0.35,
+      "citation_authenticity": 1.0,
+      "mean_latency_ms": 812.1
+    },
+    {
+      "condition": "G2",
+      "n": 20,
+      "unsupported_pct": 60.0,
+      "accuracy_1_to_5_proxy": 2.4,
+      "required_claim_coverage": 0.35,
+      "citation_authenticity": 1.0,
+      "mean_latency_ms": 870.0
+    }
+  ]
+}

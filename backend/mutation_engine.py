@@ -1,10 +1,10 @@
 """
-ProteonIQ - In-Silico 3D Mutation Impact Simulator Engine
-Computes amino acid substitution property changes, hydrophobic delta, side-chain clash indices,
-predicted free energy stability (ΔΔG kcal/mol), and functional impact scores.
+ProteonIQ - Educational Amino Acid Physicochemical Change Simulator
+Computes an uncalibrated, dimensionless Amino Acid Physicochemical Change Score.
+NOT a thermodynamic (ΔΔG) or clinical pathogenicity prediction model.
 """
 
-from typing import Dict, Any, List
+from typing import Dict, Any, Optional
 
 AMINO_ACID_PROPERTIES = {
     "A": {"name": "Alanine", "type": "Non-polar", "charge": 0, "hydrophobicity": 1.8, "mass": 89.1},
@@ -31,7 +31,7 @@ AMINO_ACID_PROPERTIES = {
 
 KNOWN_HOTSPOTS = {
     "TP53": [
-        {"position": 175, "wt": "R", "mut": "H", "disease": "Li-Fraumeni Syndrome / Multi-Cancer Risk", "impact": "High Structural Disruption (DNA Binding Domain)"},
+        {"position": 175, "wt": "R", "mut": "H", "disease": "Li-Fraumeni Syndrome / Multi-Cancer Risk", "impact": "DNA Binding Domain structural disruption"},
         {"position": 248, "wt": "R", "mut": "Q", "disease": "Li-Fraumeni Syndrome", "impact": "Direct Contact DNA Binding Loss"},
         {"position": 273, "wt": "R", "mut": "H", "disease": "Li-Fraumeni & Colorectal Cancer", "impact": "Electrostatic Contact Salt-Bridge Rupture"},
     ],
@@ -43,86 +43,100 @@ KNOWN_HOTSPOTS = {
         {"position": 858, "wt": "L", "mut": "R", "disease": "Non-Small Cell Lung Cancer (NSCLC)", "impact": "Kinase Activation Loop Constitutive Hyperactivation"},
         {"position": 790, "wt": "T", "mut": "M", "disease": "Gefitinib/Erlotinib Resistance", "impact": "Gatekeeper Steric Hindrance Clash"},
     ],
-    "CFTR": [
-        {"position": 508, "wt": "F", "mut": "DEL", "disease": "Cystic Fibrosis (Autosomal Recessive)", "impact": "NBD1 Domain Misfolding & Proteasomal Degradation"},
-        {"position": 551, "wt": "G", "mut": "D", "disease": "Severe Gating Defect Cystic Fibrosis", "impact": "ATP-Dependent Channel Opening Failure"},
-    ],
-    "ACE2": [
-        {"position": 31, "wt": "K", "mut": "E", "disease": "Altered Pathogen Interaction", "impact": "Disrupts SARS-CoV-2 Spike RBD Electrostatic Interface"},
-        {"position": 353, "wt": "K", "mut": "A", "disease": "Receptor Binding Alteration", "impact": "Loss of Critical Hydrophobic Contact with Viral Spike"},
-    ],
-    "INS": [
-        {"position": 89, "wt": "R", "mut": "C", "disease": "Neonatal Diabetes Mellitus", "impact": "Disrupts Proinsulin Processing & Disulfide Bond Formation"},
-    ],
-    "APP": [
-        {"position": 717, "wt": "V", "mut": "I", "disease": "Early-Onset Familial Alzheimer's Disease", "impact": "Increases Abeta-42/40 Toxic Amyloid Peptide Ratio"},
-        {"position": 693, "wt": "E", "mut": "Q", "disease": "Dutch-type Cerebral Amyloid Angiopathy", "impact": "Accelerates Vascular Amyloid Fibril Aggregation"},
-    ],
-    "TNF": [
-        {"position": 29, "wt": "L", "mut": "P", "disease": "Severe Inflammatory Response Syndrome", "impact": "Alters Trimer Interface Stability"},
-    ]
 }
 
 
 class MutationSimulatorEngine:
-    """Predicts in-silico structural and thermodynamic impacts of amino acid mutations."""
+    """Computes an educational, dimensionless Amino Acid Physicochemical Change Score."""
 
     @staticmethod
-    def simulate_mutation(protein_symbol: str, position: int, wt_aa: str, mut_aa: str) -> Dict[str, Any]:
-        wt_info = AMINO_ACID_PROPERTIES.get(wt_aa.upper(), AMINO_ACID_PROPERTIES["A"])
-        mut_info = AMINO_ACID_PROPERTIES.get(mut_aa.upper(), AMINO_ACID_PROPERTIES["G"])
+    def simulate_mutation(
+        protein_symbol: str,
+        position: int,
+        wt_aa: str,
+        mut_aa: str,
+        reference_sequence: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        wt_clean = wt_aa.strip().upper()
+        mut_clean = mut_aa.strip().upper()
 
-        # Compute metric deltas
+        if wt_clean not in AMINO_ACID_PROPERTIES:
+            return {"valid": False, "error": f"Unsupported wild-type amino acid: '{wt_aa}'"}
+        if mut_clean not in AMINO_ACID_PROPERTIES:
+            return {"valid": False, "error": f"Unsupported mutant amino acid: '{mut_aa}'"}
+        if not isinstance(position, int) or position < 1:
+            return {"valid": False, "error": f"Invalid residue position: {position}. Must be >= 1."}
+
+        if reference_sequence is not None:
+            if not reference_sequence:
+                return {"valid": False, "error": "Reference protein sequence is unavailable."}
+            if position > len(reference_sequence):
+                return {
+                    "valid": False,
+                    "error": f"Position {position} exceeds sequence length ({len(reference_sequence)}).",
+                }
+            actual_wt = reference_sequence[position - 1].upper()
+            if actual_wt != wt_clean:
+                return {
+                    "valid": False,
+                    "error": f"Wild-type mismatch at position {position}: expected '{actual_wt}', got '{wt_clean}'.",
+                    "expected_wt": actual_wt,
+                }
+
+        wt_info = AMINO_ACID_PROPERTIES[wt_clean]
+        mut_info = AMINO_ACID_PROPERTIES[mut_clean]
+
         charge_delta = mut_info["charge"] - wt_info["charge"]
         hydrophobicity_delta = round(mut_info["hydrophobicity"] - wt_info["hydrophobicity"], 2)
         mass_delta = round(mut_info["mass"] - wt_info["mass"], 1)
 
-        # Estimate Steric Clash and ΔΔG (kcal/mol)
-        is_charge_change = abs(charge_delta) > 0
-        is_aromatic_change = ("Aromatic" in wt_info["type"]) != ("Aromatic" in mut_info["type"])
-        is_proline = (wt_aa.upper() == "P") or (mut_aa.upper() == "P")
-
-        # ΔΔG calculation heuristic (positive = destabilizing)
-        ddg_score = 0.5 + abs(hydrophobicity_delta) * 0.45
-        if is_charge_change:
-            ddg_score += 1.2
-        if is_aromatic_change:
-            ddg_score += 0.9
-        if is_proline:
-            ddg_score += 1.5
-
-        ddg_score = round(ddg_score, 2)
-
-        # Pathogenicity Risk Determination
-        if ddg_score > 2.5:
-            classification = "Highly Pathogenic (De-stabilizing)"
-            risk_color = "#FB7185"
-        elif ddg_score > 1.4:
-            classification = "Moderately Pathogenic (Variant of Uncertain Significance)"
-            risk_color = "#FBBF24"
-        else:
-            classification = "Benign / Neutral Substitution"
+        if wt_clean == mut_clean:
+            score = 0.0
+            classification = "Synonymous / Identical Substitution (No Physicochemical Change)"
             risk_color = "#34D399"
+        else:
+            is_charge_change = abs(charge_delta) > 0
+            is_aromatic_change = ("Aromatic" in wt_info["type"]) != ("Aromatic" in mut_info["type"])
+            is_proline = (wt_clean == "P") or (mut_clean == "P")
+            score = 0.5 + abs(hydrophobicity_delta) * 0.45
+            if is_charge_change:
+                score += 1.2
+            if is_aromatic_change:
+                score += 0.9
+            if is_proline:
+                score += 1.5
+            score = round(score, 2)
 
-        # Check if known clinical hotspot
+            if score > 2.5:
+                classification = "High Physicochemical Divergence (Educational Heuristic)"
+                risk_color = "#FB7185"
+            elif score > 1.4:
+                classification = "Moderate Physicochemical Divergence (Educational Heuristic)"
+                risk_color = "#FBBF24"
+            else:
+                classification = "Low Physicochemical Divergence (Educational Heuristic)"
+                risk_color = "#34D399"
+
         hotspot_match = None
-        for item in KNOWN_HOTSPOTS.get(protein_symbol.upper(), []):
-            if item["position"] == position:
+        for item in KNOWN_HOTSPOTS.get(protein_symbol.strip().upper(), []):
+            if item["position"] == position and item["wt"] == wt_clean and item["mut"] == mut_clean:
                 hotspot_match = item
                 break
 
         return {
+            "valid": True,
             "protein": protein_symbol,
-            "mutation": f"{wt_aa.upper()}{position}{mut_aa.upper()}",
+            "mutation": f"{wt_clean}{position}{mut_clean}",
             "position": position,
             "wt_amino_acid": wt_info,
             "mut_amino_acid": mut_info,
             "charge_delta": charge_delta,
             "hydrophobicity_delta": hydrophobicity_delta,
             "mass_delta": mass_delta,
-            "predicted_ddg": ddg_score,
+            "physicochemical_change_score": score,
             "classification": classification,
             "risk_color": risk_color,
             "hotspot_match": hotspot_match,
-            "steric_clash_index": min(100, int(ddg_score * 32)),
+            "is_calibrated": False,
+            "disclaimer": "Educational, uncalibrated physicochemical heuristic only. Not a thermodynamic (ΔΔG) or clinical pathogenicity prediction.",
         }

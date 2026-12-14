@@ -1,0 +1,633 @@
+[
+  {
+    "uniprot_id": "P04637",
+    "symbol": "TP53",
+    "name": "Cellular tumor antigen p53",
+    "gene": "TP53",
+    "organism": "Homo sapiens",
+    "taxon_id": 9606,
+    "reviewed": true,
+    "sequence": "MEEPQSDPSVEPPLSQETFSDLWKLLPENNVLSPLPSQAMDDLMLSPDDIEQWFTEDPGPDEAPRMPEAAPPVAPAPAAPTPAAPAPAPSWPLSSSVPSQKTYQGSYGFRLGFLHSGTAKSVTCTYSPALNKMFCQLAKTCPVQLWVDSTPPPGTRVRAMAIYKQSQHMTEVVRRCPHHERCSDSDGLAPPQHLIRVEGNLRVEYLDDRNTFRHSVVVPYEPPEVGSDCTTIHYNYMCNSSCMGGMNRRPILTIITLEDSSGNLLGRNSFEVRVCACPGRDRRTEEENLRKKGEPHHELPPGSTKRALPNNTSSSPQPKKKPLDGEYFTLQIRGRERFEMFRELNEALELKDAQAGKEPGGSRAHSSHLKSKKGQSTSRHKKLMFKTEGPDSD",
+    "sequence_length": 393,
+    "subcellular_location": "Cytoplasm, Nucleus, Nucleus, PML body, Endoplasmic reticulum, Mitochondrion matrix, Cytoplasm, cytoskeleton, microtubule organizing center, centrosome, Nucleus, Cytoplasm, Nucleus, Cytoplasm, Nucleus, Cytoplasm, Nucleus, Cytoplasm, Nucleus, Cytoplasm, Nucleus, Cytoplasm, Cytoplasm",
+    "biological_function": "Multifunctional transcription factor that induces cell cycle arrest, DNA repair or apoptosis upon binding to its target DNA sequence (PubMed:11025664, PubMed:12524540, PubMed:12810724, PubMed:15186775, PubMed:15340061, PubMed:17317671, PubMed:17349958, PubMed:19556538, PubMed:20673990, PubMed:20959462, PubMed:22726440, PubMed:24051492, PubMed:24652652, PubMed:35618207, PubMed:36634798, PubMed:38653238, PubMed:9840937). Acts as a tumor suppressor in many tumor types; induces growth arrest or apoptosis depending on the physiological circumstances and cell type (PubMed:11025664, PubMed:12524540, PubMed:12810724, PubMed:15186775, PubMed:15340061, PubMed:17189187, PubMed:17317671, PubMed:17349958, PubMed:19556538, PubMed:20673990, PubMed:20959462, PubMed:22726440, PubMed:24051492, PubMed:24652652, PubMed:38653238, PubMed:9840937). Negatively regulates cell division by controlling expression of a set of genes required for this process (PubMed:11025664, PubMed:12524540, PubMed:12810724, PubMed:15186775, PubMed:15340061, PubMed:17317671, PubMed:17349958, PubMed:19556538, PubMed:20673990, PubMed:20959462, PubMed:22726440, PubMed:24051492, PubMed:24652652, PubMed:9840937). One of the activated genes is an inhibitor of cyclin-dependent kinases. Apoptosis induction seems to be mediated either by stimulation of BAX and FAS antigen expression, or by repression of Bcl-2 expression (PubMed:12524540, PubMed:17189187). Its pro-apoptotic activity is activated via its interaction with PPP1R13B/ASPP1 or TP53BP2/ASPP2 (PubMed:12524540). However, this activity is inhibited when the interaction with PPP1R13B/ASPP1 or TP53BP2/ASPP2 is displaced by PPP1R13L/iASPP (PubMed:12524540). In cooperation with mitochondrial PPIF is involved in activating oxidative stress-induced necrosis; the function is largely independent of transcription. Induces the transcription of long intergenic non-coding RNA p21 (lincRNA-p21) and lincRNA-Mkln1. LincRNA-p21 participates in TP53-dependent transcriptional repression leading to apoptosis and seems to have an effect on cell-cycle regulation. Implicated in Notch signaling cross-over. Prevents CDK7 kinase activity when associated to CAK complex in response to DNA damage, thus stopping cell cycle progression. Isoform 2 enhances the transactivation activity of isoform 1 from some but not all TP53-inducible promoters. Isoform 4 suppresses transactivation activity and impairs growth suppression mediated by isoform 1. Isoform 7 inhibits isoform 1-mediated apoptosis. Regulates the circadian clock by repressing CLOCK-BMAL1-mediated transcriptional activation of PER2 (PubMed:24051492)",
+    "disease_associations": [
+      {
+        "disease_id": "",
+        "description": "TP53 is found in increased amounts in a wide variety of transformed cells. TP53 is frequently mutated or inactivated in about 60% of cancers. TP53 defects are found in Barrett metaplasia a condition in which the normally stratified squamous epithelium of the lower esophagus is replaced by a metaplastic columnar epithelium. The condition develops as a complication in approximately 10% of patients with chronic gastroesophageal reflux disease and predisposes to the development of esophageal adenocarcinoma"
+      },
+      {
+        "disease_id": "Esophageal cancer",
+        "description": "The disease is caused by variants affecting the gene represented in this entry"
+      },
+      {
+        "disease_id": "Li-Fraumeni syndrome",
+        "description": "The disease is caused by variants affecting the gene represented in this entry"
+      },
+      {
+        "disease_id": "Squamous cell carcinoma of the head and neck",
+        "description": "The gene represented in this entry is involved in disease pathogenesis"
+      },
+      {
+        "disease_id": "Lung cancer",
+        "description": "The disease is caused by variants affecting the gene represented in this entry"
+      },
+      {
+        "disease_id": "Papilloma of choroid plexus",
+        "description": "The disease is caused by variants affecting the gene represented in this entry"
+      },
+      {
+        "disease_id": "Adrenocortical carcinoma",
+        "description": "The disease is caused by variants affecting the gene represented in this entry"
+      },
+      {
+        "disease_id": "Basal cell carcinoma 7",
+        "description": "Disease susceptibility is associated with variants affecting the gene represented in this entry"
+      },
+      {
+        "disease_id": "Bone marrow failure syndrome 5",
+        "description": "The disease is caused by variants affecting the gene represented in this entry"
+      }
+    ],
+    "source": "UniProt REST API",
+    "source_url": "https://rest.uniprot.org/uniprotkb/P04637.json",
+    "availability": "LIVE",
+    "validation": "VERIFIED",
+    "retrieved_at_utc": "2026-12-14T13:53:16.702261+00:00",
+    "is_synthetic": false,
+    "limitations": []
+  },
+  {
+    "uniprot_id": "P38398",
+    "symbol": "BRCA1",
+    "name": "Breast cancer type 1 susceptibility protein",
+    "gene": "BRCA1",
+    "organism": "Homo sapiens",
+    "taxon_id": 9606,
+    "reviewed": true,
+    "sequence": "MDLSALRVEEVQNVINAMQKILECPICLELIKEPVSTKCDHIFCKFCMLKLLNQKKGPSQCPLCKNDITKRSLQESTRFSQLVEELLKIICAFQLDTGLEYANSYNFAKKENNSPEHLKDEVSIIQSMGYRNRAKRLLQSEPENPSLQETSLSVQLSNLGTVRTLRTKQRIQPQKTSVYIELGSDSSEDTVNKATYCSVGDQELLQITPQGTRDEISLDSAKKAACEFSETDVTNTEHHQPSNNDLNTTEKRAAERHPEKYQGSSVSNLHVEPCGTNTHASSLQHENSSLLLTKDRMNVEKAEFCNKSKQPGLARSQHNRWAGSKETCNDRRTPSTEKKVDLNADPLCERKEWNKQKLPCSENPRDTEDVPWITLNSSIQKVNEWFSRSDELLGSDDSHDGESESNAKVADVLDVLNEVDEYSGSSEKIDLLASDPHEALICKSERVHSKSVESNIEDKIFGKTYRKKASLPNLSHVTENLIIGAFVTEPQIIQERPLTNKLKRKRRPTSGLHPEDFIKKADLAVQKTPEMINQGTNQTEQNGQVMNITNSGHENKTKGDSIQNEKNPNPIESLEKESAFKTKAEPISSSISNMELELNIHNSKAPKKNRLRRKSSTRHIHALELVVSRNLSPPNCTELQIDSCSSSEEIKKKKYNQMPVRHSRNLQLMEGKEPATGAKKSNKPNEQTSKRHDSDTFPELKLTNAPGSFTKCSNTSELKEFVNPSLPREEKEEKLETVKVSNNAEDPKDLMLSGERVLQTERSVESSSISLVPGTDYGTQESISLLEVSTLGKAKTEPNKCVSQCAAFENPKGLIHGCSKDNRNDTEGFKYPLGHEVNHSRETSIEMEESELDAQYLQNTFKVSKRQSFAPFSNPGNAEEECATFSAHSGSLKKQSPKVTFECEQKEENQGKNESNIKPVQTVNITAGFPVVGQKDKPVDNAKCSIKGGSRFCLSSQFRGNETGLITPNKHGLLQNPYRIPPLFPIKSFVKTKCKKNLLEENFEEHSMSPEREMGNENIPSTVSTISRNNIRENVFKEASSSNINEVGSSTNEVGSSINEIGSSDENIQAELGRNRGPKLNAMLRLGVLQPEVYKQSLPGSNCKHPEIKKQEYEEVVQTVNTDFSPYLISDNLEQPMGSSHASQVCSETPDDLLDDGEIKEDTSFAENDIKESSAVFSKSVQKGELSRSPSPFTHTHLAQGYRRGAKKLESSEENLSSEDEELPCFQHLLFGKVNNIPSQSTRHSTVATECLSKNTEENLLSLKNSLNDCSNQVILAKASQEHHLSEETKCSASLFSSQCSELEDLTANTNTQDPFLIGSSKQMRHQSESQGVGLSDKELVSDDEERGTGLEENNQEEQSMDSNLGEAASGCESETSVSEDCSGLSSQSDILTTQQRDTMQHNLIKLQQEMAELEAVLEQHGSQPSNSYPSIISDSSALEDLRNPEQSTSEKAVLTSQKSSEYPISQNPEGLSADKFEVSADSSTSKNKEPGVERSSPSKCPSLDDRWYMHSCSGSLQNRNYPSQEELIKVVDVEEQQLEESGPHDLTETSYLPRQDLEGTPYLESGISLFSDDPESDPSEDRAPESARVGNIPSSTSALKVPQLKVAESAQSPAAAHTTDTAGYNAMEESVSREKPELTASTERVNKRMSMVVSGLTPEEFMLVYKFARKHHITLTNLITEETTHVVMKTDAEFVCERTLKYFLGIAGGKWVVSYFWVTQSIKERKMLNEHDFEVRGDVVNGRNHQGPKRARESQDRKIFRGLEICCYGPFTNMPTDQLEWMVQLCGASVVKELSSFTLGTGVHPIVVVQPDAWTEDNGFHAIGQMCEAPVVTREWVLDSVALYQCQELDTYLIPQIPHSHY",
+    "sequence_length": 1863,
+    "subcellular_location": "Nucleus, Chromosome, Cytoplasm, Cytoplasm, Cytoplasm",
+    "biological_function": "E3 ubiquitin-protein ligase that specifically mediates the formation of 'Lys-6'-linked polyubiquitin chains and plays a central role in DNA repair by facilitating cellular responses to DNA damage (PubMed:10500182, PubMed:12887909, PubMed:12890688, PubMed:14976165, PubMed:16818604, PubMed:17525340, PubMed:19261748). It is unclear whether it also mediates the formation of other types of polyubiquitin chains (PubMed:12890688). The BRCA1-BARD1 heterodimer coordinates a diverse range of cellular pathways such as DNA damage repair, ubiquitination and transcriptional regulation to maintain genomic stability (PubMed:12890688, PubMed:14976165, PubMed:20351172). Regulates centrosomal microtubule nucleation (PubMed:18056443). Required for appropriate cell cycle arrests after ionizing irradiation in both the S-phase and the G2 phase of the cell cycle (PubMed:10724175, PubMed:11836499, PubMed:12183412, PubMed:19261748). Required for FANCD2 targeting to sites of DNA damage (PubMed:12887909). Inhibits lipid synthesis by binding to inactive phosphorylated ACACA and preventing its dephosphorylation (PubMed:16326698). Contributes to homologous recombination repair (HRR) via its direct interaction with PALB2, fine-tunes recombinational repair partly through its modulatory role in the PALB2-dependent loading of BRCA2-RAD51 repair machinery at DNA breaks (PubMed:19369211). Component of the BRCA1-RBBP8 complex which regulates CHEK1 activation and controls cell cycle G2/M checkpoints on DNA damage via BRCA1-mediated ubiquitination of RBBP8 (PubMed:16818604). Acts as a transcriptional activator (PubMed:20160719)",
+    "disease_associations": [
+      {
+        "disease_id": "Breast cancer",
+        "description": "Disease susceptibility is associated with variants affecting the gene represented in this entry. Mutations in BRCA1 are thought to be responsible for 45% of inherited breast cancer. Moreover, BRCA1 carriers have a 4-fold increased risk of colon cancer, whereas male carriers face a 3-fold increased risk of prostate cancer. Cells lacking BRCA1 show defects in DNA repair by homologous recombination"
+      },
+      {
+        "disease_id": "Breast-ovarian cancer, familial, 1",
+        "description": "Disease susceptibility is associated with variants affecting the gene represented in this entry. Mutations in BRCA1 are thought to be responsible for more than 80% of inherited breast-ovarian cancer"
+      },
+      {
+        "disease_id": "Ovarian cancer",
+        "description": "Disease susceptibility is associated with variants affecting the gene represented in this entry"
+      },
+      {
+        "disease_id": "Pancreatic cancer 4",
+        "description": "Disease susceptibility is associated with variants affecting the gene represented in this entry"
+      },
+      {
+        "disease_id": "Fanconi anemia, complementation group S",
+        "description": "Disease susceptibility is associated with variants affecting the gene represented in this entry"
+      }
+    ],
+    "source": "UniProt REST API",
+    "source_url": "https://rest.uniprot.org/uniprotkb/P38398.json",
+    "availability": "LIVE",
+    "validation": "VERIFIED",
+    "retrieved_at_utc": "2026-12-14T13:53:17.846785+00:00",
+    "is_synthetic": false,
+    "limitations": []
+  },
+  {
+    "uniprot_id": "P51587",
+    "symbol": "BRCA2",
+    "name": "Breast cancer type 2 susceptibility protein",
+    "gene": "BRCA2",
+    "organism": "Homo sapiens",
+    "taxon_id": 9606,
+    "reviewed": true,
+    "sequence": "MPIGSKERPTFFEIFKTRCNKADLGPISLNWFEELSSEAPPYNSEPAEESEHKNNNYEPNLFKTPQRKPSYNQLASTPIIFKEQGLTLPLYQSPVKELDKFKLDLGRNVPNSRHKSLRTVKTKMDQADDVSCPLLNSCLSESPVVLQCTHVTPQRDKSVVCGSLFHTPKFVKGRQTPKHISESLGAEVDPDMSWSSSLATPPTLSSTVLIVRNEEASETVFPHDTTANVKSYFSNHDESLKKNDRFIASVTDSENTNQREAASHGFGKTSGNSFKVNSCKDHIGKSMPNVLEDEVYETVVDTSEEDSFSLCFSKCRTKNLQKVRTSKTRKKIFHEANADECEKSKNQVKEKYSFVSEVEPNDTDPLDSNVANQKPFESGSDKISKEVVPSLACEWSQLTLSGLNGAQMEKIPLLHISSCDQNISEKDLLDTENKRKKDFLTSENSLPRISSLPKSEKPLNEETVVNKRDEEQHLESHTDCILAVKQAISGTSPVASSFQGIKKSIFRIRESPKETFNASFSGHMTDPNFKKETEASESGLEIHTVCSQKEDSLCPNLIDNGSWPATTTQNSVALKNAGLISTLKKKTNKFIYAIHDETSYKGKKIPKDQKSELINCSAQFEANAFEAPLTFANADSGLLHSSVKRSCSQNDSEEPTLSLTSSFGTILRKCSRNETCSNNTVISQDLDYKEAKCNKEKLQLFITPEADSLSCLQEGQCENDPKSKKVSDIKEEVLAAACHPVQHSKVEYSDTDFQSQKSLLYDHENASTLILTPTSKDVLSNLVMISRGKESYKMSDKLKGNNYESDVELTKNIPMEKNQDVCALNENYKNVELLPPEKYMRVASPSRKVQFNQNTNLRVIQKNQEETTSISKITVNPDSEELFSDNENNFVFQVANERNNLALGNTKELHETDLTCVNEPIFKNSTMVLYGDTGDKQATQVSIKKDLVYVLAEENKNSVKQHIKMTLGQDLKSDISLNIDKIPEKNNDYMNKWAGLLGPISNHSFGGSFRTASNKEIKLSEHNIKKSKMFFKDIEEQYPTSLACVEIVNTLALDNQKKLSKPQSINTVSAHLQSSVVVSDCKNSHITPQMLFSKQDFNSNHNLTPSQKAEITELSTILEESGSQFEFTQFRKPSYILQKSTFEVPENQMTILKTTSEECRDADLHVIMNAPSIGQVDSSKQFEGTVEIKRKFAGLLKNDCNKSASGYLTDENEVGFRGFYSAHGTKLNVSTEALQKAVKLFSDIENISEETSAEVHPISLSSSKCHDSVVSMFKIENHNDKTVSEKNNKCQLILQNNIEMTTGTFVEEITENYKRNTENEDNKYTAASRNSHNLEFDGSDSSKNDTVCIHKDETDLLFTDQHNICLKLSGQFMKEGNTQIKEDLSDLTFLEVAKAQEACHGNTSNKEQLTATKTEQNIKDFETSDTFFQTASGKNISVAKESFNKIVNFFDQKPEELHNFSLNSELHSDIRKNKMDILSYEETDIVKHKILKESVPVGTGNQLVTFQGQPERDEKIKEPTLLGFHTASGKKVKIAKESLDKVKNLFDEKEQGTSEITSFSHQWAKTLKYREACKDLELACETIEITAAPKCKEMQNSLNNDKNLVSIETVVPPKLLSDNLCRQTENLKTSKSIFLKVKVHENVEKETAKSPATCYTNQSPYSVIENSALAFYTSCSRKTSVSQTSLLEAKKWLREGIFDGQPERINTADYVGNYLYENNSNSTIAENDKNHLSEKQDTYLSNSSMSNSYSYHSDEVYNDSGYLSKNKLDSGIEPVLKNVEDQKNTSFSKVISNVKDANAYPQTVNEDICVEELVTSSSPCKNKNAAIKLSISNSNNFEVGPPAFRIASGKIVCVSHETIKKVKDIFTDSFSKVIKENNENKSKICQTKIMAGCYEALDDSEDILHNSLDNDECSTHSHKVFADIQSEEILQHNQNMSGLEKVSKISPCDVSLETSDICKCSIGKLHKSVSSANTCGIFSTASGKSVQVSDASLQNARQVFSEIEDSTKQVFSKVLFKSNEHSDQLTREENTAIRTPEHLISQKGFSYNVVNSSAFSGFSTASGKQVSILESSLHKVKGVLEEFDLIRTEHSLHYSPTSRQNVSKILPRVDKRNPEHCVNSEMEKTCSKEFKLSNNLNVEGGSSENNHSIKVSPYLSQFQQDKQQLVLGTKVSLVENIHVLGKEQASPKNVKMEIGKTETFSDVPVKTNIEVCSTYSKDSENYFETEAVEIAKAFMEDDELTDSKLPSHATHSLFTCPENEEMVLSNSRIGKRRGEPLILVGEPSIKRNLLNEFDRIIENQEKSLKASKSTPDGTIKDRRLFMHHVSLEPITCVPFRTTKERQEIQNPNFTAPGQEFLSKSHLYEHLTLEKSSSNLAVSGHPFYQVSATRNEKMRHLITTGRPTKVFVPPFKTKSHFHRVEQCVRNINLEENRQKQNIDGHGSDDSKNKINDNEIHQFNKNNSNQAVAVTFTKCEEEPLDLITSLQNARDIQDMRIKKKQRQRVFPQPGSLYLAKTSTLPRISLKAAVGGQVPSACSHKQLYTYGVSKHCIKINSKNAESFQFHTEDYFGKESLWTGKGIQLADGGWLIPSNDGKAGKEEFYRALCDTPGVDPKLISRIWVYNHYRWIIWKLAAMECAFPKEFANRCLSPERVLLQLKYRYDTEIDRSRRSAIKKIMERDDTAAKTLVLCVSDIISLSANISETSSNKTSSADTQKVAIIELTDGWYAVKAQLDPPLLAVLKNGRLTVGQKIILHGAELVGSPDACTPLEAPESLMLKISANSTRPARWYTKLGFFPDPRPFPLPLSSLFSDGGNVGCVDVIIQRAYPIQWMEKTSSGLYIFRNEREEEKEAAKYVEAQQKRLEALFTKIQEEFEEHEENTTKPYLPSRALTRQQVRALQDGAELYEAVKNAADPAYLEGYFSEEQLRALNNHRQMLNDKKQAQIQLEIRKAMESAEQKEQGLSRDVTTVWKLRIVSYSKKEKDSVILSIWRPSSDLYSLLTEGKRYRIYHLATSKSKSKSERANIQLAATKKTQYQQLPVSDEILFQIYQPREPLHFSKFLDPDFQPSCSEVDLIGFVVSVVKKTGLAPFVYLSDECYNLLAIKFWIDLNEDIIKPHMLIAASNLQWRPESKSGLLTLFAGDFSVFSASPKEGHFQETFNKMKNTVENIDILCNEAENKLMHILHANDPKWSTPTKDCTSGPYTAQIIPGTGNKLLMSSPNCEIYYQSPLSLCMAKRKSVSTPVSAQMTSKSCKGEKEIDDQKNCKKRRALDFLSRLPLPPPVSPICTFVSPAAQKAFQPPRSCGTKYETPIKKKELNSPQMTPFKKFNEISLLESNSIADEELALINTQALLSGSTGEKQFISVSESTRTAPTSSEDYLRLKRRCTTSLIKEQESSQASTEECEKNKQDTITTKKYI",
+    "sequence_length": 3418,
+    "subcellular_location": "Chromosome, Chromosome, telomere, Nucleus, Cytoplasm, cytoskeleton, microtubule organizing center, centrosome",
+    "biological_function": "Tumor suppressor protein that maintains genome stability primarily by repairing damaged DNA through homologous recombination (HR) (PubMed:11239456, PubMed:12442171, PubMed:15115758, PubMed:15199141, PubMed:15671039, PubMed:15937124, PubMed:17515903, PubMed:17515904, PubMed:18317453, PubMed:19303847, PubMed:20729832, PubMed:20729858, PubMed:20729859, PubMed:21719596, PubMed:27941124, PubMed:37499663, PubMed:37515771). Facilitates the repair of double-strand breaks (DSBs) by binding and mediating the loading of the RAD51 protein onto single-stranded DNA (ssDNA), thereby promoting the activity of RAD51, which catalyzes DNA strand exchange (PubMed:11239456, PubMed:12442171, PubMed:15937124, PubMed:17515903, PubMed:17515904, PubMed:18317453, PubMed:19303847, PubMed:20729832, PubMed:20729858, PubMed:20729859, PubMed:27941124, PubMed:37499663). BRCA2 nucleates and stabilizes RAD51 on ssDNA directly and delivers RAD51 to ssDNA-double-stranded DNA (dsDNA) junctions by sliding along dsDNA backbone (PubMed:12442171, PubMed:19303847, PubMed:37499663). RAD51 targeting to ssDNA promotes removal of replication protein-A (RPA) from ssDNA and stabilization of RAD51-ssDNA filaments by blocking ATP hydrolysis (PubMed:20729859). May play a role in the extension step after strand invasion at replication-dependent DNA double-strand breaks; together with PALB2 is involved in both POLH localization at collapsed replication forks and DNA polymerization activity (PubMed:24485656). Required to prevent R-loop-associated DNA damage and thus transcription-associated genomic instability (PubMed:24896180). Silencing of BRCA2 promotes R-loop accumulation at actively transcribed genes in replicating and non-replicating cells, suggesting that BRCA2 mediates the control of R-loop associated genomic instability, independently of its known role in homologous recombination (PubMed:24896180). Also promotes RAD51 loading to telomeric regions, facilitating telomere replication and capping (PubMed:21076401). Also required for homologous recombination during meiosis by promoting the recruitment of RAD51 and DMC1 recombinases to meiotic DSB sites, enabling proper chromosome pairing and crossing over (PubMed:26976601). Also promotes homologous recombination by inactivating the FIGNL1-FIRRM complex to protect RAD51 filament from premature disassembly (PubMed:37515771). Together with NPM1, may also regulate centrosome duplication (PubMed:21084279)",
+    "disease_associations": [
+      {
+        "disease_id": "Breast cancer",
+        "description": "Disease susceptibility is associated with variants affecting the gene represented in this entry"
+      },
+      {
+        "disease_id": "Pancreatic cancer 2",
+        "description": "The disease is caused by variants affecting the gene represented in this entry"
+      },
+      {
+        "disease_id": "Breast-ovarian cancer, familial, 2",
+        "description": "Disease susceptibility is associated with variants affecting the gene represented in this entry"
+      },
+      {
+        "disease_id": "Fanconi anemia complementation group D1",
+        "description": "The disease is caused by variants affecting the gene represented in this entry"
+      },
+      {
+        "disease_id": "Glioma 3",
+        "description": "The disease is caused by variants affecting the gene represented in this entry"
+      },
+      {
+        "disease_id": "Medulloblastoma",
+        "description": "Disease susceptibility is associated with variants affecting the gene represented in this entry"
+      }
+    ],
+    "source": "UniProt REST API",
+    "source_url": "https://rest.uniprot.org/uniprotkb/P51587.json",
+    "availability": "LIVE",
+    "validation": "VERIFIED",
+    "retrieved_at_utc": "2026-12-14T13:53:19.617096+00:00",
+    "is_synthetic": false,
+    "limitations": []
+  },
+  {
+    "uniprot_id": "P00533",
+    "symbol": "EGFR",
+    "name": "Epidermal growth factor receptor",
+    "gene": "EGFR",
+    "organism": "Homo sapiens",
+    "taxon_id": 9606,
+    "reviewed": true,
+    "sequence": "MRPSGTAGAALLALLAALCPASRALEEKKVCQGTSNKLTQLGTFEDHFLSLQRMFNNCEVVLGNLEITYVQRNYDLSFLKTIQEVAGYVLIALNTVERIPLENLQIIRGNMYYENSYALAVLSNYDANKTGLKELPMRNLQEILHGAVRFSNNPALCNVESIQWRDIVSSDFLSNMSMDFQNHLGSCQKCDPSCPNGSCWGAGEENCQKLTKIICAQQCSGRCRGKSPSDCCHNQCAAGCTGPRESDCLVCRKFRDEATCKDTCPPLMLYNPTTYQMDVNPEGKYSFGATCVKKCPRNYVVTDHGSCVRACGADSYEMEEDGVRKCKKCEGPCRKVCNGIGIGEFKDSLSINATNIKHFKNCTSISGDLHILPVAFRGDSFTHTPPLDPQELDILKTVKEITGFLLIQAWPENRTDLHAFENLEIIRGRTKQHGQFSLAVVSLNITSLGLRSLKEISDGDVIISGNKNLCYANTINWKKLFGTSGQKTKIISNRGENSCKATGQVCHALCSPEGCWGPEPRDCVSCRNVSRGRECVDKCNLLEGEPREFVENSECIQCHPECLPQAMNITCTGRGPDNCIQCAHYIDGPHCVKTCPAGVMGENNTLVWKYADAGHVCHLCHPNCTYGCTGPGLEGCPTNGPKIPSIATGMVGALLLLLVVALGIGLFMRRRHIVRKRTLRRLLQERELVEPLTPSGEAPNQALLRILKETEFKKIKVLGSGAFGTVYKGLWIPEGEKVKIPVAIKELREATSPKANKEILDEAYVMASVDNPHVCRLLGICLTSTVQLITQLMPFGCLLDYVREHKDNIGSQYLLNWCVQIAKGMNYLEDRRLVHRDLAARNVLVKTPQHVKITDFGLAKLLGAEEKEYHAEGGKVPIKWMALESILHRIYTHQSDVWSYGVTVWELMTFGSKPYDGIPASEISSILEKGERLPQPPICTIDVYMIMVKCWMIDADSRPKFRELIIEFSKMARDPQRYLVIQGDERMHLPSPTDSNFYRALMDEEDMDDVVDADEYLIPQQGFFSSPSTSRTPLLSSLSATSNNSTVACIDRNGLQSCPIKEDSFLQRYSSDPTGALTEDSIDDTFLPVPEYINQSVPKRPAGSVQNPVYHNQPLNPAPSRDPHYQDPHSTAVGNPEYLNTVQPTCVNSTFDSPAHWAQKGSHQISLDNPDYQQDFFPKEAKPNGIFKGSTAENAEYLRVAPQSSEFIGA",
+    "sequence_length": 1210,
+    "subcellular_location": "Cell membrane, Endoplasmic reticulum membrane, Golgi apparatus membrane, Nucleus membrane, Endosome, Endosome membrane, Nucleus, Secreted",
+    "biological_function": "Receptor tyrosine kinase binding ligands of the EGF family and activating several signaling cascades to convert extracellular cues into appropriate cellular responses (PubMed:10805725, PubMed:12297050, PubMed:12620237, PubMed:12873986, PubMed:15374980, PubMed:15590694, PubMed:17115032, PubMed:19560417, PubMed:21258366, PubMed:27153536, PubMed:2790960, PubMed:35538033, PubMed:9488479). Known ligands include EGF, TGFA/TGF-alpha, AREG, epigen/EPGN, BTC/betacellulin, epiregulin/EREG and HBEGF/heparin-binding EGF (PubMed:12297049, PubMed:15611079, PubMed:17909029, PubMed:20837704, PubMed:27153536, PubMed:2790960, PubMed:7679104, PubMed:8144591, PubMed:9419975). Ligand binding triggers receptor homo- and/or heterodimerization and autophosphorylation on key cytoplasmic residues (PubMed:10026169, PubMed:17349580, PubMed:18046415, PubMed:19560417, PubMed:19836242). The phosphorylated receptor recruits adapter proteins like GRB2 which in turn activates complex downstream signaling cascades (PubMed:10026169, PubMed:17349580, PubMed:18046415, PubMed:19560417, PubMed:19836242). Activates at least 4 major downstream signaling cascades including the RAS-RAF-MEK-ERK, PI3 kinase-AKT, PLCgamma-PKC and STATs modules (PubMed:27153536). May also activate the NF-kappa-B signaling cascade (PubMed:11116146). Also directly phosphorylates other proteins like RGS16, activating its GTPase activity and probably coupling the EGF receptor signaling to the G protein-coupled receptor signaling (PubMed:11602604). Also phosphorylates MUC1 and increases its interaction with SRC and CTNNB1/beta-catenin (PubMed:11483589). Positively regulates cell migration via interaction with CCDC88A/GIV which retains EGFR at the cell membrane following ligand stimulation, promoting EGFR signaling which triggers cell migration (PubMed:20462955). Acts as a positive regulator of cGAS-STING signaling by mediating tyrosine phosphorylation of STING1, promoting production of type I interferon (IFN-alpha and IFN-beta), while inhibiting STING1 ability to regulate autophagy (PubMed:32926474). Plays a role in enhancing learning and memory performance (By similarity). Plays a role in mammalian pain signaling (long-lasting hypersensitivity) (By similarity)",
+    "disease_associations": [
+      {
+        "disease_id": "Lung cancer",
+        "description": "The gene represented in this entry is involved in disease pathogenesis"
+      },
+      {
+        "disease_id": "Neonatal nephrocutaneous inflammatory syndrome",
+        "description": "The disease is caused by variants affecting the gene represented in this entry"
+      }
+    ],
+    "source": "UniProt REST API",
+    "source_url": "https://rest.uniprot.org/uniprotkb/P00533.json",
+    "availability": "LIVE",
+    "validation": "VERIFIED",
+    "retrieved_at_utc": "2026-12-14T13:53:20.549777+00:00",
+    "is_synthetic": false,
+    "limitations": []
+  },
+  {
+    "uniprot_id": "P01116",
+    "symbol": "KRAS",
+    "name": "GTPase KRas",
+    "gene": "KRAS",
+    "organism": "Homo sapiens",
+    "taxon_id": 9606,
+    "reviewed": true,
+    "sequence": "MTEYKLVVVGAGGVGKSALTIQLIQNHFVDEYDPTIEDSYRKQVVIDGETCLLDILDTAGQEEYSAMRDQYMRTGEGFLCVFAINNTKSFEDIHHYREQIKRVKDSEDVPMVLVGNKCDLPSRTVDTKQAQDLARSYGIPFIETSAKTRQRVEDAFYTLVREIRQYRLKKISKEEKTPGCVKIKKCIIM",
+    "sequence_length": 189,
+    "subcellular_location": "Cell membrane, Endomembrane system, Cytoplasm, Cell membrane",
+    "biological_function": "Signal transducer in the Ras-MAPK signaling pathway that regulates cell proliferation and survival (PubMed:22711838, PubMed:23698361). Ras proteins bind GDP/GTP and possess intrinsic GTPase activity (PubMed:20949621, PubMed:39809765). Activates MAPK1/MAPK3 resulting in phosphorylation and ultimately degradation of GJA1 (By similarity). Plays a role in promoting oncogenic events by inducing transcriptional silencing of tumor suppressor genes (TSGs) in colorectal cancer (CRC) cells in a ZNF304-dependent manner (PubMed:24623306). Recognized by LZTR1 that mediates its ubiquitination by a BCR (BTB-CUL3-RBX1) E3 ubiquitin-protein ligase complex (PubMed:40934300)",
+    "disease_associations": [
+      {
+        "disease_id": "Leukemia, acute myelogenous",
+        "description": "The disease is caused by variants affecting the gene represented in this entry"
+      },
+      {
+        "disease_id": "Leukemia, juvenile myelomonocytic",
+        "description": "The disease is caused by variants affecting the gene represented in this entry"
+      },
+      {
+        "disease_id": "Noonan syndrome 3",
+        "description": "The disease is caused by variants affecting the gene represented in this entry"
+      },
+      {
+        "disease_id": "Gastric cancer",
+        "description": "The disease is caused by variants affecting the gene represented in this entry"
+      },
+      {
+        "disease_id": "",
+        "description": "Defects in KRAS are a cause of pylocytic astrocytoma (PA). Pylocytic astrocytomas are neoplasms of the brain and spinal cord derived from glial cells which vary from histologically benign forms to highly anaplastic and malignant tumors"
+      },
+      {
+        "disease_id": "Cardiofaciocutaneous syndrome 2",
+        "description": "The disease is caused by variants affecting the gene represented in this entry"
+      },
+      {
+        "disease_id": "",
+        "description": "KRAS mutations are involved in cancer development"
+      },
+      {
+        "disease_id": "Oculoectodermal syndrome",
+        "description": "The disease is caused by variants affecting the gene represented in this entry"
+      },
+      {
+        "disease_id": "Schimmelpenning-Feuerstein-Mims syndrome",
+        "description": "The disease is caused by variants affecting the gene represented in this entry"
+      },
+      {
+        "disease_id": "RAS-associated autoimmune leukoproliferative disorder 2",
+        "description": "The disease is caused by variants affecting the gene represented in this entry"
+      }
+    ],
+    "source": "UniProt REST API",
+    "source_url": "https://rest.uniprot.org/uniprotkb/P01116.json",
+    "availability": "LIVE",
+    "validation": "VERIFIED",
+    "retrieved_at_utc": "2026-12-14T13:53:21.725416+00:00",
+    "is_synthetic": false,
+    "limitations": []
+  },
+  {
+    "uniprot_id": "P15056",
+    "symbol": "BRAF",
+    "name": "Serine/threonine-protein kinase B-raf",
+    "gene": "BRAF",
+    "organism": "Homo sapiens",
+    "taxon_id": 9606,
+    "reviewed": true,
+    "sequence": "MAALSGGGGGGAEPGQALFNGDMEPEAGAGAGAAASSAADPAIPEEVWNIKQMIKLTQEHIEALLDKFGGEHNPPSIYLEAYEEYTSKLDALQQREQQLLESLGNGTDFSVSSSASMDTVTSSSSSSLSVLPSSLSVFQNPTDVARSNPKSPQKPIVRVFLPNKQRTVVPARCGVTVRDSLKKALMMRGLIPECCAVYRIQDGEKKPIGWDTDISWLTGEELHVEVLENVPLTTHNFVRKTFFTLAFCDFCRKLLFQGFRCQTCGYKFHQRCSTEVPLMCVNYDQLDLLFVSKFFEHHPIPQEEASLAETALTSGSSPSAPASDSIGPQILTSPSPSKSIPIPQPFRPADEDHRNQFGQRDRSSSAPNVHINTIEPVNIDDLIRDQGFRGDGGSTTGLSATPPASLPGSLTNVKALQKSPGPQRERKSSSSSEDRNRMKTLGRRDSSDDWEIPDGQITVGQRIGSGSFGTVYKGKWHGDVAVKMLNVTAPTPQQLQAFKNEVGVLRKTRHVNILLFMGYSTKPQLAIVTQWCEGSSLYHHLHIIETKFEMIKLIDIARQTAQGMDYLHAKSIIHRDLKSNNIFLHEDLTVKIGDFGLATVKSRWSGSHQFEQLSGSILWMAPEVIRMQDKNPYSFQSDVYAFGIVLYELMTGQLPYSNINNRDQIIFMVGRGYLSPDLSKVRSNCPKAMKRLMAECLKKKRDERPLFPQILASIELLARSLPKIHRSASEPSLNRAGFQTEDFSLYACASPKTPIQAGGYGAFPVH",
+    "sequence_length": 766,
+    "subcellular_location": "Nucleus, Cytoplasm, Cell membrane",
+    "biological_function": "Protein kinase involved in the transduction of mitogenic signals from the cell membrane to the nucleus (Probable). Phosphorylates MAP2K1, and thereby activates the MAP kinase signal transduction pathway (PubMed:21441910, PubMed:29433126). Phosphorylates PFKFB2 (PubMed:36402789). May play a role in the postsynaptic responses of hippocampal neurons (PubMed:1508179)",
+    "disease_associations": [
+      {
+        "disease_id": "",
+        "description": "Defects in BRAF are found in a wide range of cancers"
+      },
+      {
+        "disease_id": "Colorectal cancer",
+        "description": "The disease may be caused by variants affecting the gene represented in this entry"
+      },
+      {
+        "disease_id": "Lung cancer",
+        "description": "The gene represented in this entry is involved in disease pathogenesis"
+      },
+      {
+        "disease_id": "Familial non-Hodgkin lymphoma",
+        "description": "The gene represented in this entry is involved in disease pathogenesis"
+      },
+      {
+        "disease_id": "Cardiofaciocutaneous syndrome 1",
+        "description": "The disease is caused by variants affecting the gene represented in this entry"
+      },
+      {
+        "disease_id": "Noonan syndrome 7",
+        "description": "The disease is caused by variants affecting the gene represented in this entry"
+      },
+      {
+        "disease_id": "LEOPARD syndrome 3",
+        "description": "The disease is caused by variants affecting the gene represented in this entry"
+      },
+      {
+        "disease_id": "",
+        "description": "A chromosomal aberration involving BRAF is found in pilocytic astrocytomas. A tandem duplication of 2 Mb at 7q34 leads to the expression of a KIAA1549-BRAF fusion protein with a constitutive kinase activity and inducing cell transformation"
+      }
+    ],
+    "source": "UniProt REST API",
+    "source_url": "https://rest.uniprot.org/uniprotkb/P15056.json",
+    "availability": "LIVE",
+    "validation": "VERIFIED",
+    "retrieved_at_utc": "2026-12-14T13:53:22.690341+00:00",
+    "is_synthetic": false,
+    "limitations": []
+  },
+  {
+    "uniprot_id": "P60484",
+    "symbol": "PTEN",
+    "name": "Phosphatidylinositol 3,4,5-trisphosphate 3-phosphatase and dual-specificity protein phosphatase PTEN",
+    "gene": "PTEN",
+    "organism": "Homo sapiens",
+    "taxon_id": 9606,
+    "reviewed": true,
+    "sequence": "MTAIIKEIVSRNKRRYQEDGFDLDLTYIYPNIIAMGFPAERLEGVYRNNIDDVVRFLDSKHKNHYKIYNLCAERHYDTAKFNCRVAQYPFEDHNPPQLELIKPFCEDLDQWLSEDDNHVAAIHCKAGKGRTGVMICAYLLHRGKFLKAQEALDFYGEVRTRDKKGVTIPSQRRYVYYYSYLLKNHLDYRPVALLFHKMMFETIPMFSGGTCNPQFVVCQLKVKIYSSNSGPTRREDKFMYFEFPQPLPVCGDIKVEFFHKQNKMLKKDKMFHFWVNTFFIPGPEETSEKVENGSLCDQEIDSICSIERADNDKEYLVLTLTKNDLDKANKDKANRYFSPNFKVKLYFTKTVEEPSNPEASSSTSVTPDVSDNEPDHYRYSDTTDSDPENEPFDEDQHTQITKV",
+    "sequence_length": 403,
+    "subcellular_location": "Cytoplasm, Nucleus, Nucleus, PML body, Cell projection, dendritic spine, Postsynaptic density, Secreted",
+    "biological_function": "Dual-specificity protein phosphatase, dephosphorylating tyrosine-, serine- and threonine-phosphorylated proteins (PubMed:9187108, PubMed:9256433, PubMed:9616126). Also functions as a lipid phosphatase, removing the phosphate in the D3 position of the inositol ring of PtdIns(3,4,5)P3/phosphatidylinositol 3,4,5-trisphosphate, PtdIns(3,4)P2/phosphatidylinositol 3,4-diphosphate and PtdIns3P/phosphatidylinositol 3-phosphate with a preference for PtdIns(3,4,5)P3 (PubMed:16824732, PubMed:26504226, PubMed:9593664, PubMed:9811831). Furthermore, this enzyme can also act as a cytosolic inositol 3-phosphatase acting on Ins(1,3,4,5,6)P5/inositol 1,3,4,5,6 pentakisphosphate and possibly Ins(1,3,4,5)P4/1D-myo-inositol 1,3,4,5-tetrakisphosphate (PubMed:11418101, PubMed:15979280). Antagonizes the PI3K-AKT/PKB signaling pathway by dephosphorylating phosphoinositides and thereby modulating cell cycle progression and cell survival (PubMed:31492966, PubMed:37279284). The unphosphorylated form cooperates with MAGI2 to suppress AKT1 activation (PubMed:11707428). In motile cells, suppresses the formation of lateral pseudopods and thereby promotes cell polarization and directed movement (PubMed:22279049). Dephosphorylates tyrosine-phosphorylated focal adhesion kinase and inhibits cell migration and integrin-mediated cell spreading and focal adhesion formation (PubMed:22279049). Required for growth factor-induced epithelial cell migration; growth factor stimulation induces PTEN phosphorylation which changes its binding preference from the p85 regulatory subunit of the PI3K kinase complex to DLC1 and results in translocation of the PTEN-DLC1 complex to the posterior of migrating cells to promote RHOA activation (PubMed:26166433). Meanwhile, TNS3 switches binding preference from DLC1 to p85 and the TNS3-p85 complex translocates to the leading edge of migrating cells to activate RAC1 activation (PubMed:26166433). Plays a role as a key modulator of the AKT-mTOR signaling pathway controlling the tempo of the process of newborn neurons integration during adult neurogenesis, including correct neuron positioning, dendritic development and synapse formation (By similarity). Involved in the regulation of synaptic function in excitatory hippocampal synapses. Recruited to the postsynaptic membrane upon NMDA receptor activation, is required for the modulation of synaptic activity during plasticity. Enhancement of lipid phosphatase activity is able to drive depression of AMPA receptor-mediated synaptic responses, activity required for NMDA receptor-dependent long-term depression (LTD) (By similarity). May be a negative regulator of insulin signaling and glucose metabolism in adipose tissue. The nuclear monoubiquitinated form possesses greater apoptotic potential, whereas the cytoplasmic nonubiquitinated form induces less tumor suppressive ability (PubMed:10468583, PubMed:18716620)",
+    "disease_associations": [
+      {
+        "disease_id": "Cowden syndrome 1",
+        "description": "The disease is caused by variants affecting the gene represented in this entry"
+      },
+      {
+        "disease_id": "Lhermitte-Duclos disease",
+        "description": "The disease is caused by variants affecting the gene represented in this entry"
+      },
+      {
+        "disease_id": "Squamous cell carcinoma of the head and neck",
+        "description": "The disease is caused by variants affecting the gene represented in this entry"
+      },
+      {
+        "disease_id": "Endometrial cancer",
+        "description": "Disease susceptibility is associated with variants affecting the gene represented in this entry"
+      },
+      {
+        "disease_id": "",
+        "description": "PTEN mutations are found in a subset of patients with Proteus syndrome, a genetically heterogeneous condition. The molecular diagnosis of PTEN mutation positive cases classifies Proteus syndrome patients as part of the PTEN hamartoma syndrome spectrum. As such, patients surviving the early years of Proteus syndrome are likely at a greater risk of developing malignancies"
+      },
+      {
+        "disease_id": "Glioma 2",
+        "description": "Disease susceptibility is associated with variants affecting the gene represented in this entry"
+      },
+      {
+        "disease_id": "Prostate cancer",
+        "description": "Disease susceptibility is associated with variants affecting the gene represented in this entry"
+      },
+      {
+        "disease_id": "Macrocephaly/autism syndrome",
+        "description": "The disease is caused by variants affecting the gene represented in this entry"
+      },
+      {
+        "disease_id": "",
+        "description": "A microdeletion of chromosome 10q23 involving BMPR1A and PTEN is a cause of chromosome 10q23 deletion syndrome, which shows overlapping features of the following three disorders: Bannayan-Zonana syndrome, Cowden disease and juvenile polyposis syndrome"
+      }
+    ],
+    "source": "UniProt REST API",
+    "source_url": "https://rest.uniprot.org/uniprotkb/P60484.json",
+    "availability": "LIVE",
+    "validation": "VERIFIED",
+    "retrieved_at_utc": "2026-12-14T13:53:24.431683+00:00",
+    "is_synthetic": false,
+    "limitations": []
+  },
+  {
+    "uniprot_id": "P13569",
+    "symbol": "CFTR",
+    "name": "Cystic fibrosis transmembrane conductance regulator",
+    "gene": "CFTR",
+    "organism": "Homo sapiens",
+    "taxon_id": 9606,
+    "reviewed": true,
+    "sequence": "MQRSPLEKASVVSKLFFSWTRPILRKGYRQRLELSDIYQIPSVDSADNLSEKLEREWDRELASKKNPKLINALRRCFFWRFMFYGIFLYLGEVTKAVQPLLLGRIIASYDPDNKEERSIAIYLGIGLCLLFIVRTLLLHPAIFGLHHIGMQMRIAMFSLIYKKTLKLSSRVLDKISIGQLVSLLSNNLNKFDEGLALAHFVWIAPLQVALLMGLIWELLQASAFCGLGFLIVLALFQAGLGRMMMKYRDQRAGKISERLVITSEMIENIQSVKAYCWEEAMEKMIENLRQTELKLTRKAAYVRYFNSSAFFFSGFFVVFLSVLPYALIKGIILRKIFTTISFCIVLRMAVTRQFPWAVQTWYDSLGAINKIQDFLQKQEYKTLEYNLTTTEVVMENVTAFWEEGFGELFEKAKQNNNNRKTSNGDDSLFFSNFSLLGTPVLKDINFKIERGQLLAVAGSTGAGKTSLLMVIMGELEPSEGKIKHSGRISFCSQFSWIMPGTIKENIIFGVSYDEYRYRSVIKACQLEEDISKFAEKDNIVLGEGGITLSGGQRARISLARAVYKDADLYLLDSPFGYLDVLTEKEIFESCVCKLMANKTRILVTSKMEHLKKADKILILHEGSSYFYGTFSELQNLQPDFSSKLMGCDSFDQFSAERRNSILTETLHRFSLEGDAPVSWTETKKQSFKQTGEFGEKRKNSILNPINSIRKFSIVQKTPLQMNGIEEDSDEPLERRLSLVPDSEQGEAILPRISVISTGPTLQARRRQSVLNLMTHSVNQGQNIHRKTTASTRKVSLAPQANLTELDIYSRRLSQETGLEISEEINEEDLKECFFDDMESIPAVTTWNTYLRYITVHKSLIFVLIWCLVIFLAEVAASLVVLWLLGNTPLQDKGNSTHSRNNSYAVIITSTSSYYVFYIYVGVADTLLAMGFFRGLPLVHTLITVSKILHHKMLHSVLQAPMSTLNTLKAGGILNRFSKDIAILDDLLPLTIFDFIQLLLIVIGAIAVVAVLQPYIFVATVPVIVAFIMLRAYFLQTSQQLKQLESEGRSPIFTHLVTSLKGLWTLRAFGRQPYFETLFHKALNLHTANWFLYLSTLRWFQMRIEMIFVIFFIAVTFISILTTGEGEGRVGIILTLAMNIMSTLQWAVNSSIDVDSLMRSVSRVFKFIDMPTEGKPTKSTKPYKNGQLSKVMIIENSHVKKDDIWPSGGQMTVKDLTAKYTEGGNAILENISFSISPGQRVGLLGRTGSGKSTLLSAFLRLLNTEGEIQIDGVSWDSITLQQWRKAFGVIPQKVFIFSGTFRKNLDPYEQWSDQEIWKVADEVGLRSVIEQFPGKLDFVLVDGGCVLSHGHKQLMCLARSVLSKAKILLLDEPSAHLDPVTYQIIRRTLKQAFADCTVILCEHRIEAMLECQQFLVIEENKVRQYDSIQKLLNERSLFRQAISPSDRVKLFPHRNSSKCKSKPQIAALKEETEEEVQDTRL",
+    "sequence_length": 1480,
+    "subcellular_location": "Apical cell membrane, Early endosome membrane, Cell membrane, Recycling endosome membrane, Endoplasmic reticulum membrane, Nucleus",
+    "biological_function": "Epithelial ion channel that plays an important role in the regulation of epithelial ion and water transport and fluid homeostasis (PubMed:26823428). Mediates the transport of chloride ions across the cell membrane (PubMed:10792060, PubMed:11524016, PubMed:11707463, PubMed:12519745, PubMed:12529365, PubMed:12588899, PubMed:12727866, PubMed:15010471, PubMed:17036051, PubMed:1712898, PubMed:17182731, PubMed:19398555, PubMed:19621064, PubMed:22178883, PubMed:25330774, PubMed:26846474, PubMed:28087700, PubMed:8910473, PubMed:9804160). Possesses an intrinsic ATPase activity and utilizes ATP to gate its channel; the passive flow of anions through the channel is gated by cycles of ATP binding and hydrolysis by the ATP-binding domains (PubMed:11524016, PubMed:15284228, PubMed:26627831, PubMed:8910473). The ion channel is also permeable to HCO(3)(-); selectivity depends on the extracellular chloride concentration (PubMed:15010471, PubMed:19019741). In vitro, mediates ATP-dependent glutathione flux (PubMed:12727866). Exerts its function also by modulating the activity of other ion channels and transporters (PubMed:12403779, PubMed:22121115, PubMed:22178883, PubMed:27941075). Plays an important role in airway fluid homeostasis (PubMed:16645176, PubMed:19621064, PubMed:26823428). Contributes to the regulation of the pH and the ion content of the airway surface fluid layer and thereby plays an important role in defense against pathogens (PubMed:14668433, PubMed:16645176, PubMed:26823428). Modulates the activity of the epithelial sodium channel (ENaC) complex, in part by regulating the cell surface expression of the ENaC complex (PubMed:17182731, PubMed:17434346, PubMed:27941075). Inhibits the activity of the ENaC channel containing subunits SCNN1A, SCNN1B and SCNN1G (PubMed:17182731). Inhibits the activity of the ENaC channel containing subunits SCNN1D, SCNN1B and SCNN1G, but not of the ENaC channel containing subunits SCNN1A, SCNN1B and SCNN1G (PubMed:17182731, PubMed:27941075). May regulate bicarbonate secretion and salvage in epithelial cells by regulating the transporter SLC4A7 (PubMed:12403779). Can inhibit the chloride channel activity of ANO1 (PubMed:22178883). Plays a role in the chloride and bicarbonate homeostasis during sperm epididymal maturation and capacitation (PubMed:19923167, PubMed:27714810, PubMed:29393851)",
+    "disease_associations": [
+      {
+        "disease_id": "Cystic fibrosis",
+        "description": "The disease is caused by variants affecting the gene represented in this entry. There is some evidence that the functional defect caused by the most common variant Phe-508 DEL can be corrected by the binding to the snake phospholipase A2 crotoxin basic subunit CB. This toxin both disrupts the Phe-508 DEL-cytokeratin 8 complex, allowing for the escape from degradation, and increases the chloride channel current (PubMed:27241308)"
+      },
+      {
+        "disease_id": "Congenital bilateral absence of the vas deferens",
+        "description": "The disease is caused by variants affecting the gene represented in this entry"
+      }
+    ],
+    "source": "UniProt REST API",
+    "source_url": "https://rest.uniprot.org/uniprotkb/P13569.json",
+    "availability": "LIVE",
+    "validation": "VERIFIED",
+    "retrieved_at_utc": "2026-12-14T13:53:26.405452+00:00",
+    "is_synthetic": false,
+    "limitations": []
+  },
+  {
+    "uniprot_id": "Q9BYF1",
+    "symbol": "ACE2",
+    "name": "Angiotensin-converting enzyme 2",
+    "gene": "ACE2",
+    "organism": "Homo sapiens",
+    "taxon_id": 9606,
+    "reviewed": true,
+    "sequence": "MSSSSWLLLSLVAVTAAQSTIEEQAKTFLDKFNHEAEDLFYQSSLASWNYNTNITEENVQNMNNAGDKWSAFLKEQSTLAQMYPLQEIQNLTVKLQLQALQQNGSSVLSEDKSKRLNTILNTMSTIYSTGKVCNPDNPQECLLLEPGLNEIMANSLDYNERLWAWESWRSEVGKQLRPLYEEYVVLKNEMARANHYEDYGDYWRGDYEVNGVDGYDYSRGQLIEDVEHTFEEIKPLYEHLHAYVRAKLMNAYPSYISPIGCLPAHLLGDMWGRFWTNLYSLTVPFGQKPNIDVTDAMVDQAWDAQRIFKEAEKFFVSVGLPNMTQGFWENSMLTDPGNVQKAVCHPTAWDLGKGDFRILMCTKVTMDDFLTAHHEMGHIQYDMAYAAQPFLLRNGANEGFHEAVGEIMSLSAATPKHLKSIGLLSPDFQEDNETEINFLLKQALTIVGTLPFTYMLEKWRWMVFKGEIPKDQWMKKWWEMKREIVGVVEPVPHDETYCDPASLFHVSNDYSFIRYYTRTLYQFQFQEALCQAAKHEGPLHKCDISNSTEAGQKLFNMLRLGKSEPWTLALENVVGAKNMNVRPLLNYFEPLFTWLKDQNKNSFVGWSTDWSPYADQSIKVRISLKSALGDKAYEWNDNEMYLFRSSVAYAMRQYFLKVKNQMILFGEEDVRVANLKPRISFNFFVTAPKNVSDIIPRTEVEKAIRMSRSRINDAFRLNDNSLEFLGIQPTLGPPNQPPVSIWLIVFGVVMGVIVVGIVILIFTGIRDRKKKNKARSGENPYASIDISKGENNPGFQNTDDVQTSF",
+    "sequence_length": 805,
+    "subcellular_location": "Secreted, Cell membrane, Cytoplasm, Cell projection, cilium, Apical cell membrane, Apical cell membrane",
+    "biological_function": "Essential counter-regulatory carboxypeptidase of the renin-angiotensin hormone system that is a critical regulator of blood volume, systemic vascular resistance, and thus cardiovascular homeostasis (PubMed:27217402). Converts angiotensin I to angiotensin 1-9, a nine-amino acid peptide with anti-hypertrophic effects in cardiomyocytes, and angiotensin II to angiotensin 1-7, which then acts as a beneficial vasodilator and anti-proliferation agent, counterbalancing the actions of the vasoconstrictor angiotensin II (PubMed:10924499, PubMed:10969042, PubMed:11815627, PubMed:14504186, PubMed:19021774). Also removes the C-terminal residue from three other vasoactive peptides, neurotensin, kinetensin, and des-Arg bradykinin, but is not active on bradykinin (PubMed:10969042, PubMed:11815627). Also cleaves other biological peptides, such as apelins (apelin-13, [Pyr1]apelin-13, apelin-17, apelin-36), casomorphins (beta-casomorphin-7, neocasomorphin) and dynorphin A with high efficiency (PubMed:11815627, PubMed:27217402, PubMed:28293165). In addition, ACE2 C-terminus is homologous to collectrin and is responsible for the trafficking of the neutral amino acid transporter SL6A19 to the plasma membrane of gut epithelial cells via direct interaction, regulating its expression on the cell surface and its catalytic activity (PubMed:18424768, PubMed:19185582)",
+    "disease_associations": [],
+    "source": "UniProt REST API",
+    "source_url": "https://rest.uniprot.org/uniprotkb/Q9BYF1.json",
+    "availability": "LIVE",
+    "validation": "VERIFIED",
+    "retrieved_at_utc": "2026-12-14T13:53:27.402059+00:00",
+    "is_synthetic": false,
+    "limitations": []
+  },
+  {
+    "uniprot_id": "P01308",
+    "symbol": "INS",
+    "name": "Insulin",
+    "gene": "INS",
+    "organism": "Homo sapiens",
+    "taxon_id": 9606,
+    "reviewed": true,
+    "sequence": "MALWMRLLPLLALLALWGPDPAAAFVNQHLCGSHLVEALYLVCGERGFFYTPKTRREAEDLQVGQVELGGGPGAGSLQPLALEGSLQKRGIVEQCCTSICSLYQLENYCN",
+    "sequence_length": 110,
+    "subcellular_location": "Secreted",
+    "biological_function": "Hormone secreted by pancreatic islet beta cells, that is the principal anabolic regulator of glucose, lipid, and protein metabolism and the central controller of blood glucose homeostasis (PubMed:32291281). Acts by binding to and activating the insulin receptor INSR, a receptor tyrosine kinase, triggering INSR autophosphorylation and recruitment/phosphorylation of insulin receptor substrate proteins IRS1 and IRS2, which activate the downstream PI3K/AKT and RAS/MAPK signaling cascades (PubMed:7983060). Through the PI3K/AKT pathway, stimulates glucose uptake into skeletal muscle and adipose tissue by promoting translocation of the glucose transporter GLUT4/SLC2A4 from intracellular storage vesicles to the plasma membrane (PubMed:9235985). In liver and muscle, promotes glycogen synthesis through AKT-mediated inhibitory phosphorylation of glycogen synthase kinase-3 (GSK3), thereby activating glycogen synthase (PubMed:7763247). In the liver, suppresses hepatic glucose production by inhibiting gluconeogenesis, in part through phosphorylation and exclusion of the FOXO1 transcription factor, which downregulates the gluconeogenic enzymes PEPCK and glucose-6-phosphatase (PubMed:12754525). In adipose tissue, promotes lipogenesis and potently suppresses lipolysis, reducing the flux of free fatty acids and glycerol to the liver and thereby further restraining hepatic gluconeogenesis (PubMed:15113941)",
+    "disease_associations": [
+      {
+        "disease_id": "Hyperproinsulinemia",
+        "description": "The disease is caused by variants affecting the gene represented in this entry"
+      },
+      {
+        "disease_id": "Type 1 diabetes mellitus 2",
+        "description": "The disease is caused by variants affecting the gene represented in this entry"
+      },
+      {
+        "disease_id": "Diabetes mellitus, permanent neonatal, 4",
+        "description": "The disease is caused by variants affecting the gene represented in this entry"
+      },
+      {
+        "disease_id": "Maturity-onset diabetes of the young 10",
+        "description": "The disease is caused by variants affecting the gene represented in this entry"
+      }
+    ],
+    "source": "UniProt REST API",
+    "source_url": "https://rest.uniprot.org/uniprotkb/P01308.json",
+    "availability": "LIVE",
+    "validation": "VERIFIED",
+    "retrieved_at_utc": "2026-12-14T13:53:29.715993+00:00",
+    "is_synthetic": false,
+    "limitations": []
+  },
+  {
+    "uniprot_id": "P05067",
+    "symbol": "APP",
+    "name": "Amyloid-beta precursor protein",
+    "gene": "APP",
+    "organism": "Homo sapiens",
+    "taxon_id": 9606,
+    "reviewed": true,
+    "sequence": "MLPGLALLLLAAWTARALEVPTDGNAGLLAEPQIAMFCGRLNMHMNVQNGKWDSDPSGTKTCIDTKEGILQYCQEVYPELQITNVVEANQPVTIQNWCKRGRKQCKTHPHFVIPYRCLVGEFVSDALLVPDKCKFLHQERMDVCETHLHWHTVAKETCSEKSTNLHDYGMLLPCGIDKFRGVEFVCCPLAEESDNVDSADAEEDDSDVWWGGADTDYADGSEDKVVEVAEEEEVAEVEEEEADDDEDDEDGDEVEEEAEEPYEEATERTTSIATTTTTTTESVEEVVREVCSEQAETGPCRAMISRWYFDVTEGKCAPFFYGGCGGNRNNFDTEEYCMAVCGSAMSQSLLKTTQEPLARDPVKLPTTAASTPDAVDKYLETPGDENEHAHFQKAKERLEAKHRERMSQVMREWEEAERQAKNLPKADKKAVIQHFQEKVESLEQEAANERQQLVETHMARVEAMLNDRRRLALENYITALQAVPPRPRHVFNMLKKYVRAEQKDRQHTLKHFEHVRMVDPKKAAQIRSQVMTHLRVIYERMNQSLSLLYNVPAVAEEIQDEVDELLQKEQNYSDDVLANMISEPRISYGNDALMPSLTETKTTVELLPVNGEFSLDDLQPWHSFGADSVPANTENEVEPVDARPAADRGLTTRPGSGLTNIKTEEISEVKMDAEFRHDSGYEVHHQKLVFFAEDVGSNKGAIIGLMVGGVVIATVIVITLVMLKKKQYTSIHHGVVEVDAAVTPEERHLSKMQQNGYENPTYKFFEQMQN",
+    "sequence_length": 770,
+    "subcellular_location": "Cell membrane, Membrane, Perikaryon, Cell projection, growth cone, Membrane, clathrin-coated pit, Early endosome, Cytoplasmic vesicle, Endoplasmic reticulum, Golgi apparatus, Early endosome, Early endosome, Secreted, Cell surface, Cell surface, Nucleus, Cytoplasm",
+    "biological_function": "Functions as a cell surface receptor and performs physiological functions on the surface of neurons relevant to neurite growth, neuronal adhesion and axonogenesis. Interaction between APP molecules on neighboring cells promotes synaptogenesis (PubMed:25122912). Involved in cell mobility and transcription regulation through protein-protein interactions. Can promote transcription activation through binding to APBB1-KAT5 and inhibits Notch signaling through interaction with Numb. Couples to apoptosis-inducing pathways such as those mediated by G(o) and JIP. Inhibits G(o) alpha ATPase activity (By similarity). Acts as a kinesin I membrane receptor, mediating the axonal transport of beta-secretase and presenilin 1 (By similarity). By acting as a kinesin I membrane receptor, plays a role in axonal anterograde transport of cargo towards synapses in axons (PubMed:17062754, PubMed:23011729). Involved in copper homeostasis/oxidative stress through copper ion reduction. In vitro, copper-metallated APP induces neuronal death directly or is potentiated through Cu(2+)-mediated low-density lipoprotein oxidation. Can regulate neurite outgrowth through binding to components of the extracellular matrix such as heparin and collagen I and IV. The splice isoforms that contain the BPTI domain possess protease inhibitor activity. Induces a AGER-dependent pathway that involves activation of p38 MAPK, resulting in internalization of amyloid-beta peptide and leading to mitochondrial dysfunction in cultured cortical neurons. Provides Cu(2+) ions for GPC1 which are required for release of nitric oxide (NO) and subsequent degradation of the heparan sulfate chains on GPC1",
+    "disease_associations": [
+      {
+        "disease_id": "Alzheimer disease 1",
+        "description": "The disease is caused by variants affecting the gene represented in this entry"
+      },
+      {
+        "disease_id": "Cerebral amyloid angiopathy, APP-related",
+        "description": "The disease is caused by variants affecting the gene represented in this entry"
+      }
+    ],
+    "source": "UniProt REST API",
+    "source_url": "https://rest.uniprot.org/uniprotkb/P05067.json",
+    "availability": "LIVE",
+    "validation": "VERIFIED",
+    "retrieved_at_utc": "2026-12-14T13:53:30.885081+00:00",
+    "is_synthetic": false,
+    "limitations": []
+  },
+  {
+    "uniprot_id": "P01375",
+    "symbol": "TNF",
+    "name": "Tumor necrosis factor",
+    "gene": "TNF",
+    "organism": "Homo sapiens",
+    "taxon_id": 9606,
+    "reviewed": true,
+    "sequence": "MSTESMIRDVELAEEALPKKTGGPQGSRRCLFLSLFSFLIVAGATTLFCLLHFGVIGPQREEFPRDLSLISPLAQAVRSSSRTPSDKPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIAL",
+    "sequence_length": 233,
+    "subcellular_location": "Cell membrane, Membrane, Secreted, Secreted, Secreted",
+    "biological_function": "Cytokine that binds to TNFRSF1A/TNFR1 and TNFRSF1B/TNFBR, activating the tumor necrosis factor-mediated (TNF) signaling pathway (PubMed:16284179, PubMed:33495445, PubMed:3883195, PubMed:6392892, PubMed:9435233). The TNF signaling pathway acts as a master regulator of the immune system, which either (1) promotes cell survival and inflammation by activating the canonical NF-kappa-B pathway or (2) trigger programmed cell death (apoptosis and necroptosis) (PubMed:16284179). Impairs regulatory T-cells (Treg) function in individuals with rheumatoid arthritis via FOXP3 dephosphorylation: acts by up-regulating the expression of protein phosphatase 1 (PP1), which dephosphorylates the key 'Ser-418' residue of FOXP3, thereby inactivating FOXP3 and rendering Treg cells functionally defective (PubMed:23396208). Key mediator of cell death in the anticancer action of BCG-stimulated neutrophils in combination with DIABLO/SMAC mimetic in the RT4v6 bladder cancer cell line (PubMed:16829952, PubMed:22517918, PubMed:23396208). Induces insulin resistance in adipocytes via inhibition of insulin-induced IRS1 tyrosine phosphorylation and insulin-induced glucose uptake (By similarity). Induces GKAP42 protein degradation in adipocytes which is partially responsible for TNF-induced insulin resistance (By similarity). Plays a role in angiogenesis by inducing VEGF production synergistically with IL1B and IL6 (PubMed:12794819). Promotes osteoclastogenesis and therefore mediates bone resorption (By similarity)",
+    "disease_associations": [
+      {
+        "disease_id": "Psoriatic arthritis",
+        "description": "Disease susceptibility is associated with variants affecting the gene represented in this entry"
+      },
+      {
+        "disease_id": "Immunodeficiency 127",
+        "description": "The disease may be caused by variants affecting the gene represented in this entry"
+      }
+    ],
+    "source": "UniProt REST API",
+    "source_url": "https://rest.uniprot.org/uniprotkb/P01375.json",
+    "availability": "LIVE",
+    "validation": "VERIFIED",
+    "retrieved_at_utc": "2026-12-14T13:53:32.347599+00:00",
+    "is_synthetic": false,
+    "limitations": []
+  },
+  {
+    "uniprot_id": "P00441",
+    "symbol": "SOD1",
+    "name": "Superoxide dismutase [Cu-Zn]",
+    "gene": "SOD1",
+    "organism": "Homo sapiens",
+    "taxon_id": 9606,
+    "reviewed": true,
+    "sequence": "MATKAVCVLKGDGPVQGIINFEQKESNGPVKVWGSIKGLTEGLHGFHVHEFGDNTAGCTSAGPHFNPLSRKHGGPKDEERHVGDLGNVTADKDGVADVSIEDSVISLSGDHCIIGRTLVVHEKADDLGKGGNEESTKTGNAGSRLACGVIGIAQ",
+    "sequence_length": 154,
+    "subcellular_location": "Cytoplasm, Nucleus",
+    "biological_function": "Destroys radicals which are normally produced within the cells and which are toxic to biological systems (PubMed:18948262, PubMed:24140062). Catalyzes the oxidation of hydrogen sulfide (H2S) to sulfate, playing an important role in detoxifying H2S and limiting the accumulation of reactive sulfur species (RSS) such as persulfides and polysulfides (PubMed:36630448)",
+    "disease_associations": [
+      {
+        "disease_id": "Amyotrophic lateral sclerosis 1",
+        "description": "The disease is caused by variants affecting the gene represented in this entry"
+      },
+      {
+        "disease_id": "Spastic tetraplegia and axial hypotonia, progressive",
+        "description": "The disease is caused by variants affecting the gene represented in this entry"
+      }
+    ],
+    "source": "UniProt REST API",
+    "source_url": "https://rest.uniprot.org/uniprotkb/P00441.json",
+    "availability": "LIVE",
+    "validation": "VERIFIED",
+    "retrieved_at_utc": "2026-12-14T13:53:33.748946+00:00",
+    "is_synthetic": false,
+    "limitations": []
+  },
+  {
+    "uniprot_id": "P01130",
+    "symbol": "LDLR",
+    "name": "Low-density lipoprotein receptor",
+    "gene": "LDLR",
+    "organism": "Homo sapiens",
+    "taxon_id": 9606,
+    "reviewed": true,
+    "sequence": "MGPWGWKLRWTVALLLAAAGTAVGDRCERNEFQCQDGKCISYKWVCDGSAECQDGSDESQETCLSVTCKSGDFSCGGRVNRCIPQFWRCDGQVDCDNGSDEQGCPPKTCSQDEFRCHDGKCISRQFVCDSDRDCLDGSDEASCPVLTCGPASFQCNSSTCIPQLWACDNDPDCEDGSDEWPQRCRGLYVFQGDSSPCSAFEFHCLSGECIHSSWRCDGGPDCKDKSDEENCAVATCRPDEFQCSDGNCIHGSRQCDREYDCKDMSDEVGCVNVTLCEGPNKFKCHSGECITLDKVCNMARDCRDWSDEPIKECGTNECLDNNGGCSHVCNDLKIGYECLCPDGFQLVAQRRCEDIDECQDPDTCSQLCVNLEGGYKCQCEEGFQLDPHTKACKAVGSIAYLFFTNRHEVRKMTLDRSEYTSLIPNLRNVVALDTEVASNRIYWSDLSQRMICSTQLDRAHGVSSYDTVISRDIQAPDGLAVDWIHSNIYWTDSVLGTVSVADTKGVKRKTLFRENGSKPRAIVVDPVHGFMYWTDWGTPAKIKKGGLNGVDIYSLVTENIQWPNGITLDLLSGRLYWVDSKLHSISSIDVNGGNRKTILEDEKRLAHPFSLAVFEDKVFWTDIINEAIFSANRLTGSDVNLLAENLLSPEDMVLFHNLTQPRGVNWCERTTLSNGGCQYLCLPAPQINPHSPKFTCACPDGMLLARDMRSCLTEAEAAVATQETSTVRLKVSSTAVRTQHTTTRPVPDTSRLPGATPGLTTVEIVTMSHQALGDVAGRGNEKKPSSVRALSIVLPIVLLVFLCLGVFLLWKNWRLKNINSINFDNPVYQKTTEDEVHICHNQDGYSYPSRQMVSLEDDVA",
+    "sequence_length": 860,
+    "subcellular_location": "Cell membrane, Membrane, clathrin-coated pit, Golgi apparatus, Early endosome, Late endosome, Lysosome",
+    "biological_function": "Binds low density lipoprotein /LDL, the major cholesterol-carrying lipoprotein of plasma, and transports it into cells by endocytosis. In order to be internalized, the receptor-ligand complexes must first cluster into clathrin-coated pits. Forms a ternary complex with PGRMC1 and TMEM97 receptors which increases LDLR-mediated LDL internalization (PubMed:30443021)",
+    "disease_associations": [
+      {
+        "disease_id": "Hypercholesterolemia, familial, 1",
+        "description": "The disease is caused by variants affecting the gene represented in this entry"
+      }
+    ],
+    "source": "UniProt REST API",
+    "source_url": "https://rest.uniprot.org/uniprotkb/P01130.json",
+    "availability": "LIVE",
+    "validation": "VERIFIED",
+    "retrieved_at_utc": "2026-12-14T13:53:34.979532+00:00",
+    "is_synthetic": false,
+    "limitations": []
+  },
+  {
+    "uniprot_id": "P68871",
+    "symbol": "HBB",
+    "name": "Hemoglobin subunit beta",
+    "gene": "HBB",
+    "organism": "Homo sapiens",
+    "taxon_id": 9606,
+    "reviewed": true,
+    "sequence": "MVHLTPEEKSAVTALWGKVNVDEVGGEALGRLLVVYPWTQRFFESFGDLSTPDAVMGNPKVKAHGKKVLGAFSDGLAHLDNLKGTFATLSELHCDKLHVDPENFRLLGNVLVCVLAHHFGKEFTPPVQAAYQKVVAGVANALAHKYH",
+    "sequence_length": 147,
+    "subcellular_location": "Unavailable",
+    "biological_function": "Involved in oxygen transport from the lung to the various peripheral tissues",
+    "disease_associations": [
+      {
+        "disease_id": "Heinz body anemias",
+        "description": "The disease may be caused by variants affecting the gene represented in this entry"
+      },
+      {
+        "disease_id": "Beta-thalassemia",
+        "description": "The disease is caused by variants affecting the gene represented in this entry"
+      },
+      {
+        "disease_id": "Sickle cell disease",
+        "description": "The disease is caused by variants affecting the gene represented in this entry"
+      },
+      {
+        "disease_id": "Beta-thalassemia, dominant, inclusion body type",
+        "description": "The disease is caused by variants affecting the gene represented in this entry"
+      }
+    ],
+    "source": "UniProt REST API",
+    "source_url": "https://rest.uniprot.org/uniprotkb/P68871.json",
+    "availability": "LIVE",
+    "validation": "VERIFIED",
+    "retrieved_at_utc": "2026-12-14T13:53:36.616670+00:00",
+    "is_synthetic": false,
+    "limitations": []
+  },
+  {
+    "uniprot_id": "Q13315",
+    "symbol": "ATM",
+    "name": "Serine-protein kinase ATM",
+    "gene": "ATM",
+    "organism": "Homo sapiens",
+    "taxon_id": 9606,
+    "reviewed": true,
+    "sequence": "MSLVLNDLLICCRQLEHDRATERKKEVEKFKRLIRDPETIKHLDRHSDSKQGKYLNWDAVFRFLQKYIQKETECLRIAKPNVSASTQASRQKKMQEISSLVKYFIKCANRRAPRLKCQELLNYIMDTVKDSSNGAIYGADCSNILLKDILSVRKYWCEISQQQWLELFSVYFRLYLKPSQDVHRVLVARIIHAVTKGCCSQTDGLNSKFLDFFSKAIQCARQEKSSSGLNHILAALTIFLKTLAVNFRIRVCELGDEILPTLLYIWTQHRLNDSLKEVIIELFQLQIYIHHPKGAKTQEKGAYESTKWRSILYNLYDLLVNEISHIGSRGKYSSGFRNIAVKENLIELMADICHQVFNEDTRSLEISQSYTTTQRESSDYSVPCKRKKIELGWEVIKDHLQKSQNDFDLVPWLQIATQLISKYPASLPNCELSPLLMILSQLLPQQRHGERTPYVLRCLTEVALCQDKRSNLESSQKSDLLKLWNKIWCITFRGISSEQIQAENFGLLGAIIQGSLVEVDREFWKLFTGSACRPSCPAVCCLTLALTTSIVPGTVKMGIEQNMCEVNRSFSLKESIMKWLLFYQLEGDLENSTEVPPILHSNFPHLVLEKILVSLTMKNCKAAMNFFQSVPECEHHQKDKEELSFSEVEELFLQTTFDKMDFLTIVRECGIEKHQSSIGFSVHQNLKESLDRCLLGLSEQLLNNYSSEITNSETLVRCSRLLVGVLGCYCYMGVIAEEEAYKSELFQKAKSLMQCAGESITLFKNKTNEEFRIGSLRNMMQLCTRCLSNCTKKSPNKIASGFFLRLLTSKLMNDIADICKSLASFIKKPFDRGEVESMEDDTNGNLMEVEDQSSMNLFNDYPDSSVSDANEPGESQSTIGAINPLAEEYLSKQDLLFLDMLKFLCLCVTTAQTNTVSFRAADIRRKLLMLIDSSTLEPTKSLHLHMYLMLLKELPGEEYPLPMEDVLELLKPLSNVCSLYRRDQDVCKTILNHVLHVVKNLGQSNMDSENTRDAQGQFLTVIGAFWHLTKERKYIFSVRMALVNCLKTLLEADPYSKWAILNVMGKDFPVNEVFTQFLADNHHQVRMLAAESINRLFQDTKGDSSRLLKALPLKLQQTAFENAYLKAQEGMREMSHSAENPETLDEIYNRKSVLLTLIAVVLSCSPICEKQALFALCKSVKENGLEPHLVKKVLEKVSETFGYRRLEDFMASHLDYLVLEWLNLQDTEYNLSSFPFILLNYTNIEDFYRSCYKVLIPHLVIRSHFDEVKSIANQIQEDWKSLLTDCFPKILVNILPYFAYEGTRDSGMAQQRETATKVYDMLKSENLLGKQIDHLFISNLPEIVVELLMTLHEPANSSASQSTDLCDFSGDLDPAPNPPHFPSHVIKATFAYISNCHKTKLKSILEILSKSPDSYQKILLAICEQAAETNNVYKKHRILKIYHLFVSLLLKDIKSGLGGAWAFVLRDVIYTLIHYINQRPSCIMDVSLRSFSLCCDLLSQVCQTAVTYCKDALENHLHVIVGTLIPLVYEQVEVQKQVLDLLKYLVIDNKDNENLYITIKLLDPFPDHVVFKDLRITQQKIKYSRGPFSLLEEINHFLSVSVYDALPLTRLEGLKDLRRQLELHKDQMVDIMRASQDNPQDGIMVKLVVNLLQLSKMAINHTGEKEVLEAVGSCLGEVGPIDFSTIAIQHSKDASYTKALKLFEDKELQWTFIMLTYLNNTLVEDCVKVRSAAVTCLKNILATKTGHSFWEIYKMTTDPMLAYLQPFRTSRKKFLEVPRFDKENPFEGLDDINLWIPLSENHDIWIKTLTCAFLDSGGTKCEILQLLKPMCEVKTDFCQTVLPYLIHDILLQDTNESWRNLLSTHVQGFFTSCLRHFSQTSRSTTPANLDSESEHFFRCCLDKKSQRTMLAVVDYMRRQKRPSSGTIFNDAFWLDLNYLEVAKVAQSCAAHFTALLYAEIYADKKSMDDQEKRSLAFEEGSQSTTISSLSEKSKEETGISLQDLLLEIYRSIGEPDSLYGCGGGKMLQPITRLRTYEHEAMWGKALVTYDLETAIPSSTRQAGIIQALQNLGLCHILSVYLKGLDYENKDWCPELEELHYQAAWRNMQWDHCTSVSKEVEGTSYHESLYNALQSLRDREFSTFYESLKYARVKEVEEMCKRSLESVYSLYPTLSRLQAIGELESIGELFSRSVTHRQLSEVYIKWQKHSQLLKDSDFSFQEPIMALRTVILEILMEKEMDNSQRECIKDILTKHLVELSILARTFKNTQLPERAIFQIKQYNSVSCGVSEWQLEEAQVFWAKKEQSLALSILKQMIKKLDASCAANNPSLKLTYTECLRVCGNWLAETCLENPAVIMQTYLEKAVEVAGNYDGESSDELRNGKMKAFLSLARFSDTQYQRIENYMKSSEFENKQALLKRAKEEVGLLREHKIQTNRYTVKVQRELELDELALRALKEDRKRFLCKAVENYINCLLSGEEHDMWVFRLCSLWLENSGVSEVNGMMKRDGMKIPTYKFLPLMYQLAARMGTKMMGGLGFHEVLNNLISRISMDHPHHTLFIILALANANRDEFLTKPEVARRSRITKNVPKQSSQLDEDRTEAANRIICTIRSRRPQMVRSVEALCDAYIILANLDATQWKTQRKGINIPADQPITKLKNLEDVVVPTMEIKVDHTGEYGNLVTIQSFKAEFRLAGGVNLPKIIDCVGSDGKERRQLVKGRDDLRQDAVMQQVFQMCNTLLQRNTETRKRKLTICTYKVVPLSQRSGVLEWCTGTVPIGEFLVNNEDGAHKRYRPNDFSAFQCQKKMMEVQKKSFEEKYEVFMDVCQNFQPVFRYFCMEKFLDPAIWFEKRLAYTRSVATSSIVGYILGLGDRHVQNILINEQSAELVHIDLGVAFEQGKILPTPETVPFRLTRDIVDGMGITGVEGVFRRCCEKTMEVMRNSQETLLTIVEVLLYDPLFDWTMNPLKALYLQQRPEDETELHPTLNADDQECKRNLSDIDQSFNKVAERVLMRLQEKLKGVEEGTVLSVGGQVNLLIQQAIDPKNLSRLFPGWKAWV",
+    "sequence_length": 3056,
+    "subcellular_location": "Nucleus, Cytoplasmic vesicle, Cytoplasm, cytoskeleton, microtubule organizing center, centrosome, Peroxisome matrix",
+    "biological_function": "Serine/threonine protein kinase which activates checkpoint signaling upon double strand breaks (DSBs), apoptosis and genotoxic stresses such as ionizing ultraviolet A light (UVA), thereby acting as a DNA damage sensor (PubMed:10550055, PubMed:10839545, PubMed:10910365, PubMed:12556884, PubMed:14871926, PubMed:15064416, PubMed:15448695, PubMed:15456891, PubMed:15790808, PubMed:15916964, PubMed:17923702, PubMed:21757780, PubMed:24534091, PubMed:27941124, PubMed:35076389, PubMed:9733514). Recognizes the substrate consensus sequence [ST]-Q (PubMed:10550055, PubMed:10839545, PubMed:10910365, PubMed:12556884, PubMed:14871926, PubMed:15448695, PubMed:15456891, PubMed:15916964, PubMed:17923702, PubMed:24534091, PubMed:27941124, PubMed:9733514). Phosphorylates 'Ser-139' of histone variant H2AX at double strand breaks (DSBs), thereby regulating DNA damage response mechanism (By similarity). Also plays a role in pre-B cell allelic exclusion, a process leading to expression of a single immunoglobulin heavy chain allele to enforce clonality and monospecific recognition by the B-cell antigen receptor (BCR) expressed on individual B-lymphocytes. After the introduction of DNA breaks by the RAG complex on one immunoglobulin allele, acts by mediating a repositioning of the second allele to pericentromeric heterochromatin, preventing accessibility to the RAG complex and recombination of the second allele. Also involved in signal transduction and cell cycle control. May function as a tumor suppressor. Necessary for activation of ABL1 and SAPK. Phosphorylates DYRK2, CHEK2, p53/TP53, FBXW7, FANCD2, NFKBIA, BRCA1, CREBBP/CBP, RBBP8/CTIP, FBXO46, MRE11, nibrin (NBN), RAD50, RAD17, PELI1, TERF1, UFL1, RAD9, UBQLN4, UCHL3 and DCLRE1C (PubMed:10550055, PubMed:10766245, PubMed:10802669, PubMed:10839545, PubMed:10910365, PubMed:10973490, PubMed:11375976, PubMed:12086603, PubMed:15456891, PubMed:19965871, PubMed:21757780, PubMed:24534091, PubMed:26240375, PubMed:26774286, PubMed:27941124, PubMed:30171069, PubMed:30612738, PubMed:30886146, PubMed:30952868, PubMed:38128537, PubMed:9733515, PubMed:9843217). May play a role in vesicle and/or protein transport. Could play a role in T-cell development, gonad and neurological function. Plays a role in replication-dependent histone mRNA degradation. Binds DNA ends. Phosphorylation of DYRK2 in nucleus in response to genotoxic stress prevents its MDM2-mediated ubiquitination and subsequent proteasome degradation (PubMed:19965871). Phosphorylates ATF2 which stimulates its function in DNA damage response (PubMed:15916964). Phosphorylates ERCC6 which is essential for its chromatin remodeling activity at DNA double-strand breaks (PubMed:29203878). Phosphorylates TTC5/STRAP at 'Ser-203' in the cytoplasm in response to DNA damage, which promotes TTC5/STRAP nuclear localization (PubMed:15448695). Also involved in pexophagy by mediating phosphorylation of PEX5: translocated to peroxisomes in response to reactive oxygen species (ROS), and catalyzes phosphorylation of PEX5, promoting PEX5 ubiquitination and induction of pexophagy (PubMed:26344566)",
+    "disease_associations": [
+      {
+        "disease_id": "Ataxia telangiectasia",
+        "description": "The disease is caused by variants affecting the gene represented in this entry"
+      },
+      {
+        "disease_id": "",
+        "description": "Defects in ATM may contribute to T-cell acute lymphoblastic leukemia (TALL) and T-prolymphocytic leukemia (TPLL). TPLL is characterized by a high white blood cell count, with a predominance of prolymphocytes, marked splenomegaly, lymphadenopathy, skin lesions and serous effusion. The clinical course is highly aggressive, with poor response to chemotherapy and short survival time. TPLL occurs both in adults as a sporadic disease and in younger AT patients"
+      },
+      {
+        "disease_id": "",
+        "description": "Defects in ATM may contribute to B-cell non-Hodgkin lymphomas (BNHL), including mantle cell lymphoma (MCL)"
+      },
+      {
+        "disease_id": "",
+        "description": "Defects in ATM may contribute to B-cell chronic lymphocytic leukemia (BCLL). BCLL is the commonest form of leukemia in the elderly. It is characterized by the accumulation of mature CD5+ B-lymphocytes, lymphadenopathy, immunodeficiency and bone marrow failure"
+      }
+    ],
+    "source": "UniProt REST API",
+    "source_url": "https://rest.uniprot.org/uniprotkb/Q13315.json",
+    "availability": "LIVE",
+    "validation": "VERIFIED",
+    "retrieved_at_utc": "2026-12-14T13:53:38.049623+00:00",
+    "is_synthetic": false,
+    "limitations": []
+  }
+]

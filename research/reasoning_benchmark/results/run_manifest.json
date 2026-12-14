@@ -1,0 +1,60 @@
+{
+  "track_a_formal": {
+    "n": 200,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "observed_agreement": 1.0,
+    "expected_agreement": 0.25,
+    "system_reference_kappa": 1.0,
+    "trace_validity_rate": 1.0,
+    "median_latency_ms": 0.0816
+  },
+  "track_b_biomedical": {
+    "n": 64,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "observed_agreement": 1.0,
+    "expected_agreement": 0.25,
+    "system_reference_kappa": 1.0
+  },
+  "track_b_rule_metrics": {
+    "tp": 16,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "track_c_robustness": {
+    "total": 40,
+    "consistent": 40,
+    "consistency_rate": 1.0
+  },
+  "scaling": [
+    {
+      "n_rules": 10,
+      "derived_facts": 10,
+      "duration_ms": 0.927
+    },
+    {
+      "n_rules": 25,
+      "derived_facts": 25,
+      "duration_ms": 7.007
+    },
+    {
+      "n_rules": 50,
+      "derived_facts": 50,
+      "duration_ms": 43.398
+    },
+    {
+      "n_rules": 100,
+      "derived_facts": 100,
+      "duration_ms": 306.811
+    },
+    {
+      "n_rules": 250,
+      "derived_facts": 250,
+      "duration_ms": 4442.258
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "protocol_version": "1.0.0",
+  "research_questions": [
+    "RQ-S1: Formal logical correctness against independent finite-domain oracle.",
+    "RQ-S2: Source-grounded four-state hypothesis verification.",
+    "RQ-S3/S4: Conflict detection and scientific abstention.",
+    "RQ-S5: Independent inference trace validity.",
+    "RQ-S6/S7: Computational scaling and robustness."
+  ],
+  "tracks": {
+    "Track_A_Formal": 200,
+    "Track_B_Biomedical": 64,
+    "Track_C_Robustness": 40
+  },
+  "random_seed": 42,
+  "scaling_sizes": [10, 25, 50, 100, 250]
+}
+

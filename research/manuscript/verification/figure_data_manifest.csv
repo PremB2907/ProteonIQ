@@ -1,0 +1,11 @@
+figure,status,source
+figure_01_system_architecture,GENERATED,backend/app_services.py; app.py
+figure_02_evidence_reasoning_workflow,GENERATED,backend/symbolic_reasoning/; backend/evidence/
+figure_03_mutation_benchmark,GENERATED,research/mutation_benchmark/datasets/evaluation_features.csv
+figure_04_variant_mapping,GENERATED,research/mutation_benchmark/results/development_mapping_summary.json
+figure_05_reasoning_scaling,GENERATED,research/reasoning_benchmark/results/performance_results.csv
+figure_06_grounding_evaluation,GENERATED,research/grounding_benchmark/results/run_manifest.json
+figure_07_ablation_missingness,GENERATED,research/statistical_analysis/results/ablation_missingness_matrix.csv
+figure_08_ablation_results,GENERATED,research/ablation_benchmark/results/ablation_summary.csv
+figure_09_structural_case_study,UNAVAILABLE_RAW_COORDINATES,No cached PDB/CIF coordinate file in repo; summary metrics in docs/phases/09_ACTUAL_STRUCTURAL_RESULTS.md
+figure_10_reproducibility_workflow,GENERATED,scripts/reproduce_research.py

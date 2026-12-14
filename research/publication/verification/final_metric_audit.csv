@@ -1,0 +1,6 @@
+raw_metric,display_metric,status,notes
+unsupported_pct,response_required_token_failure_rate_pct,CORRECTED,Lexical token-failure rate under 256-token cap
+atomic_unsupported_pct,sentence_level_proxy_unsupported_pct,CORRECTED,Updated in table_09 and frontend research_benchmarks.py
+rule_f1 (ablation),condition_specific_rule_f1 = NOT_EVALUATED / NOT_APPLICABLE,CORRECTED,Inherited Phase 12 Rule F1 removed from condition-specific results
+accuracy_1_to_5_proxy,automated_accuracy_proxy_1_to_5,CORRECTED,Mathematically coupled to token matching; not human rating
+

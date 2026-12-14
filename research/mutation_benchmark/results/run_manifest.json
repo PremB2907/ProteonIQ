@@ -1,0 +1,45 @@
+{
+  "dataset_hash": "d461a4e4fc09c51d",
+  "n_total": 34,
+  "n_pos": 23,
+  "n_neg": 11,
+  "n_proteins": 8,
+  "metrics": [
+    {
+      "method": "Grantham",
+      "n_total": 34,
+      "n_pos": 23,
+      "n_neg": 11,
+      "n_proteins": 8,
+      "coverage": 1.0,
+      "auroc": 0.7688,
+      "auroc_ci95_low": 0.5768,
+      "auroc_ci95_high": 0.9341,
+      "average_precision": 0.8848
+    },
+    {
+      "method": "Neg_BLOSUM62",
+      "n_total": 34,
+      "n_pos": 23,
+      "n_neg": 11,
+      "n_proteins": 8,
+      "coverage": 1.0,
+      "auroc": 0.5613,
+      "auroc_ci95_low": 0.4545,
+      "auroc_ci95_high": 0.679,
+      "average_precision": 0.684
+    },
+    {
+      "method": "ProteonIQ_Heuristic",
+      "n_total": 34,
+      "n_pos": 23,
+      "n_neg": 11,
+      "n_proteins": 8,
+      "coverage": 1.0,
+      "auroc": 0.6759,
+      "auroc_ci95_low": 0.4916,
+      "auroc_ci95_high": 0.858,
+      "average_precision": 0.8258
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "conditions": ["A0", "A1", "A2", "A3", "A4", "A5", "A6", "A7"],
+  "descriptions": {
+    "A0": "Full ProteonIQ",
+    "A1": "No symbolic reasoning",
+    "A2": "No knowledge graph",
+    "A3": "No LLM (deterministic symbolic + graph)",
+    "A4": "No persona adaptation",
+    "A5": "No rule trace in prompt",
+    "A6": "No backward chaining",
+    "A7": "Standalone LLM (no retrieval, no graph, no symbolic)"
+  }
+}
+

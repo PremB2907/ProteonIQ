@@ -1,6 +1,7 @@
 """
 ProteonIQ - Groq LLaMA-3 Explanation Engine
-Dedicated Groq API integration (LLaMA-3.3 70B) for persona-driven explainable AI.
+Dedicated Groq API integration for persona-driven explainable AI.
+Never fabricates protein-specific biological claims when the LLM provider is unavailable.
 """
 
 import os
@@ -8,7 +9,6 @@ from pathlib import Path
 from typing import Dict, Any, Optional
 import requests
 
-# Automatically load environment variables from root .env file if available
 ENV_PATH = Path(__file__).parent.parent / ".env"
 if ENV_PATH.exists():
     try:
@@ -22,32 +22,22 @@ if ENV_PATH.exists():
         print(f"[LLMClient] Note: Could not load .env file: {e}")
 
 PERSONA_PROMPTS = {
-    "Beginner": """
-You are an enthusiastic science communicator. Explain the given protein, its structure, and biological function using simple terms, relatable everyday analogies, and clear concepts suitable for a high school student or curious beginner. Avoid overly complex jargon.
-""",
-    "College Student": """
-You are an expert Biochemistry Professor. Explain the given protein, its sequence features, structural domains, and biological pathways at an undergraduate university level. Use standard molecular biology terminology.
-""",
-    "Medical Student": """
-You are a Clinical Geneticist and Pathophysiologist. Explain the given protein from a clinical perspective. Emphasize disease mechanisms, clinical presentation, diagnostic biomarkers, mutation consequences, and therapeutic rationale suitable for a medical student.
-""",
-    "Researcher": """
-You are a Senior Principal Scientist in Structural Biology and Drug Discovery. Provide a rigorous, academic breakdown of the protein. Discuss residue-level dynamics, AlphaFold pLDDT confidence regions, active site domain interactions, target druggability, and recent peer-reviewed literature insights.
-""",
+    "Beginner": "You are a science communicator. Explain the given protein using simple, accurate terms based only on the provided context.",
+    "College Student": "You are a Biochemistry Professor. Explain the given protein at an undergraduate level based only on the provided context.",
+    "Medical Student": "You are a Clinical Geneticist. Explain the given protein from a clinical perspective based only on the provided context.",
+    "Researcher": "You are a Principal Scientist in Structural Biology. Provide a rigorous breakdown based only on the provided context.",
 }
-
-DEFAULT_GROQ_KEY = os.getenv("GROQ_API_KEY", "")
 
 
 class UnifiedLLMClient:
-    """Dedicated Groq LLaMA-3 API client providing persona-driven biological explanations."""
+    """Dedicated Groq API client providing persona-driven biological explanations."""
 
     def __init__(self, api_key: Optional[str] = None):
-        self.api_key = api_key or os.getenv("GROQ_API_KEY") or DEFAULT_GROQ_KEY
+        self.api_key = api_key or os.getenv("GROQ_API_KEY", "")
 
     def _query_groq(self, prompt: str, system_prompt: str = "") -> Optional[str]:
         """Queries Groq API via LLaMA 3.3 70B model."""
-        key_to_use = self.api_key if self.api_key else os.getenv("GROQ_API_KEY", "")
+        key_to_use = self.api_key or os.getenv("GROQ_API_KEY", "")
         if not key_to_use:
             return None
 
@@ -56,15 +46,12 @@ class UnifiedLLMClient:
             "Authorization": f"Bearer {key_to_use}",
             "Content-Type": "application/json",
         }
-
         messages = []
         if system_prompt:
             messages.append({"role": "system", "content": system_prompt})
         messages.append({"role": "user", "content": prompt})
 
-        models_to_try = ["llama-3.3-70b-versatile", "llama3-70b-8192", "llama3-8b-8192"]
-
-        for model in models_to_try:
+        for model in ("llama-3.3-70b-versatile", "llama3-70b-8192", "llama3-8b-8192"):
             payload = {
                 "model": model,
                 "messages": messages,
@@ -74,114 +61,70 @@ class UnifiedLLMClient:
             try:
                 resp = requests.post(url, json=payload, headers=headers, timeout=12)
                 if resp.status_code == 200:
-                    data = resp.json()
-                    choices = data.get("choices", [])
+                    choices = resp.json().get("choices", [])
                     if choices:
                         return choices[0].get("message", {}).get("content", "")
             except Exception as e:
                 print(f"[LLMClient] Groq API attempt with {model} failed: {e}")
-
         return None
 
-    def generate_explanation(self, protein_symbol: str, context_text: str, persona: str = "College Student") -> str:
-        """Generates a persona-tailored explanation for a target protein."""
+    def generate_explanation_with_status(
+        self, protein_symbol: str, context_text: str, persona: str = "College Student"
+    ) -> Dict[str, Any]:
+        """Returns structured response distinguishing LLM_GENERATED, DETERMINISTIC_SUMMARY, and UNAVAILABLE."""
         system_prompt = PERSONA_PROMPTS.get(persona, PERSONA_PROMPTS["College Student"])
-        user_prompt = f"""
-Protein Target: {protein_symbol}
-Context Information:
-{context_text}
-
-Task: Please provide a detailed explanation of this protein according to your assigned persona ({persona}).
-Make sure to explain ONLY facts derived from or consistent with the provided context. Do NOT speculate or make up unverified diagnostic claims.
-"""
+        user_prompt = (
+            f"Protein Target: {protein_symbol}\n"
+            f"Context Information:\n{context_text}\n\n"
+            f"Task: Explain this protein in {persona} mode using ONLY facts from the provided context."
+        )
         res = self._query_groq(prompt=user_prompt, system_prompt=system_prompt)
         if res:
-            return res
+            return {"status": "LLM_GENERATED", "content": res, "is_llm": True}
 
-        return self._generate_fallback_explanation(protein_symbol, persona, context_text)
+        if context_text and context_text.strip():
+            return {
+                "status": "DETERMINISTIC_SUMMARY",
+                "content": f"**Deterministic Evidence Summary (LLM Provider Unavailable)**\n\nTarget: `{protein_symbol}`\n\n{context_text.strip()}",
+                "is_llm": False,
+            }
+
+        return {
+            "status": "UNAVAILABLE",
+            "content": f"LLM provider is unavailable and no verified context was provided for {protein_symbol}.",
+            "is_llm": False,
+        }
+
+    def generate_explanation(self, protein_symbol: str, context_text: str, persona: str = "College Student") -> str:
+        return self.generate_explanation_with_status(protein_symbol, context_text, persona)["content"]
 
     def ask_agent(self, user_question: str, protein_symbol: str, context_text: str, persona: str = "College Student") -> str:
-        """Answers any custom user question dynamically using persona adaptation and context grounding."""
         system_prompt = PERSONA_PROMPTS.get(persona, PERSONA_PROMPTS["College Student"])
-        full_prompt = f"""
-Protein Target: {protein_symbol}
-Known Protein Context:
-{context_text}
-
-User Question: {user_question}
-
-Task: Answer the user's question directly, accurately, and thoroughly in the persona of a {persona}. Ground your response in real biological knowledge and the provided context.
-"""
+        full_prompt = (
+            f"Protein Target: {protein_symbol}\nKnown Protein Context:\n{context_text}\n\n"
+            f"User Question: {user_question}\n"
+            f"Answer accurately in {persona} mode grounded in the provided context."
+        )
         res = self._query_groq(prompt=full_prompt, system_prompt=system_prompt)
         if res:
             return res
-
-        return f"### AI Agent Answer ({persona} Mode)\n\nRegarding **{protein_symbol}**: {user_question}\n\n{self._generate_fallback_explanation(protein_symbol, persona, context_text)}"
+        return f"LLM provider is unavailable. Cannot answer '{user_question}' for {protein_symbol} without an active LLM connection."
 
     def explain_pathway(self, pathway_name: str, protein_symbol: str) -> str:
-        """Explains biological signaling cascades or pathways."""
-        prompt = f"Explain the biological pathway '{pathway_name}' involving protein {protein_symbol} in a clear step-by-step manner."
-
-        res = self._query_groq(prompt=prompt)
+        res = self._query_groq(
+            prompt=f"Explain the biological pathway '{pathway_name}' involving protein {protein_symbol} clearly."
+        )
         if res:
             return res
-
-        return f"""
-### Biological Pathway Overview: {pathway_name} ({protein_symbol})
-
-1. **Upstream Trigger**: Signal reception or DNA damage recognition activates {protein_symbol}.
-2. **Post-Translational Modification**: Phosphorylation or ligand binding alters receptor tertiary conformation.
-3. **Downstream Cascade**: Activation of effector kinases drives targeted transcriptional programs or ion transport across cell membranes.
-4. **Cellular Response**: Homeostatic regulation, apoptosis induction, or metabolic substrate clearance.
-        """
+        return f"LLM provider is unavailable. Pathway explanation for {pathway_name} ({protein_symbol}) cannot be generated."
 
     def summarize_paper(self, paper_title: str, abstract_text: str) -> str:
-        """Summarizes a research paper into structured bullet points."""
-        prompt = f"Summarize the following scientific paper into 3 key takeaways, biological significance, and clinical relevance:\nTitle: {paper_title}\nAbstract: {abstract_text}"
-
-        res = self._query_groq(prompt=prompt)
+        res = self._query_groq(
+            prompt=f"Summarize this paper into 3 takeaways:\nTitle: {paper_title}\nAbstract: {abstract_text}"
+        )
         if res:
             return res
-
-        return f"""
-### 📄 Research Article Executive Summary
-
-- **Core Finding**: Investigates the structural and functional role of target protein in cellular physiology.
-- **Biological Significance**: Demonstrates how specific domain mutations impact structural stability and downstream substrate binding.
-- **Educational Takeaway**: Highlights target utility for diagnostic biomarker assays and targeted molecular therapies.
-        """
-
-    def _generate_fallback_explanation(self, symbol: str, persona: str, context: str) -> str:
-        """Generates realistic offline persona explanations when API key is unconfigured."""
-        if persona == "Beginner":
-            return f"""
-### 🎓 Beginner Explanation for {symbol}
-
-Think of **{symbol}** like a microscopic security guard or cellular gatekeeper inside your body! 
-
-When everything is working normally, {symbol} monitors cell health and makes sure everything runs smoothly. However, if {symbol} gets damaged or mutated, the security system stops working properly, which can lead to cellular dysfunction or disease. AlphaFold helps scientists look at the exact 3D shape of this protein so they can design helper molecules!
-"""
-        elif persona == "Medical Student":
-            return f"""
-### 🩺 Clinical Pathophysiology Overview: {symbol}
-- **Molecular Mechanism**: {symbol} functions in critical cellular homeostasis. Pathogenic mutations disrupt tertiary folding, leading to loss-of-function phenotypes or dominant-negative inhibition.
-- **Clinical Presentation**: Patients with alterations present with systemic manifestations corresponding to tissue-specific expression patterns.
-- **Diagnostic Panel**: Evaluate via targeted NGS sequencing, functional serum assays, and structural biomarker screening.
-"""
-        elif persona == "Researcher":
-            return f"""
-### 🔬 Structural Biology & Domain Analysis: {symbol}
-- **Structural Architecture**: High AlphaFold pLDDT scores in core globular domains confirm stable secondary structure elements (alpha-helices and beta-sheets).
-- **Binding Kinetics**: Active site residues coordinate cofactor engagement. Disruption of key salt bridges impairs enzymatic catalytic turnover.
-- **Therapeutic Druggability**: Small-molecule allosteric modulators or gene replacement vectors represent primary research avenues.
-"""
-        else:
-            return f"""
-### 📘 Academic Summary: {symbol}
-
-**{symbol}** plays a central biological role in cellular signaling and physiological regulation. AlphaFold 3D models provide sub-nanometer structural resolution, enabling detailed mapping of residue-level interactions and associated disease mechanisms.
-"""
+        return "LLM provider is unavailable. Research paper summary cannot be generated."
 
 
-# Singleton LLM client
 llm_client = UnifiedLLMClient()

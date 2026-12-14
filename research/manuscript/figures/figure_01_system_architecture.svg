@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="460" viewBox="0 0 880 460">
+<rect width="880" height="460" fill="#FFFFFF"/>
+<text x="440.0" y="28.0" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#0F172A" text-anchor="middle">Figure 1. ProteonIQ 2.0 Implemented Neuro-Symbolic Architecture</text>
+<text x="440.0" y="46.0" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="middle">Solid borders: canonical production modules | Dashed borders: optional / partially integrated or exploratory</text>
+<rect x="40.0" y="80.0" width="170.0" height="70.0" rx="4.0" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.2"/>
+<text x="125.0" y="108.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle">Biomedical Sources</text>
+<text x="125.0" y="128.0" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" fill="#334155" text-anchor="middle">UniProt, ClinVar, PubMed, AlphaFold</text>
+<rect x="240.0" y="80.0" width="170.0" height="70.0" rx="4.0" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.2"/>
+<text x="325.0" y="108.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle">Validation &amp; Provenance</text>
+<text x="325.0" y="128.0" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" fill="#334155" text-anchor="middle">SafeHTTPClient, Cache Quarantine</text>
+<rect x="440.0" y="80.0" width="170.0" height="70.0" rx="4.0" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.2"/>
+<text x="525.0" y="108.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle">Knowledge Base</text>
+<text x="525.0" y="128.0" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" fill="#334155" text-anchor="middle">16 Proteins, 160 Variants, 3 Rules</text>
+<rect x="640.0" y="80.0" width="200.0" height="70.0" rx="4.0" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.2"/>
+<text x="740.0" y="108.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle">Evidence &amp; Abstention</text>
+<text x="740.0" y="128.0" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" fill="#334155" text-anchor="middle">Open-world, Conflicts, Policy</text>
+<rect x="40.0" y="200.0" width="220.0" height="80.0" rx="4.0" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.2"/>
+<text x="150.0" y="228.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle">Symbolic Reasoning</text>
+<text x="150.0" y="248.0" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" fill="#334155" text-anchor="middle">Forward &amp; Backward Chaining + Traces</text>
+<rect x="300.0" y="200.0" width="220.0" height="80.0" rx="4.0" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.2"/>
+<text x="410.0" y="228.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle">Knowledge Graph</text>
+<text x="410.0" y="248.0" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" fill="#334155" text-anchor="middle">NetworkX MultiDiGraph (211N / 176E)</text>
+<rect x="560.0" y="200.0" width="280.0" height="80.0" rx="4.0" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="700.0" y="228.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle">Lexical RAG &amp; Gateway</text>
+<text x="700.0" y="248.0" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" fill="#334155" text-anchor="middle">176 Docs, Citation Validator, Groq API</text>
+<rect x="40.0" y="330.0" width="380.0" height="85.0" rx="4.0" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.2"/>
+<text x="230.0" y="358.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle">Streamlit Research Workspace</text>
+<text x="230.0" y="378.0" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" fill="#334155" text-anchor="middle">14 Views, Research Benchmarks, Sanitized Exports</text>
+<rect x="460.0" y="330.0" width="380.0" height="85.0" rx="4.0" fill="#F1F5F9" stroke="#475569" stroke-width="1.2"/>
+<text x="650.0" y="358.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle">Frozen Reproducibility Pipeline</text>
+<text x="650.0" y="378.0" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" fill="#334155" text-anchor="middle">49 Verified Artifacts, Hash 3ea58391c7a397a4</text>
+<line x1="210.0" y1="115.0" x2="240.0" y2="115.0" stroke="#334155" stroke-width="1.5"/>
+<line x1="240.0" y1="115.0" x2="233.0" y2="118.5" stroke="#334155" stroke-width="1.5"/>
+<line x1="240.0" y1="115.0" x2="233.0" y2="111.5" stroke="#334155" stroke-width="1.5"/>
+<line x1="410.0" y1="115.0" x2="440.0" y2="115.0" stroke="#334155" stroke-width="1.5"/>
+<line x1="440.0" y1="115.0" x2="433.0" y2="118.5" stroke="#334155" stroke-width="1.5"/>
+<line x1="440.0" y1="115.0" x2="433.0" y2="111.5" stroke="#334155" stroke-width="1.5"/>
+<line x1="610.0" y1="115.0" x2="640.0" y2="115.0" stroke="#334155" stroke-width="1.5"/>
+<line x1="640.0" y1="115.0" x2="633.0" y2="118.5" stroke="#334155" stroke-width="1.5"/>
+<line x1="640.0" y1="115.0" x2="633.0" y2="111.5" stroke="#334155" stroke-width="1.5"/>
+<line x1="525.0" y1="150.0" x2="150.0" y2="200.0" stroke="#334155" stroke-width="1.5"/>
+<line x1="150.0" y1="200.0" x2="156.5" y2="195.6" stroke="#334155" stroke-width="1.5"/>
+<line x1="150.0" y1="200.0" x2="157.4" y2="202.5" stroke="#334155" stroke-width="1.5"/>
+<line x1="525.0" y1="150.0" x2="410.0" y2="200.0" stroke="#334155" stroke-width="1.5"/>
+<line x1="410.0" y1="200.0" x2="415.0" y2="194.0" stroke="#334155" stroke-width="1.5"/>
+<line x1="410.0" y1="200.0" x2="417.8" y2="200.4" stroke="#334155" stroke-width="1.5"/>
+<line x1="520.0" y1="240.0" x2="560.0" y2="240.0" stroke="#334155" stroke-width="1.5"/>
+<line x1="560.0" y1="240.0" x2="553.0" y2="243.5" stroke="#334155" stroke-width="1.5"/>
+<line x1="560.0" y1="240.0" x2="553.0" y2="236.5" stroke="#334155" stroke-width="1.5"/>
+<line x1="260.0" y1="240.0" x2="300.0" y2="240.0" stroke="#334155" stroke-width="1.5"/>
+<line x1="300.0" y1="240.0" x2="293.0" y2="243.5" stroke="#334155" stroke-width="1.5"/>
+<line x1="300.0" y1="240.0" x2="293.0" y2="236.5" stroke="#334155" stroke-width="1.5"/>
+<line x1="230.0" y1="280.0" x2="230.0" y2="330.0" stroke="#334155" stroke-width="1.5"/>
+<line x1="230.0" y1="330.0" x2="226.5" y2="323.0" stroke="#334155" stroke-width="1.5"/>
+<line x1="230.0" y1="330.0" x2="233.5" y2="323.0" stroke="#334155" stroke-width="1.5"/>
+<line x1="650.0" y1="280.0" x2="650.0" y2="330.0" stroke="#334155" stroke-width="1.5"/>
+<line x1="650.0" y1="330.0" x2="646.5" y2="323.0" stroke="#334155" stroke-width="1.5"/>
+<line x1="650.0" y1="330.0" x2="653.5" y2="323.0" stroke="#334155" stroke-width="1.5"/>
+</svg>

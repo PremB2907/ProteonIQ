@@ -1,0 +1,8 @@
+source,version_or_date,applicable_terms,redistribution_status,attribution_required
+UniProtKB,2026-12-14 snapshot,CC BY 4.0 (UniProt Consortium),ATTRIBUTION_AND_TERMS_REVIEW_REQUIRED,Yes
+ClinVar (NCBI),2026-12-14 snapshot,Public Domain / NCBI Usage Policy,VERIFY_CLINICAL_DISCLAIMER_AND_ATTRIBUTION,Yes
+AlphaFold DB (EBI),AF-P04637-F1 metadata,CC BY 4.0 (EMBL-EBI / DeepMind),NO_RAW_PDB_BUNDLED_IN_REPO,Yes
+RCSB PDB,Metadata queries only,CC0 / PDB Terms,NO_RAW_PDB_BUNDLED_IN_REPO,Recommended
+PubMed / NCBI Entrez,49 metadata records,NCBI E-utilities Terms; abstracts subject to publisher copyright,METADATA_ONLY_NO_FULLTEXT_REDISTRIBUTION,Yes
+Groq API Outputs,openai/gpt-oss-120b pilot,Groq Terms of Service,AUTHOR_TERMS_REVIEW_REQUIRED,Yes
+

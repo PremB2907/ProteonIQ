@@ -1,0 +1,7 @@
+claim_id,status,audit_summary
+CLM-01,SUPPORTED_WITHIN_EVALUATED_SCOPE,Track A/B/C = 1.0000 post-fix; Track B overlaps 16-protein KB
+CLM-02,PRELIMINARY,Grantham 0.7688 > ProteonIQ 0.6759 (n=34); grouped CI95 [-0.1111, +0.2934] non-significant
+CLM-03,EXPLORATORY,G0/G1/G2 required-token failure rate 80%/65%/60% (n=20); Holm p>=0.375 non-significant
+CLM-04,INCONCLUSIVE,Ablation 4/20 complete cases; A3 deterministic template > A0; Rule F1 excluded
+CLM-05,NOT_EVALUATED,Human participant study (SUS, learning gain, clarity) not performed
+

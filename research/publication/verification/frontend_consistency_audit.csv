@@ -1,0 +1,7 @@
+item,status,location
+Grounding Metric Name,VERIFIED,frontend/views/research_benchmarks.py (response_required_token_failure_rate_pct)
+Sentence-Level Proxy Name,VERIFIED,frontend/views/research_benchmarks.py (sentence_level_proxy_unsupported_pct)
+Ablation Rule F1 Exclusion,VERIFIED,frontend/views/research_benchmarks.py (NOT_EVALUATED / NOT_APPLICABLE)
+Human Evaluation Status,VERIFIED,frontend/views/home.py (NOT_EVALUATED)
+Sanitized CSV/JSON Exports,VERIFIED,frontend/views/reports.py + backend/export_sanitizer.py
+

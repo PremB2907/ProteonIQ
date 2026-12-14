@@ -1,0 +1,41 @@
+[
+  {
+    "rule_id": "KB-R001",
+    "name": "Reviewed Human Protein Sequence Consistency",
+    "version": "1.0",
+    "priority": 100,
+    "antecedents": [{"subject": "$p", "predicate": "has_sequence_length", "operator": "gt", "value": 0}],
+    "consequents": [{"subject": "$p", "predicate": "has_valid_sequence_length", "value": true}],
+    "evidence_refs": ["UniProtKB"],
+    "scope": "protein",
+    "validation_status": "VERIFIED",
+    "enabled": true,
+    "limitations": ["Sequence length > 0 does not imply structural or clinical completeness."]
+  },
+  {
+    "rule_id": "KB-R002",
+    "name": "Human Organism Context Verification",
+    "version": "1.0",
+    "priority": 95,
+    "antecedents": [{"subject": "$p", "predicate": "has_organism", "operator": "eq", "value": "Homo sapiens"}],
+    "consequents": [{"subject": "$p", "predicate": "is_human_protein", "value": true}],
+    "evidence_refs": ["UniProtKB"],
+    "scope": "protein",
+    "validation_status": "VERIFIED",
+    "enabled": true,
+    "limitations": ["Organism identity alone does not establish disease involvement."]
+  },
+  {
+    "rule_id": "KB-R003",
+    "name": "Gene Symbol Presence Check",
+    "version": "1.0",
+    "priority": 90,
+    "antecedents": [{"subject": "$p", "predicate": "has_symbol", "operator": "exists", "value": null}],
+    "consequents": [{"subject": "$p", "predicate": "has_annotated_symbol", "value": true}],
+    "evidence_refs": ["UniProtKB"],
+    "scope": "protein",
+    "validation_status": "VERIFIED",
+    "enabled": true,
+    "limitations": ["Gene symbols are not globally unique across organisms."]
+  }
+]

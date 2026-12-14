@@ -1,0 +1,7 @@
+metric_id,raw_field_name,corrected_manuscript_name,actual_implementation,limitations
+M01,unsupported_pct (grounding),response_required_token_failure_rate_pct,Fraction of responses missing >=1 expected ground-truth token (or abstention cue),Lexical substring check; sensitive to 256-token truncation
+M02,accuracy_1_to_5_proxy,automated_accuracy_proxy_1_to_5,Deterministic rubric derived from required-token coverage & abstention cues,Not independent of M01; not human/clinical accuracy
+M03,atomic_unsupported_pct (ablation),sentence_level_proxy_unsupported_pct,Sentence-split heuristic in run_phase14_1.py,Sensitive to template vs prose sentence counts
+M04,rule_f1 (ablation),inherited_phase12_rule_f1,Copied from Phase 12 Track B rather than re-measured per ablation condition,Must be separated from condition-specific metrics
+M05,proteoniq_heuristic,dimensionless_physicochemical_heuristic,Composite score in backend/variants/service.py,Not ddG (kcal/mol) and not calibrated pathogenicity probability
+

@@ -1,0 +1,47 @@
+{
+  "zero_new_api_calls": true,
+  "artifact_count": 145,
+  "mutation_comparison": {
+    "n": 34,
+    "n_proteins": 8,
+    "grantham_auroc": 0.7688,
+    "proteoniq_auroc": 0.6759,
+    "neg_blosum62_auroc": 0.5613,
+    "diff_grantham_minus_proteoniq": 0.0929,
+    "grouped_ci95_low": -0.1111,
+    "grouped_ci95_high": 0.2934,
+    "valid_grouped_resamples": 996
+  },
+  "grounding_paired": [
+    {
+      "comparison": "G1_vs_G0",
+      "n": 20,
+      "improved_b": 3,
+      "worsened_c": 0,
+      "mcnemar_p_unadj": 0.25,
+      "holm_adjusted_p": 0.5
+    },
+    {
+      "comparison": "G2_vs_G1",
+      "n": 20,
+      "improved_b": 2,
+      "worsened_c": 1,
+      "mcnemar_p_unadj": 1.0,
+      "holm_adjusted_p": 1.0
+    },
+    {
+      "comparison": "G2_vs_G0",
+      "n": 20,
+      "improved_b": 4,
+      "worsened_c": 0,
+      "mcnemar_p_unadj": 0.125,
+      "holm_adjusted_p": 0.375
+    }
+  ],
+  "ablation_missingness": {
+    "total_questions": 20,
+    "complete_8cond_cases": 4,
+    "raw_records": 61
+  },
+  "deterministic_hash": "022c24a784a0cc59"
+}

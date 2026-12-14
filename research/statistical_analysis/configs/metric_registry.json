@@ -1,0 +1,12 @@
+{
+  "registry_version": "1.0.0",
+  "metrics": {
+    "auroc": {"unit": "probability", "direction": "higher", "limitations": "Sensitive to small sample size and class clustering."},
+    "average_precision": {"unit": "probability", "direction": "higher", "limitations": "Depends on positive class prevalence."},
+    "cohens_kappa": {"unit": "dimensionless", "direction": "higher", "limitations": "System-reference kappa only; not human inter-annotator agreement."},
+    "response_required_token_failure_rate": {"unit": "percentage", "direction": "lower", "limitations": "Lexical response-level proxy; not atomic hallucination rate."},
+    "atomic_unsupported_pct": {"unit": "percentage", "direction": "lower", "limitations": "Sentence-level heuristic proxy in Phase 14.1."},
+    "accuracy_proxy_1_to_5": {"unit": "ordinal_1_to_5", "direction": "higher", "limitations": "Automated deterministic proxy; not human expert rating."}
+  }
+}
+

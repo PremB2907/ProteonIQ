@@ -1,0 +1,87 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 1024,
+  "attempts_used": 128,
+  "summary": [
+    {
+      "condition": "A0",
+      "n": 6,
+      "total_claims": 9,
+      "atomic_unsupported_pct": 33.33,
+      "accuracy_proxy_1_to_5": 2.333,
+      "required_claim_coverage": 0.3333,
+      "citation_authenticity": 1.0,
+      "mean_time_s": 1.0294
+    },
+    {
+      "condition": "A1",
+      "n": 6,
+      "total_claims": 6,
+      "atomic_unsupported_pct": 83.33,
+      "accuracy_proxy_1_to_5": 1.667,
+      "required_claim_coverage": 0.1667,
+      "citation_authenticity": null,
+      "mean_time_s": 0.8163
+    },
+    {
+      "condition": "A2",
+      "n": 6,
+      "total_claims": 10,
+      "atomic_unsupported_pct": 30.0,
+      "accuracy_proxy_1_to_5": 2.333,
+      "required_claim_coverage": 0.3333,
+      "citation_authenticity": null,
+      "mean_time_s": 1.0114
+    },
+    {
+      "condition": "A3",
+      "n": 6,
+      "total_claims": 198,
+      "atomic_unsupported_pct": 0.0,
+      "accuracy_proxy_1_to_5": 3.667,
+      "required_claim_coverage": 0.6667,
+      "citation_authenticity": 1.0,
+      "mean_time_s": 0.0005
+    },
+    {
+      "condition": "A4",
+      "n": 6,
+      "total_claims": 8,
+      "atomic_unsupported_pct": 50.0,
+      "accuracy_proxy_1_to_5": 2.0,
+      "required_claim_coverage": 0.25,
+      "citation_authenticity": null,
+      "mean_time_s": 1.1359
+    },
+    {
+      "condition": "A5",
+      "n": 6,
+      "total_claims": 15,
+      "atomic_unsupported_pct": 20.0,
+      "accuracy_proxy_1_to_5": 2.667,
+      "required_claim_coverage": 0.4167,
+      "citation_authenticity": null,
+      "mean_time_s": 1.3525
+    },
+    {
+      "condition": "A6",
+      "n": 5,
+      "total_claims": 7,
+      "atomic_unsupported_pct": 42.86,
+      "accuracy_proxy_1_to_5": 1.8,
+      "required_claim_coverage": 0.2,
+      "citation_authenticity": null,
+      "mean_time_s": 0.8609
+    },
+    {
+      "condition": "A7",
+      "n": 4,
+      "total_claims": 8,
+      "atomic_unsupported_pct": 0.0,
+      "accuracy_proxy_1_to_5": 3.0,
+      "required_claim_coverage": 0.5,
+      "citation_authenticity": null,
+      "mean_time_s": 1.1595
+    }
+  ]
+}

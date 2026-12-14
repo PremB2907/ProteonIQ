@@ -1,0 +1,8 @@
+experiment,canonical_service_used,benchmark_specific_wrapper,equivalence_status,limitation
+Formal Reasoning (Track A/B/C),backend/symbolic_reasoning/,research/reasoning_benchmark/scripts/run_reasoning_benchmark.py,DIRECT_CANONICAL_ENGINE,Track B overlaps 16-protein KB
+Knowledge Graph Snapshot,backend/graph/service.py,Direct call in app_services.py,DIRECT_CANONICAL_SERVICE,No graph link-prediction benchmark
+Mutation Classification,backend/variants/physicochemical.py,research/mutation_benchmark/scripts/run_benchmark.py,DIRECT_CANONICAL_SCORING,Small n=34 subset
+Grounding Pilot (G0-G2),backend/rag/pipeline.py,research/grounding_benchmark/scripts/run_grounding_benchmark.py,WRAPPED_BENCHMARK_PROMPT,256-token cap & lexical proxy scoring
+Ablation Pilot (A0-A7),backend/rag/pipeline.py; ExpertSystemEngine,research/ablation_benchmark/scripts/run_phase14_1.py,WRAPPED_BENCHMARK_PROMPT,Incomplete (4/20); rate-limit truncation
+Streamlit Workspace UI,backend/app_services.py,app.py + frontend/views/*,UI_VERIFIED_BY_APPTEST_ONLY,No live human user study
+

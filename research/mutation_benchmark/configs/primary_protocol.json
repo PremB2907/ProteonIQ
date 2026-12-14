@@ -1,0 +1,22 @@
+{
+  "protocol_version": "1.0.0",
+  "research_questions": [
+    "RQ-M1: Clinical assertion ranking (AUROC, AP) of Grantham, -BLOSUM62, and ProteonIQ heuristic on verified missense ClinVar variants.",
+    "RQ-M3: Proportion of source variants mapped to verified reference protein substitutions."
+  ],
+  "independent_genes": [
+    ["MSH2", "P43246"], ["MLH1", "P40692"], ["PALB2", "Q86YC2"], ["CHEK2", "O96017"],
+    ["APC", "P25054"], ["RB1", "P06400"], ["RET", "P07949"], ["VHL", "P40337"],
+    ["GCK", "P35557"], ["PAH", "P00439"]
+  ],
+  "positive_labels": ["Pathogenic", "Likely pathogenic"],
+  "negative_labels": ["Benign", "Likely benign"],
+  "baselines": {
+    "Grantham": "higher = more dissimilar",
+    "Neg_BLOSUM62": "-blosum62_score (higher = more dissimilar)",
+    "ProteonIQ_Heuristic": "physicochemical_change_score (higher = larger change)"
+  },
+  "bootstrap_resamples": 1000,
+  "random_seed": 42
+}
+

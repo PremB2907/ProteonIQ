@@ -1,0 +1,7 @@
+domain,closest_prior_work,existing_capability,proteoniq_difference,evaluation_evidence,remaining_limitation
+Protein Platforms,UniProtKB / AlphaFold DB,Authoritative sequences & pLDDT structures,Integrates provenance + symbolic rules + abstention,TP53 AF-P04637-F1 case study; 16 KB proteins,Small 16-protein KB
+Biomedical KG,Hetionet / PrimeKG,Large-scale biomedical link graphs,Assertion-centric MultiDiGraph with validation status,211 nodes / 176 edges deterministic build,Rule & evidence nodes partially isolated
+Neuro-Symbolic Reasoning,Forward/Backward rule engines,Deterministic logical chaining,Open-world semantics + conflict/insufficient abstention,Track A/B/C = 1.0000 post-fix,3 canonical rules; KB overlap
+Biomedical RAG,Lexical/dense biomedical RAG,Document-grounded LLM QA,Citation registry + symbolic trace injection,G0-G2 pilot (n=20); Holm p>=0.375,Non-significant; lexical only
+Variant Interpretation,Grantham / BLOSUM62 / VEP,Substitution & pathogenicity scoring,Sequence-consistency gate + dimensionless heuristic,n=34 ClinVar missense (Grantham 0.7688 > ProteonIQ 0.6759),Underpowered; not clinical
+

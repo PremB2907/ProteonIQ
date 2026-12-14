@@ -1,0 +1,6 @@
+question_id,question,current_status,required_future_experiment
+UQ-01,Does neuro-symbolic grounding significantly reduce atomic biomedical hallucinations across multiple LLMs?,INCONCLUSIVE,Powered multi-model study with human atomic-claim entailment annotation
+UQ-02,What is the true causal effect of each A0-A7 component when all 20+ questions complete without rate limits?,INCONCLUSIVE,Complete matched A0-A7 run with >=1024 tokens and retry/backoff
+UQ-03,Does ProteonIQ improve student or researcher learning outcomes and usability (SUS)?,NOT_EVALUATED,IRB-approved participant study
+UQ-04,Does ProteonIQ variant scoring generalize to large protein-disjoint clinical/DMS benchmarks?,PRELIMINARY,Large independent ClinVar/MaveDB benchmark
+

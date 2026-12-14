@@ -1,0 +1,9 @@
+condition,retrieval_calls,graph_calls,forward_calls,backward_calls,llm_calls,persona_calls,trace_injected
+A0,1,1,1,1,1,1,True
+A1,1,1,0,0,1,1,False
+A2,1,0,1,1,1,1,True
+A3,1,1,1,1,0,0,True
+A4,1,1,1,1,1,0,True
+A5,1,1,1,1,1,1,False
+A6,1,1,1,0,1,1,True
+A7,0,0,0,0,1,0,False

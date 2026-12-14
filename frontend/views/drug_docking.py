@@ -111,4 +111,4 @@ def render_drug_docking_page() -> None:
                 context_text=prompt_context,
                 persona="Researcher"
             )
-            st.markdown(f"<div class='bio-card'>{explanation}</div>", unsafe_allow_html=True)
+            st.markdown(explanation)

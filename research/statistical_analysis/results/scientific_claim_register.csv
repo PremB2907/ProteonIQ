@@ -1,0 +1,5 @@
+claim_id,claim,status
+CLM-01,Symbolic reasoning engine achieves 1.00 accuracy on Track A (n=200) and Track B (n=64).,FORMAL_LOGIC_VERIFIED
+CLM-02,Grantham (AUROC 0.7688) outperforms ProteonIQ heuristic (0.6759) on n=34 ClinVar missense variants.,EXPLORATORY
+CLM-03,Retrieved + symbolic context reduces G0 required-token failure rate from 80% to 60% (n=20).,EXPLORATORY_PILOT
+CLM-04,"Human clarity, learning gain, and SUS scores.",NOT_EVALUATED

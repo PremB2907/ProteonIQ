@@ -1,0 +1,11 @@
+metric,count,denominator,percentage,notes
+Total ClinVar Variants,160,160,100.0,Development KB variant inventory
+Missense Variants,60,160,37.5,Eligible for single-residue sequence consistency check
+Nonsense Variants,5,160,3.12,Excluded from missense mapping
+Other Consequence,2,160,1.25,Excluded from missense mapping
+Non-Missense or Unknown,93,160,58.12,Insufficient HGVS/consequence metadata
+Verified Sequence-Consistent Mappings (Overall),58,160,36.25,Overall KB variant coverage (58/160)
+Verified Sequence-Consistent Mappings (Missense),58,60,96.67,Missense mapping success (58/60)
+Reference Mismatch,2,160,1.25,Wild-type residue did not match canonical UniProt sequence
+Unsupported Consequence,7,160,4.38,Nonsense + Other consequences
+Insufficient Metadata,93,160,58.12,Missing protein position/residue metadata

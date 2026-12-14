@@ -3,6 +3,7 @@ ProteonIQ - Knowledge Representation Graph View Component
 """
 
 import streamlit as st
+from backend.app_services import get_graph_service
 from backend.knowledge_graph import knowledge_graph_builder
 from backend.search import search_coordinator
 from frontend.components.disclaimer import render_disclaimer
@@ -27,6 +28,12 @@ def render_graph_page() -> None:
     )
 
     profile = search_coordinator.search(selected_protein)
+    canon_snapshot = get_graph_service(enabled=True).get_snapshot()
+    if canon_snapshot:
+        st.caption(
+            f"Canonical Knowledge Graph Snapshot `{canon_snapshot.semantic_hash}` | "
+            f"Nodes: **{canon_snapshot.node_count}** | Edges: **{canon_snapshot.edge_count}**"
+        )
     G = knowledge_graph_builder.build_graph_for_protein(selected_protein, profile.to_dict())
     metrics = knowledge_graph_builder.get_graph_metrics(G)
 

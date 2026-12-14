@@ -1,0 +1,6 @@
+check,command,status,result
+Artifact Integrity,PYTHONPATH=. .venv/bin/python scripts/verify_research_artifacts.py,PASS,129 files; 0 errors
+Offline Reproduction,PYTHONPATH=. .venv/bin/python scripts/reproduce_research.py,PASS,REPRODUCTION_OK deterministic_hash=36b9326a3e4ee462
+Manuscript Package,PYTHONPATH=. .venv/bin/python research/manuscript/scripts/build_manuscript_package.py,PASS,13 tables; 9 figures (Fig 9 UNAVAILABLE_RAW_COORDINATES); all_passed=true
+Clean Env Install,N/A,CLEAN_INSTALLATION_NOT_VERIFIED,Existing .venv verified via pip check
+

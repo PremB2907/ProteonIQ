@@ -1,0 +1,10 @@
+deliverable,status,notes
+Title Options,READY_FOR_AUTHOR_REVIEW,research/manuscript/sections/01_title_options.md
+Manuscript Markdown Draft,READY_FOR_AUTHOR_REVIEW,research/manuscript/drafts/ProteonIQ_Manuscript_v2.md
+Manuscript DOCX,DOCX_GENERATION_BLOCKED,python-docx not installed in .venv
+Original Manuscript Alignment,ORIGINAL_MANUSCRIPT_ALIGNMENT_BLOCKED,Original .docx/.pdf files not in repository
+Figures (1-8 & 10),VERIFIED,SVG + PDF + 300-DPI PNG generated from frozen data
+Figure 9 (Structural),UNAVAILABLE_RAW_COORDINATES,No local PDB/CIF coordinates; not fabricated
+References,PARTIALLY_VERIFIED,Grantham & Henikoff DOIs verified; 3 database refs REFERENCE_UNVERIFIED
+Declarations & License,AUTHOR_CONFIRMATION_REQUIRED,NO_LICENSE_FILE; declarations pending author input
+

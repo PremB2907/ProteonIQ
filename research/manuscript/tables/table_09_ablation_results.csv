@@ -1,0 +1,9 @@
+condition,n_observed,total_claims_proxy,sentence_level_proxy_unsupported_pct,automated_accuracy_proxy_1_to_5,required_claim_coverage,condition_specific_rule_f1,condition_specific_hypothesis_accuracy,citation_authenticity,mean_time_s,note
+A0,6,9,33.33,2.333,0.3333,NOT_EVALUATED,NOT_EVALUATED,1.0,1.0294,Exploratory incomplete subset; deterministic template for A3; inherited Phase 12 Rule F1 excluded
+A1,6,6,83.33,1.667,0.1667,NOT_APPLICABLE,NOT_APPLICABLE,NOT_APPLICABLE,0.8163,Exploratory incomplete subset; deterministic template for A3; inherited Phase 12 Rule F1 excluded
+A2,6,10,30.0,2.333,0.3333,NOT_EVALUATED,NOT_EVALUATED,NOT_APPLICABLE,1.0114,Exploratory incomplete subset; deterministic template for A3; inherited Phase 12 Rule F1 excluded
+A3,6,198,0.0,3.667,0.6667,NOT_EVALUATED,NOT_EVALUATED,1.0,0.0005,Exploratory incomplete subset; deterministic template for A3; inherited Phase 12 Rule F1 excluded
+A4,6,8,50.0,2.0,0.25,NOT_EVALUATED,NOT_EVALUATED,NOT_APPLICABLE,1.1359,Exploratory incomplete subset; deterministic template for A3; inherited Phase 12 Rule F1 excluded
+A5,6,15,20.0,2.667,0.4167,NOT_EVALUATED,NOT_EVALUATED,NOT_APPLICABLE,1.3525,Exploratory incomplete subset; deterministic template for A3; inherited Phase 12 Rule F1 excluded
+A6,5,7,42.86,1.8,0.2,NOT_EVALUATED,NOT_APPLICABLE,NOT_APPLICABLE,0.8609,Exploratory incomplete subset; deterministic template for A3; inherited Phase 12 Rule F1 excluded
+A7,4,8,0.0,3.0,0.5,NOT_APPLICABLE,NOT_APPLICABLE,NOT_APPLICABLE,1.1595,Exploratory incomplete subset; deterministic template for A3; inherited Phase 12 Rule F1 excluded

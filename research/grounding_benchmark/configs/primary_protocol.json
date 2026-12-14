@@ -1,0 +1,11 @@
+{
+  "protocol_version": "1.0.0",
+  "conditions": {
+    "G0": "Standalone model (question + system instructions only; no retrieved docs, no graph, no symbolic trace)",
+    "G1": "Model + retrieved biomedical source context (no symbolic conclusions or traces)",
+    "G2": "Model + retrieved source context + symbolic conclusions + inference traces"
+  },
+  "primary_metrics": ["unsupported_claim_rate", "supported_claim_rate", "citation_authenticity", "abstention_recall", "accuracy_1_to_5"],
+  "random_seed": 42
+}
+

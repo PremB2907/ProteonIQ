@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420">
+<rect width="800" height="420" fill="#FFFFFF"/>
+<text x="400.0" y="28.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle">Figure 5. Canonical Forward-Chaining Scaling (Measured Empirical Latencies)</text>
+<rect x="95.0" y="70.0" width="620.0" height="280.0" rx="4.0" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="119.8" y="366.0" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" fill="#0F172A" text-anchor="middle">10</text>
+<text x="119.8" y="341.9" font-family="Helvetica, Arial, sans-serif" font-size="8.5" font-weight="normal" fill="#0F172A" text-anchor="middle">0.9 ms</text>
+<text x="157.0" y="366.0" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" fill="#0F172A" text-anchor="middle">25</text>
+<text x="157.0" y="341.6" font-family="Helvetica, Arial, sans-serif" font-size="8.5" font-weight="normal" fill="#0F172A" text-anchor="middle">7.0 ms</text>
+<text x="219.0" y="366.0" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" fill="#0F172A" text-anchor="middle">50</text>
+<text x="219.0" y="339.5" font-family="Helvetica, Arial, sans-serif" font-size="8.5" font-weight="normal" fill="#0F172A" text-anchor="middle">43.4 ms</text>
+<text x="343.0" y="366.0" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" fill="#0F172A" text-anchor="middle">100</text>
+<text x="343.0" y="324.0" font-family="Helvetica, Arial, sans-serif" font-size="8.5" font-weight="normal" fill="#0F172A" text-anchor="middle">306.8 ms</text>
+<text x="715.0" y="366.0" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" fill="#0F172A" text-anchor="middle">250</text>
+<text x="715.0" y="82.0" font-family="Helvetica, Arial, sans-serif" font-size="8.5" font-weight="normal" fill="#0F172A" text-anchor="middle">4442.3 ms</text>
+<polyline fill="none" stroke="#0284C7" stroke-width="2.2" points="119.8,349.9 157.0,349.6 219.0,347.5 343.0,332.0 715.0,90.0"/>
+<text x="405.0" y="386.0" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" fill="#0F172A" text-anchor="middle">Synthetic Rule Count (n_rules)</text>
+<text x="35.0" y="210.0" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" fill="#0F172A" text-anchor="middle">Duration (ms)</text>
+</svg>

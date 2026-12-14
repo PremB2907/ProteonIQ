@@ -7,6 +7,22 @@ import streamlit as st
 
 STYLES_PATH = Path(__file__).parent / "styles.css"
 
+# Centralized Scientific Research Design Tokens (WCAG-conscious, non-color-only status support)
+SCIENTIFIC_TOKENS = {
+    "bg_canvas": "#0B1120",
+    "bg_surface": "#0F172A",
+    "bg_elevated": "#162033",
+    "text_primary": "#F8FAFC",
+    "text_muted": "#94A3B8",
+    "accent_cyan": "#22D3EE",
+    "status_verified": "#22C55E",
+    "status_blocked": "#EF4444",
+    "status_exploratory": "#F59E0B",
+    "status_unavailable": "#64748B",
+    "font_mono": "'Space Grotesk', 'JetBrains Mono', monospace",
+    "font_sans": "'Inter', 'Outfit', sans-serif",
+}
+
 # Prominent Vertical & Horizontal ATGC DNA Sequence Strips HTML
 DNA_OVERLAY_HTML = """
 <!-- Vertical Left DNA Stream -->

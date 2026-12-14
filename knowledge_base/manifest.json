@@ -1,0 +1,19 @@
+{
+  "version": "2.0.0-alpha",
+  "created_at_utc": "2026-12-14T13:53:38.970706+00:00",
+  "counts": {
+    "proteins": 16,
+    "genes": 16,
+    "variants": 160,
+    "evidence_records": 16,
+    "failed_resolutions": 0
+  },
+  "hashes": {
+    "proteins.json": "78be6360ce6c2871ef3749b2567a9619fc5c361c7a2a37feba69d9c206b916c4",
+    "genes.json": "8c68f1de32b741a9794198b5043983f85e120fa2ecbc736ecc2df16b20458751",
+    "variants.json": "2de6716b835a46e8a10839825c13209b3cd5de626af1ecec524187caea41e872",
+    "evidence_records.json": "6cd95d4b8e831a1f8c306a6b38cf2f3d2a0ecfd94214f452646862da21f31f6e",
+    "biomedical_rules.json": "50940f79c7cea0e66a57de4abd59d5e7be4d2a6df914875f349d955d4599aca6"
+  },
+  "failed": []
+}

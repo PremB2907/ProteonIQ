@@ -1,0 +1,15 @@
+{
+  "total_variants": 160,
+  "consequence_distribution": {
+    "NON_MISSENSE_OR_UNKNOWN": 93,
+    "MISSENSE": 60,
+    "NONSENSE": 5,
+    "OTHER": 2
+  },
+  "mapping_status_distribution": {
+    "INSUFFICIENT_METADATA": 93,
+    "VERIFIED": 58,
+    "UNSUPPORTED_CONSEQUENCE": 7,
+    "REFERENCE_MISMATCH": 2
+  }
+}

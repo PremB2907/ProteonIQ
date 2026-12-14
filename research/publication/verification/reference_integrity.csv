@@ -1,0 +1,7 @@
+check_id,ref_key,identity_status,claim_support_status,notes
+R01,grantham1974amino,REFERENCE_IDENTITY_VERIFIED,CLAIM_SUPPORT_VERIFIED,DOI 10.1126/science.185.4154.862 verified via Crossref
+R02,henikoff1992blosum62,REFERENCE_IDENTITY_VERIFIED,PARTIAL_SUPPORT,DOI 10.1073/pnas.89.22.10915 verified; local code implements subset only
+R03,uniprot_consortium,REFERENCE_UNVERIFIED,CLAIM_SUPPORT_NOT_ESTABLISHED,Author to supply exact NAR release citation
+R04,alphafold_db,REFERENCE_UNVERIFIED,CLAIM_SUPPORT_NOT_ESTABLISHED,Author to supply exact AlphaFold DB citation
+R05,clinvar_ncbi,REFERENCE_UNVERIFIED,CLAIM_SUPPORT_NOT_ESTABLISHED,Author to supply exact ClinVar citation
+

@@ -1,0 +1,2 @@
+n_questions,precision_at_5,recall_at_10,mrr
+5,0.8,0.8178,1.0

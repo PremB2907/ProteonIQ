@@ -1,0 +1,41 @@
+{
+  "zero_new_llm_calls": true,
+  "sources": [
+    {
+      "path": "knowledge_base/manifest.json",
+      "sha256": "238d1e35fe104ba01eb416448e1c5cdbd52fdcef59f288b38f1c6be8ebfdbca5"
+    },
+    {
+      "path": "research/mutation_benchmark/results/run_manifest.json",
+      "sha256": "6eda3a9eb883c0ab64143a39e8659456441f7dbec1a4308cd2671cc709d8a343"
+    },
+    {
+      "path": "research/mutation_benchmark/results/development_mapping_summary.json",
+      "sha256": "d66b9246e2605cbf7af2ebaeb30fea363bc5daea5f3bbd151056287c915af052"
+    },
+    {
+      "path": "research/literature_benchmark/results/run_manifest.json",
+      "sha256": "c3259f0de8759f0347fdb2b7bc51c5dacad4993fa3bacf499c69e2c47e740c9f"
+    },
+    {
+      "path": "research/reasoning_benchmark/results/run_manifest.json",
+      "sha256": "da799bc4e9bc8f6e80f89d87742e262c8cb3097a0e037e6f44182db10c216d27"
+    },
+    {
+      "path": "research/grounding_benchmark/results/run_manifest.json",
+      "sha256": "c109268d864de8fd7d93715db379901f123ded6fc1fd3dd098f7cb7e19cee20b"
+    },
+    {
+      "path": "research/ablation_benchmark/results/run_manifest.json",
+      "sha256": "52a2f10421e31d32d7995768fd26725134b0046b0871167891daeb776233b3d9"
+    },
+    {
+      "path": "research/statistical_analysis/results/run_manifest.json",
+      "sha256": "3fd543fe3b4abd539c075a9c5ab85c35767eec7606b9420a340f06b6a190a4d7"
+    },
+    {
+      "path": "research/reproducibility/manifests/frozen_input_manifest.json",
+      "sha256": "b7a48d24cefddcf262387533012198b0eee6aca392a4528864633a49e619b226"
+    }
+  ]
+}

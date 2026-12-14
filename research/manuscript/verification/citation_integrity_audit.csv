@@ -1,0 +1,5 @@
+check_area,status,detail
+Local Verified PubMed Corpus,VERIFIED_49_RECORDS,research/literature_benchmark/results/publication_inventory.csv (49 PMIDs)
+External Reference DOIs/PMIDs in Related Work,REFERENCE_UNVERIFIED,Marked explicitly in reference_verification.csv; zero fabricated DOIs
+Grounding Citation Authenticity,VERIFIED_G1_G2_ONLY,1.0 for G1/G2; NOT_APPLICABLE for G0 (no citations provided)
+

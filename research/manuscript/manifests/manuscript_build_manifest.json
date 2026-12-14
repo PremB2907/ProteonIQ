@@ -1,0 +1,118 @@
+{
+  "zero_new_llm_calls": true,
+  "tables_built": {
+    "table_01": 9,
+    "table_02": 10,
+    "table_03": 3,
+    "table_04": 3,
+    "table_05": 1,
+    "table_06": 3,
+    "table_07": 3,
+    "table_08": 8,
+    "table_09": 8,
+    "table_10": 20,
+    "table_11": 5,
+    "table_12": 1,
+    "table_13": 5
+  },
+  "figures": [
+    {
+      "figure": "figure_01_system_architecture",
+      "status": "GENERATED",
+      "source": "backend/app_services.py; app.py"
+    },
+    {
+      "figure": "figure_02_evidence_reasoning_workflow",
+      "status": "GENERATED",
+      "source": "backend/symbolic_reasoning/; backend/evidence/"
+    },
+    {
+      "figure": "figure_03_mutation_benchmark",
+      "status": "GENERATED",
+      "source": "research/mutation_benchmark/datasets/evaluation_features.csv"
+    },
+    {
+      "figure": "figure_04_variant_mapping",
+      "status": "GENERATED",
+      "source": "research/mutation_benchmark/results/development_mapping_summary.json"
+    },
+    {
+      "figure": "figure_05_reasoning_scaling",
+      "status": "GENERATED",
+      "source": "research/reasoning_benchmark/results/performance_results.csv"
+    },
+    {
+      "figure": "figure_06_grounding_evaluation",
+      "status": "GENERATED",
+      "source": "research/grounding_benchmark/results/run_manifest.json"
+    },
+    {
+      "figure": "figure_07_ablation_missingness",
+      "status": "GENERATED",
+      "source": "research/statistical_analysis/results/ablation_missingness_matrix.csv"
+    },
+    {
+      "figure": "figure_08_ablation_results",
+      "status": "GENERATED",
+      "source": "research/ablation_benchmark/results/ablation_summary.csv"
+    },
+    {
+      "figure": "figure_09_structural_case_study",
+      "status": "UNAVAILABLE_RAW_COORDINATES",
+      "source": "No cached PDB/CIF coordinate file in repo; summary metrics in docs/phases/09_ACTUAL_STRUCTURAL_RESULTS.md"
+    },
+    {
+      "figure": "figure_10_reproducibility_workflow",
+      "status": "GENERATED",
+      "source": "scripts/reproduce_research.py"
+    }
+  ],
+  "verification": {
+    "checks": [
+      {
+        "check_id": "MUT_Grantham",
+        "expected": 0.7688,
+        "observed": "0.7688",
+        "status": "PASS"
+      },
+      {
+        "check_id": "MUT_Neg_BLOSUM62",
+        "expected": 0.5613,
+        "observed": "0.5613",
+        "status": "PASS"
+      },
+      {
+        "check_id": "MUT_ProteonIQ_Heuristic",
+        "expected": 0.6759,
+        "observed": "0.6759",
+        "status": "PASS"
+      },
+      {
+        "check_id": "GND_G0",
+        "expected": 80.0,
+        "observed": "80.0",
+        "status": "PASS"
+      },
+      {
+        "check_id": "GND_G1",
+        "expected": 65.0,
+        "observed": "65.0",
+        "status": "PASS"
+      },
+      {
+        "check_id": "GND_G2",
+        "expected": 60.0,
+        "observed": "60.0",
+        "status": "PASS"
+      },
+      {
+        "check_id": "REPRO_HASH",
+        "expected": "022c24a784a0cc59",
+        "observed": "022c24a784a0cc59",
+        "status": "PASS"
+      }
+    ],
+    "all_passed": true,
+    "kb_version": "2.0.0-alpha"
+  }
+}

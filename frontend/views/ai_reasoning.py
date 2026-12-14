@@ -7,7 +7,10 @@ import streamlit as st
 from backend.expert_system import FactBase, rule_base, forward_engine, backward_engine
 from backend.reasoning import visual_reasoning_graph
 from backend.search import search_coordinator
+from backend.app_services import get_evidence_evaluator
+from backend.evidence.models import EvidenceRecord
 from frontend.components.disclaimer import render_disclaimer
+from frontend.components.evidence_inspector import render_evidence_inspector
 
 
 def render_ai_reasoning_page() -> None:
@@ -15,6 +18,24 @@ def render_ai_reasoning_page() -> None:
     render_disclaimer(compact=True)
 
     selected_protein = st.session_state.get("selected_protein", "TP53")
+    evaluator = get_evidence_evaluator()
+    ev_conclusion = evaluator(
+        subject=f"Protein:{selected_protein}",
+        predicate="has_reasoning_context",
+        obj=selected_protein,
+        evidence_records=[
+            EvidenceRecord(
+                evidence_id=f"EV-UI-{selected_protein}",
+                subject=f"Protein:{selected_protein}",
+                predicate="has_reasoning_context",
+                obj=selected_protein,
+                source_provider="ProteonIQ KB",
+                source_record_id=selected_protein,
+            )
+        ],
+    )
+    with st.expander("Canonical Evidence Evaluation", expanded=False):
+        render_evidence_inspector(ev_conclusion)
 
     st.markdown(
         """

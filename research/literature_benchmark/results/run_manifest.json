@@ -1,0 +1,12 @@
+{
+  "corpus_hash": "430f159f456768f2",
+  "unique_publications": 49,
+  "acquisition_duration_s": 10.262,
+  "retrieval_metrics": {
+    "n_questions": 5,
+    "precision_at_5": 0.8,
+    "recall_at_10": 0.8178,
+    "mrr": 1.0
+  },
+  "annotation_provenance": "developer_annotated_by_source_query"
+}

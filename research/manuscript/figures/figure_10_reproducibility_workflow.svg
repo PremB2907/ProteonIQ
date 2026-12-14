@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="320" viewBox="0 0 860 320">
+<rect width="860" height="320" fill="#FFFFFF"/>
+<text x="430.0" y="28.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle">Figure 10. Offline Frozen-Data Reproducibility Pipeline (Hash 3ea58391c7a397a4)</text>
+<rect x="30.0" y="110.0" width="150.0" height="75.0" rx="4.0" fill="#F1F5F9" stroke="#334155" stroke-width="1.2"/>
+<text x="105.0" y="140.0" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" fill="#0F172A" text-anchor="middle">Frozen Inputs</text>
+<text x="105.0" y="158.0" font-family="Helvetica, Arial, sans-serif" font-size="8.5" font-weight="normal" fill="#334155" text-anchor="middle">49 SHA-256 Artifacts</text>
+<line x1="180.0" y1="147.5" x2="210.0" y2="147.5" stroke="#334155" stroke-width="1.5"/>
+<line x1="210.0" y1="147.5" x2="203.0" y2="151.0" stroke="#334155" stroke-width="1.5"/>
+<line x1="210.0" y1="147.5" x2="203.0" y2="144.0" stroke="#334155" stroke-width="1.5"/>
+<rect x="210.0" y="110.0" width="150.0" height="75.0" rx="4.0" fill="#F1F5F9" stroke="#334155" stroke-width="1.2"/>
+<text x="285.0" y="140.0" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" fill="#0F172A" text-anchor="middle">Artifact Verifier</text>
+<text x="285.0" y="158.0" font-family="Helvetica, Arial, sans-serif" font-size="8.5" font-weight="normal" fill="#334155" text-anchor="middle">verify_research_artifacts.py</text>
+<line x1="360.0" y1="147.5" x2="390.0" y2="147.5" stroke="#334155" stroke-width="1.5"/>
+<line x1="390.0" y1="147.5" x2="383.0" y2="151.0" stroke="#334155" stroke-width="1.5"/>
+<line x1="390.0" y1="147.5" x2="383.0" y2="144.0" stroke="#334155" stroke-width="1.5"/>
+<rect x="390.0" y="110.0" width="150.0" height="75.0" rx="4.0" fill="#F1F5F9" stroke="#334155" stroke-width="1.2"/>
+<text x="465.0" y="140.0" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" fill="#0F172A" text-anchor="middle">Statistical Analysis</text>
+<text x="465.0" y="158.0" font-family="Helvetica, Arial, sans-serif" font-size="8.5" font-weight="normal" fill="#334155" text-anchor="middle">run_statistical_analysis.py</text>
+<line x1="540.0" y1="147.5" x2="570.0" y2="147.5" stroke="#334155" stroke-width="1.5"/>
+<line x1="570.0" y1="147.5" x2="563.0" y2="151.0" stroke="#334155" stroke-width="1.5"/>
+<line x1="570.0" y1="147.5" x2="563.0" y2="144.0" stroke="#334155" stroke-width="1.5"/>
+<rect x="570.0" y="110.0" width="130.0" height="75.0" rx="4.0" fill="#F1F5F9" stroke="#334155" stroke-width="1.2"/>
+<text x="635.0" y="140.0" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" fill="#0F172A" text-anchor="middle">Tables &amp; Figures</text>
+<text x="635.0" y="158.0" font-family="Helvetica, Arial, sans-serif" font-size="8.5" font-weight="normal" fill="#334155" text-anchor="middle">0 LLM API Calls</text>
+<line x1="700.0" y1="147.5" x2="730.0" y2="147.5" stroke="#334155" stroke-width="1.5"/>
+<line x1="730.0" y1="147.5" x2="723.0" y2="151.0" stroke="#334155" stroke-width="1.5"/>
+<line x1="730.0" y1="147.5" x2="723.0" y2="144.0" stroke="#334155" stroke-width="1.5"/>
+<rect x="730.0" y="110.0" width="100.0" height="75.0" rx="4.0" fill="#F1F5F9" stroke="#334155" stroke-width="1.2"/>
+<text x="780.0" y="140.0" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" fill="#0F172A" text-anchor="middle">Hash Check</text>
+<text x="780.0" y="158.0" font-family="Helvetica, Arial, sans-serif" font-size="8.5" font-weight="normal" fill="#334155" text-anchor="middle">3ea58391c7a397a4</text>
+<text x="430.0" y="245.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">Offline reproduction deterministically verifies metrics and tables without regenerating historical Groq LLM outputs.</text>
+</svg>

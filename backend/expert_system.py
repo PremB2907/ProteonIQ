@@ -1,58 +1,58 @@
 """
-ProteonIQ - Production-Grade Symbolic Expert System Engine
-Implements FactBase, RuleBase, Forward Chaining, Backward Chaining, Conflict Resolution, and Explanation Engine.
+ProteonIQ - Expert System Compatibility Facade
+Delegates all symbolic reasoning to the canonical backend.symbolic_reasoning engine.
 """
 
 import json
 from pathlib import Path
-from typing import Dict, Any, List, Optional, Set, Tuple
+from typing import Any, Dict, List, Optional, Tuple
+from backend.symbolic_reasoning import (
+    Antecedent,
+    Consequent,
+    ExpertSystemEngine,
+    FactStore,
+    Polarity,
+    Rule as CanonicalRule,
+    RuleStore,
+    SupportStatus,
+)
 
 RULES_PATH = Path(__file__).parent.parent / "knowledge_base" / "rules.json"
+_OP_MAP = {"==": "eq", "!=": "neq", "in": "in", "contains": "contains"}
 
 
 class FactBase:
-    """Working memory storing active biological and clinical facts as attribute-value pairs."""
+    """Compatibility wrapper around canonical FactStore."""
 
     def __init__(self, initial_facts: Optional[Dict[str, Any]] = None):
+        self.store = FactStore()
         self._facts: Dict[str, Any] = {}
         if initial_facts:
             for k, v in initial_facts.items():
                 self.assert_fact(k, v)
 
     def assert_fact(self, attribute: str, value: Any) -> bool:
-        """Adds or updates a fact in working memory. Returns True if new/changed."""
         key = attribute.strip().lower()
-        if self._facts.get(key) != value:
-            self._facts[key] = value
-            return True
-        return False
+        changed = self._facts.get(key) != value
+        self._facts[key] = value
+        self.store.assert_fact(subject="ActiveEntity", predicate=key, obj=value, polarity=Polarity.POSITIVE)
+        return changed
 
     def get_fact(self, attribute: str) -> Any:
         return self._facts.get(attribute.strip().lower())
 
     def has_fact(self, attribute: str, operator: str, value: Any) -> bool:
-        """Evaluates if a condition holds true in current fact base."""
-        key = attribute.strip().lower()
-        current_val = self._facts.get(key)
-
-        if current_val is None:
+        cur = self.get_fact(attribute)
+        if cur is None:
             return False
-
         if operator == "==":
-            if isinstance(current_val, str) and isinstance(value, str):
-                return current_val.lower() == value.lower()
-            return current_val == value
-        elif operator == "!=":
-            return current_val != value
-        elif operator == "in":
-            if isinstance(value, list):
-                return current_val in value
-            return str(current_val) in str(value)
-        elif operator == "contains":
-            if isinstance(current_val, list):
-                return value in current_val
-            return str(value) in str(current_val)
-
+            return cur.lower() == value.lower() if isinstance(cur, str) and isinstance(value, str) else cur == value
+        if operator == "!=":
+            return cur != value
+        if operator == "in":
+            return cur in value if isinstance(value, list) else str(cur) in str(value)
+        if operator == "contains":
+            return value in cur if isinstance(cur, list) else str(value) in str(cur)
         return False
 
     def to_dict(self) -> Dict[str, Any]:
@@ -60,10 +60,11 @@ class FactBase:
 
     def clear(self) -> None:
         self._facts.clear()
+        self.store = FactStore()
 
 
 class Rule:
-    """Represents a single IF-THEN expert system rule."""
+    """Compatibility wrapper around canonical Rule."""
 
     def __init__(
         self,
@@ -85,53 +86,64 @@ class Rule:
         self.evidence_level = evidence_level
         self.pmids = pmids
 
-    def evaluate_conditions(self, fact_base: FactBase) -> Tuple[bool, List[str]]:
-        """Evaluates all IF conditions against the fact base. Returns (is_satisfied, list_of_matched_strings)."""
-        matched_details = []
-        for cond in self.conditions:
-            attr = cond["attribute"]
-            op = cond["operator"]
-            val = cond["value"]
-            if fact_base.has_fact(attr, op, val):
-                matched_details.append(f"'{attr}' {op} '{val}' (MATCHED: {fact_base.get_fact(attr)})")
-            else:
-                return False, []
-        return True, matched_details
+    def to_canonical(self) -> CanonicalRule:
+        ants = [
+            Antecedent(
+                subject="ActiveEntity",
+                predicate=c["attribute"].strip().lower(),
+                operator=_OP_MAP.get(c["operator"], "eq"),
+                value=c["value"],
+            )
+            for c in self.conditions
+        ]
+        cons = [
+            Consequent(
+                subject="ActiveEntity",
+                predicate=c["attribute"].strip().lower(),
+                value=c["value"],
+            )
+            for c in self.conclusions
+        ]
+        return CanonicalRule(
+            rule_id=self.rule_id,
+            name=self.name,
+            description=self.explanation,
+            antecedents=ants,
+            consequents=cons,
+            evidence_refs=[f"PMID:{p}" for p in self.pmids],
+        )
 
 
 class RuleBase:
-    """Manages knowledge base rules loaded from JSON."""
+    """Loads legacy rules.json into canonical RuleStore."""
 
     def __init__(self, rules_file: Path = RULES_PATH):
         self.rules_file = rules_file
         self.rules: List[Rule] = []
+        self.store = RuleStore()
         self.load_rules()
 
     def load_rules(self) -> None:
         if not self.rules_file.exists():
-            print(f"[RuleBase] Warning: Rules file {self.rules_file} not found.")
             return
-
         with open(self.rules_file, "r", encoding="utf-8") as f:
             payload = json.load(f)
-            self.rules = [
-                Rule(
-                    rule_id=r.get("rule_id", "RULE_UNKNOWN"),
-                    name=r.get("name", "Unnamed Rule"),
-                    category=r.get("category", "General"),
-                    conditions=r.get("conditions", []),
-                    conclusions=r.get("conclusions", []),
-                    explanation=r.get("explanation", "No explanation provided."),
-                    evidence_level=r.get("evidence_level", "Level 1A (Clinical Standard)"),
-                    pmids=r.get("pmids", []),
-                )
-                for r in payload.get("rules", [])
-            ]
+        for r in payload.get("rules", []):
+            leg = Rule(
+                rule_id=r.get("rule_id", "RULE_UNKNOWN"),
+                name=r.get("name", "Unnamed Rule"),
+                category=r.get("category", "General"),
+                conditions=r.get("conditions", []),
+                conclusions=r.get("conclusions", []),
+                explanation=r.get("explanation", ""),
+                evidence_level=r.get("evidence_level", "UNVERIFIED"),
+                pmids=r.get("pmids", []),
+            )
+            self.rules.append(leg)
+            self.store.add_rule(leg.to_canonical())
 
 
 class InferenceStepTrace:
-    """Records details of a single rule firing step during forward chaining."""
-
     def __init__(self, step_number: int, rule: Rule, matched_conditions: List[str], new_facts: Dict[str, Any]):
         self.step_number = step_number
         self.rule = rule
@@ -140,60 +152,39 @@ class InferenceStepTrace:
 
 
 class ForwardChainingEngine:
-    """Executes data-driven forward chaining inference."""
+    """Delegates forward chaining to canonical ExpertSystemEngine."""
 
     def __init__(self, rule_base: RuleBase):
         self.rule_base = rule_base
 
     def run(self, fact_base: FactBase) -> Tuple[List[InferenceStepTrace], Dict[str, Any]]:
-        """Iteratively fires matching rules until no further facts can be inferred."""
-        fired_rule_ids: Set[str] = set()
-        trace_history: List[InferenceStepTrace] = []
-        step = 1
-
-        while True:
-            candidate_rules: List[Tuple[Rule, List[str]]] = []
-
-            # 1. Match phase: find all unfired rules whose conditions hold true
-            for rule in self.rule_base.rules:
-                if rule.rule_id in fired_rule_ids:
-                    continue
-
-                is_matched, matched_details = rule.evaluate_conditions(fact_base)
-                if is_matched:
-                    candidate_rules.append((rule, matched_details))
-
-            if not candidate_rules:
-                break  # Halt: No more rules can fire
-
-            # 2. Conflict Resolution phase: sort by specificity (number of conditions descending)
-            candidate_rules.sort(key=lambda x: len(x[0].conditions), reverse=True)
-            chosen_rule, matched_details = candidate_rules[0]
-
-            # 3. Fire phase: assert conclusions into FactBase
-            new_facts_asserted = {}
-            for conc in chosen_rule.conclusions:
-                attr = conc["attribute"]
-                val = conc["value"]
-                if fact_base.assert_fact(attr, val):
-                    new_facts_asserted[attr] = val
-
-            fired_rule_ids.add(chosen_rule.rule_id)
-            trace_history.append(
+        engine = ExpertSystemEngine(fact_store=fact_base.store, rule_store=self.rule_base.store)
+        result = engine.forward_chain()
+        rule_map = {r.rule_id: r for r in self.rule_base.rules}
+        traces: List[InferenceStepTrace] = []
+        for step in result.trace:
+            leg_rule = rule_map.get(step.rule_id)
+            if not leg_rule:
+                continue
+            new_facts = {}
+            for fid in step.derived_fact_ids:
+                for f in fact_base.store.all_facts():
+                    if f.fact_id == fid:
+                        new_facts[f.predicate] = f.obj
+                        fact_base._facts[f.predicate] = f.obj
+            traces.append(
                 InferenceStepTrace(
-                    step_number=step,
-                    rule=chosen_rule,
-                    matched_conditions=matched_details,
-                    new_facts=new_facts_asserted,
+                    step_number=step.step_number,
+                    rule=leg_rule,
+                    matched_conditions=[f"Rule {step.rule_id} fired"],
+                    new_facts=new_facts,
                 )
             )
-            step += 1
-
-        return trace_history, fact_base.to_dict()
+        return traces, fact_base.to_dict()
 
 
 class BackwardChainingEngine:
-    """Executes goal-driven backward chaining inference to prove target hypotheses."""
+    """Delegates backward chaining to canonical ExpertSystemEngine."""
 
     def __init__(self, rule_base: RuleBase):
         self.rule_base = rule_base
@@ -201,56 +192,13 @@ class BackwardChainingEngine:
     def prove_hypothesis(
         self, target_attribute: str, target_value: Any, fact_base: FactBase, depth: int = 0
     ) -> Tuple[bool, List[str]]:
-        """Recursively checks if target hypothesis is true or provable via rules."""
-        indent = "  " * depth
-        proof_log = []
-
-        # Step 1: Check if already true in active FactBase
-        if fact_base.has_fact(target_attribute, "==", target_value):
-            proof_log.append(f"{indent}✅ FACT MATCH: '{target_attribute}' is already '{target_value}' in Fact Base.")
-            return True, proof_log
-
-        # Step 2: Find candidate rules that conclude target_attribute == target_value
-        candidate_rules = []
-        for rule in self.rule_base.rules:
-            for conc in rule.conclusions:
-                if conc["attribute"].lower() == target_attribute.lower():
-                    if str(conc["value"]).lower() == str(target_value).lower():
-                        candidate_rules.append(rule)
-                        break
-
-        if not candidate_rules:
-            proof_log.append(f"{indent}❌ NO RULE CONCLUDES: '{target_attribute}' = '{target_value}'.")
-            return False, proof_log
-
-        # Step 3: Try to prove preconditions of candidate rules
-        for rule in candidate_rules:
-            proof_log.append(f"{indent}🔍 EVALUATING RULE: [{rule.rule_id}] '{rule.name}'...")
-            rule_provable = True
-            sub_logs = []
-
-            for cond in rule.conditions:
-                c_attr = cond["attribute"]
-                c_val = cond["value"]
-
-                # Recursively evaluate condition as sub-goal
-                cond_satisfied, sub_log = self.prove_hypothesis(c_attr, c_val, fact_base, depth + 1)
-                sub_logs.extend(sub_log)
-
-                if not cond_satisfied:
-                    rule_provable = False
-                    break
-
-            if rule_provable:
-                proof_log.extend(sub_logs)
-                proof_log.append(f"{indent}🎯 PROVEN: Rule [{rule.rule_id}] fired! Hypothesis '{target_attribute} = {target_value}' is TRUE.")
-                return True, proof_log
-
-        proof_log.append(f"{indent}❌ HYPOTHESIS UNPROVABLE: '{target_attribute}' = '{target_value}'.")
-        return False, proof_log
+        engine = ExpertSystemEngine(fact_store=fact_base.store, rule_store=self.rule_base.store)
+        res = engine.prove("ActiveEntity", target_attribute.strip().lower(), target_value)
+        proven = res.support_status == SupportStatus.SUPPORTED
+        log = [f"Status: {res.support_status.value} (explored={res.explored_goals})"]
+        return proven, log
 
 
-# Pre-instantiated Expert System Singleton
 rule_base = RuleBase()
 forward_engine = ForwardChainingEngine(rule_base)
 backward_engine = BackwardChainingEngine(rule_base)

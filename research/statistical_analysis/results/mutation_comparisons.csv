@@ -1,0 +1,2 @@
+n,n_proteins,grantham_auroc,proteoniq_auroc,neg_blosum62_auroc,diff_grantham_minus_proteoniq,grouped_ci95_low,grouped_ci95_high,valid_grouped_resamples
+34,8,0.7688,0.6759,0.5613,0.0929,-0.1111,0.2934,996

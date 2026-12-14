@@ -37,10 +37,17 @@ class DatabaseManager:
                     uniprot_id TEXT PRIMARY KEY,
                     symbol TEXT,
                     data_json TEXT NOT NULL,
+                    validation_status TEXT NOT NULL DEFAULT 'UNVERIFIED',
                     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
                 )
                 """
             )
+            # Idempotent migration for existing databases lacking validation_status
+            cols = [row[1] for row in cursor.execute("PRAGMA table_info(protein_cache)").fetchall()]
+            if "validation_status" not in cols:
+                cursor.execute(
+                    "ALTER TABLE protein_cache ADD COLUMN validation_status TEXT NOT NULL DEFAULT 'UNVERIFIED'"
+                )
             # Table 2: Search History
             cursor.execute(
                 """
@@ -63,33 +70,45 @@ class DatabaseManager:
             )
             conn.commit()
 
-    def get_cached_protein(self, key: str) -> Optional[Dict[str, Any]]:
-        """Retrieve protein record by UniProt ID or Gene Symbol from cache."""
+    def get_cached_protein(self, key: str, include_unverified: bool = False) -> Optional[Dict[str, Any]]:
+        """Retrieve protein record by UniProt ID or Gene Symbol from cache. Quarantines UNVERIFIED legacy records."""
         with self._get_connection() as conn:
             cursor = conn.cursor()
-            cursor.execute(
-                "SELECT data_json FROM protein_cache WHERE uniprot_id = ? OR symbol = ?",
-                (key.upper(), key.upper()),
-            )
+            if include_unverified:
+                cursor.execute(
+                    "SELECT data_json, validation_status FROM protein_cache WHERE uniprot_id = ? OR symbol = ?",
+                    (key.upper(), key.upper()),
+                )
+            else:
+                cursor.execute(
+                    "SELECT data_json, validation_status FROM protein_cache WHERE (uniprot_id = ? OR symbol = ?) AND validation_status = 'VERIFIED'",
+                    (key.upper(), key.upper()),
+                )
             row = cursor.fetchone()
             if row:
-                return json.loads(row["data_json"])
+                data = json.loads(row["data_json"])
+                data["validation"] = row["validation_status"]
+                data["availability"] = "CACHED"
+                return data
         return None
 
-    def cache_protein(self, uniprot_id: str, symbol: str, data: Dict[str, Any]) -> None:
-        """Stores or updates a protein record in the SQLite cache."""
+    def cache_protein(
+        self, uniprot_id: str, symbol: str, data: Dict[str, Any], validation_status: str = "VERIFIED"
+    ) -> None:
+        """Stores or updates a protein record in the SQLite cache with explicit validation status."""
         with self._get_connection() as conn:
             cursor = conn.cursor()
             cursor.execute(
                 """
-                INSERT INTO protein_cache (uniprot_id, symbol, data_json)
-                VALUES (?, ?, ?)
+                INSERT INTO protein_cache (uniprot_id, symbol, data_json, validation_status)
+                VALUES (?, ?, ?, ?)
                 ON CONFLICT(uniprot_id) DO UPDATE SET
                     symbol = excluded.symbol,
                     data_json = excluded.data_json,
+                    validation_status = excluded.validation_status,
                     updated_at = CURRENT_TIMESTAMP
                 """,
-                (uniprot_id.upper(), symbol.upper(), json.dumps(data)),
+                (uniprot_id.upper(), symbol.upper(), json.dumps(data), validation_status),
             )
             conn.commit()
 

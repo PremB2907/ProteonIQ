@@ -1,0 +1,2 @@
+total_verified_artifacts,integrity_errors,statistical_artifact_count,deterministic_hash,zero_new_api_calls,offline_reproduction_command
+153,0,145,022c24a784a0cc59,True,PYTHONPATH=. .venv/bin/python scripts/reproduce_research.py

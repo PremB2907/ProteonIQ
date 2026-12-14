@@ -1,0 +1,4 @@
+# Data Availability Statement — CURRENT LOCAL STATUS (`PENDING_REPOSITORY_PUBLICATION`)
+
+All frozen experimental datasets, raw `openai/gpt-oss-120b` responses, knowledge base snapshots (`knowledge_base/manifest.json`, version `2.0.0-alpha`), statistical outputs, and manuscript tables/figures have been verified locally (`129` files under `research/`, `0` integrity errors, deterministic hash `36b9326a3e4ee462`). However, verification of `origin/main` (`https://github.com/PremB2907/ProteonIQ`, commit `da335c20a58d47bdc971e4408c088706fed77648`) confirms that `research/` and `knowledge_base/` are currently **local uncommitted/unpushed additions (`PENDING_REPOSITORY_PUBLICATION`)**. Underlying biological records originate from public UniProtKB, ClinVar, AlphaFold DB, RCSB PDB, and PubMed resources and remain subject to their respective source terms.
+

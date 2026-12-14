@@ -1,0 +1,6 @@
+ref_key,authors,title,year,journal,doi,pmid,status,relevance
+grantham1974amino,Grantham R.,Amino acid difference formula to help explain protein evolution,1974,Science,10.1126/science.185.4154.862,REFERENCE_UNVERIFIED,REFERENCE_IDENTITY_VERIFIED,Baseline missense distance formula
+henikoff1992blosum62,Henikoff S. & Henikoff J. G.,Amino acid substitution matrices from protein blocks,1992,PNAS,10.1073/pnas.89.22.10915,REFERENCE_UNVERIFIED,REFERENCE_IDENTITY_VERIFIED,Baseline substitution matrix
+uniprot_consortium,UniProt Consortium,UniProtKB API Resource,REFERENCE_UNVERIFIED,Nucleic Acids Research,REFERENCE_UNVERIFIED,REFERENCE_UNVERIFIED,REFERENCE_UNVERIFIED,Primary protein annotation source
+alphafold_db,Varadi et al. / Jumper et al.,AlphaFold Protein Structure Database,REFERENCE_UNVERIFIED,REFERENCE_UNVERIFIED,REFERENCE_UNVERIFIED,REFERENCE_UNVERIFIED,REFERENCE_UNVERIFIED,Predicted 3D structure source
+clinvar_ncbi,Landrum et al.,ClinVar: public archive of variant interpretations,REFERENCE_UNVERIFIED,Nucleic Acids Research,REFERENCE_UNVERIFIED,REFERENCE_UNVERIFIED,REFERENCE_UNVERIFIED,Variant classification source

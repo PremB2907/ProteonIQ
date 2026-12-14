@@ -1,0 +1,6 @@
+n_rules,derived_facts,duration_ms,implementation
+10,10,0.927,optimized_indexed_canonical
+25,25,7.007,optimized_indexed_canonical
+50,50,43.398,optimized_indexed_canonical
+100,100,306.811,optimized_indexed_canonical
+250,250,4442.258,optimized_indexed_canonical

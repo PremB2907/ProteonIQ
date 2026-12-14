@@ -1,0 +1,2 @@
+retrieval_type,corpus_size,n_queries,precision_at_5,recall_at_10,mrr,annotation_provenance,status
+Lexical (BM25/Token-Overlap),49,5,0.8,0.8178,1.0,developer_annotated_by_source_query,EXPLORATORY

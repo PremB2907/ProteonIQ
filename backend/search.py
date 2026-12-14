@@ -97,8 +97,27 @@ class SearchCoordinator:
             uniprot_data = uniprot_client.search_by_query(clean_query)
 
         if not uniprot_data:
-            # Fallback search by query string
             uniprot_data = uniprot_client.search_by_query(clean_query)
+
+        if not uniprot_data:
+            return ProteinProfile(
+                uniprot_id="UNAVAILABLE",
+                symbol=clean_query,
+                name="Protein data unavailable",
+                gene=clean_query,
+                organism="Unknown",
+                sequence="",
+                sequence_length=0,
+                subcellular_location="Unavailable",
+                biological_function="UniProt provider unavailable or no matching protein found.",
+                disease_associations=[],
+                pdb_id="",
+                pdb_url="",
+                plddt_scores=[],
+                af_metrics={"mean_plddt": None, "very_high_pct": None, "confident_pct": None, "low_pct": None, "very_low_pct": None, "num_residues": 0},
+                literature=[],
+                source="UNAVAILABLE",
+            )
 
         uniprot_id = uniprot_data["uniprot_id"]
         symbol = uniprot_data["symbol"]
@@ -121,10 +140,10 @@ class SearchCoordinator:
             subcellular_location=uniprot_data["subcellular_location"],
             biological_function=uniprot_data["biological_function"],
             disease_associations=uniprot_data.get("disease_associations", []),
-            pdb_id=af_data["pdb_id"],
-            pdb_url=af_data["pdb_url"],
-            plddt_scores=af_data["plddt_scores"],
-            af_metrics=af_data["metrics"],
+            pdb_id=af_data.get("pdb_id") or "",
+            pdb_url=af_data.get("pdb_url") or "",
+            plddt_scores=af_data.get("plddt_scores", []),
+            af_metrics=af_data.get("metrics", {}),
             literature=literature,
             source="UniProt + AlphaFold + PubMed Integrated Engine",
         )

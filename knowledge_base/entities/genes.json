@@ -1,0 +1,146 @@
+[
+  {
+    "gene_id": "HGNC:TP53",
+    "symbol": "TP53",
+    "organism": "Homo sapiens",
+    "taxon_id": 9606,
+    "associated_proteins": [
+      "P04637"
+    ]
+  },
+  {
+    "gene_id": "HGNC:BRCA1",
+    "symbol": "BRCA1",
+    "organism": "Homo sapiens",
+    "taxon_id": 9606,
+    "associated_proteins": [
+      "P38398"
+    ]
+  },
+  {
+    "gene_id": "HGNC:BRCA2",
+    "symbol": "BRCA2",
+    "organism": "Homo sapiens",
+    "taxon_id": 9606,
+    "associated_proteins": [
+      "P51587"
+    ]
+  },
+  {
+    "gene_id": "HGNC:EGFR",
+    "symbol": "EGFR",
+    "organism": "Homo sapiens",
+    "taxon_id": 9606,
+    "associated_proteins": [
+      "P00533"
+    ]
+  },
+  {
+    "gene_id": "HGNC:KRAS",
+    "symbol": "KRAS",
+    "organism": "Homo sapiens",
+    "taxon_id": 9606,
+    "associated_proteins": [
+      "P01116"
+    ]
+  },
+  {
+    "gene_id": "HGNC:BRAF",
+    "symbol": "BRAF",
+    "organism": "Homo sapiens",
+    "taxon_id": 9606,
+    "associated_proteins": [
+      "P15056"
+    ]
+  },
+  {
+    "gene_id": "HGNC:PTEN",
+    "symbol": "PTEN",
+    "organism": "Homo sapiens",
+    "taxon_id": 9606,
+    "associated_proteins": [
+      "P60484"
+    ]
+  },
+  {
+    "gene_id": "HGNC:CFTR",
+    "symbol": "CFTR",
+    "organism": "Homo sapiens",
+    "taxon_id": 9606,
+    "associated_proteins": [
+      "P13569"
+    ]
+  },
+  {
+    "gene_id": "HGNC:ACE2",
+    "symbol": "ACE2",
+    "organism": "Homo sapiens",
+    "taxon_id": 9606,
+    "associated_proteins": [
+      "Q9BYF1"
+    ]
+  },
+  {
+    "gene_id": "HGNC:INS",
+    "symbol": "INS",
+    "organism": "Homo sapiens",
+    "taxon_id": 9606,
+    "associated_proteins": [
+      "P01308"
+    ]
+  },
+  {
+    "gene_id": "HGNC:APP",
+    "symbol": "APP",
+    "organism": "Homo sapiens",
+    "taxon_id": 9606,
+    "associated_proteins": [
+      "P05067"
+    ]
+  },
+  {
+    "gene_id": "HGNC:TNF",
+    "symbol": "TNF",
+    "organism": "Homo sapiens",
+    "taxon_id": 9606,
+    "associated_proteins": [
+      "P01375"
+    ]
+  },
+  {
+    "gene_id": "HGNC:SOD1",
+    "symbol": "SOD1",
+    "organism": "Homo sapiens",
+    "taxon_id": 9606,
+    "associated_proteins": [
+      "P00441"
+    ]
+  },
+  {
+    "gene_id": "HGNC:LDLR",
+    "symbol": "LDLR",
+    "organism": "Homo sapiens",
+    "taxon_id": 9606,
+    "associated_proteins": [
+      "P01130"
+    ]
+  },
+  {
+    "gene_id": "HGNC:HBB",
+    "symbol": "HBB",
+    "organism": "Homo sapiens",
+    "taxon_id": 9606,
+    "associated_proteins": [
+      "P68871"
+    ]
+  },
+  {
+    "gene_id": "HGNC:ATM",
+    "symbol": "ATM",
+    "organism": "Homo sapiens",
+    "taxon_id": 9606,
+    "associated_proteins": [
+      "Q13315"
+    ]
+  }
+]

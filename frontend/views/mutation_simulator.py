@@ -3,6 +3,7 @@ ProteonIQ - In-Silico 3D Mutation Impact Simulator View
 """
 
 import streamlit as st
+from backend.app_services import get_variant_service
 from backend.mutation_engine import MutationSimulatorEngine, AMINO_ACID_PROPERTIES, KNOWN_HOTSPOTS
 from backend.llm import UnifiedLLMClient
 from frontend.components.protein_viewer import render_3dmol_viewer
@@ -114,15 +115,19 @@ def render_mutation_simulator_page() -> None:
         )
 
         sim_results = MutationSimulatorEngine.simulate_mutation(selected_protein, int(position), wt_aa, mut_aa)
+        if not sim_results.get("valid", True):
+            st.error(sim_results.get("error", "Invalid mutation input."))
+            return
+        var_res = get_variant_service().analyze_substitution(selected_protein, int(position), wt_aa, mut_aa)
 
         # Display Quantitative Metrics
         m1, m2, m3 = st.columns(3)
         with m1:
-            st.metric("Predicted ΔΔG", f"{sim_results['predicted_ddg']} kcal/mol", delta="Destabilizing" if sim_results['predicted_ddg'] > 1.0 else "Stable")
+            st.metric("Physicochemical Change Score", f"{sim_results['physicochemical_change_score']} (dimensionless)")
         with m2:
-            st.metric("Hydrophobic Δ", f"{sim_results['hydrophobicity_delta']}", delta="Hydrophilic Shift" if sim_results['hydrophobicity_delta'] < 0 else "Hydrophobic Shift")
+            st.metric("Grantham Distance", f"{var_res.grantham_distance}" if var_res.grantham_distance is not None else "N/A")
         with m3:
-            st.metric("Steric Clash Index", f"{sim_results['steric_clash_index']} / 100")
+            st.metric("BLOSUM62 Score", f"{var_res.blosum62_score}" if var_res.blosum62_score is not None else "N/A")
 
         st.markdown(
             f"""
@@ -155,7 +160,7 @@ def render_mutation_simulator_page() -> None:
             Variant: {wt_aa}{position}{mut_aa}
             WT Amino Acid: {wt_name} (Charge: {sim_results['wt_amino_acid']['charge']}, Hydrophobicity: {sim_results['wt_amino_acid']['hydrophobicity']})
             MUT Amino Acid: {mut_name} (Charge: {sim_results['mut_amino_acid']['charge']}, Hydrophobicity: {sim_results['mut_amino_acid']['hydrophobicity']})
-            Predicted ΔΔG: {sim_results['predicted_ddg']} kcal/mol
+            Physicochemical Change Score (uncalibrated, dimensionless): {sim_results['physicochemical_change_score']}
             Classification: {sim_results['classification']}
             """
             explanation = llm_client.ask_agent(

@@ -16,6 +16,7 @@ def get_network_url() -> str:
 
 PAGE_OPTIONS = {
     "Home": "🏠 Home",
+    "Research Benchmarks": "📊 Research Benchmarks",
     "Protein Analysis": "🧬 Protein Analysis",
     "Mutation Simulator": "⚡ Mutation Simulator",
     "Drug Docking": "💊 Drug Docking",

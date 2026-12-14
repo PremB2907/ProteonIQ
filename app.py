@@ -16,6 +16,7 @@ st.set_page_config(
 from frontend.theme import inject_custom_css
 from frontend.components.sidebar import render_sidebar
 from frontend.views.home import render_home_page
+from frontend.views.research_benchmarks import render_research_benchmarks_page
 from frontend.views.protein_analysis import render_protein_analysis_page
 from frontend.views.mutation_simulator import render_mutation_simulator_page
 from frontend.views.drug_docking import render_drug_docking_page
@@ -40,6 +41,8 @@ def main() -> None:
     # 3. Page Router
     if current_page == "Home":
         render_home_page()
+    elif current_page == "Research Benchmarks":
+        render_research_benchmarks_page()
     elif current_page == "Protein Analysis":
         render_protein_analysis_page()
     elif current_page == "Mutation Simulator":

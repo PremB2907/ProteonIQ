@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="360" viewBox="0 0 820 360">
+<rect width="820" height="360" fill="#FFFFFF"/>
+<text x="410.0" y="28.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle">Figure 4. Development Variant Sequence Mapping Outcomes (N=160 Total ClinVar Variants)</text>
+<text x="210.0" y="97.0" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" fill="#0F172A" text-anchor="end">VERIFIED</text>
+<rect x="220.0" y="75.0" width="188.5" height="36.0" rx="3.0" fill="#16A34A" stroke="#16A34A" stroke-width="1.2"/>
+<text x="416.5" y="97.0" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#0F172A" text-anchor="start">58 / 160 (36.25%)</text>
+<text x="210.0" y="159.0" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" fill="#0F172A" text-anchor="end">REFERENCE_MISMATCH</text>
+<rect x="220.0" y="137.0" width="6.5" height="36.0" rx="3.0" fill="#DC2626" stroke="#DC2626" stroke-width="1.2"/>
+<text x="234.5" y="159.0" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#0F172A" text-anchor="start">2 / 160 (1.25%)</text>
+<text x="210.0" y="221.0" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" fill="#0F172A" text-anchor="end">UNSUPPORTED_CONSEQUENCE</text>
+<rect x="220.0" y="199.0" width="22.8" height="36.0" rx="3.0" fill="#D97706" stroke="#D97706" stroke-width="1.2"/>
+<text x="250.8" y="221.0" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#0F172A" text-anchor="start">7 / 160 (4.38%)</text>
+<text x="210.0" y="283.0" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" fill="#0F172A" text-anchor="end">INSUFFICIENT_METADATA</text>
+<rect x="220.0" y="261.0" width="302.2" height="36.0" rx="3.0" fill="#64748B" stroke="#64748B" stroke-width="1.2"/>
+<text x="530.2" y="283.0" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#0F172A" text-anchor="start">93 / 160 (58.12%)</text>
+<text x="410.0" y="335.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="middle">Overall coverage = 58/160 (36.25%); missense-eligible subset = 58/60 (96.67%).</text>
+</svg>

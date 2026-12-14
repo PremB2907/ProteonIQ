@@ -1,0 +1,4 @@
+comparison,n,improved_b,worsened_c,mcnemar_p_unadj,holm_adjusted_p
+G1_vs_G0,20,3,0,0.25,0.5
+G2_vs_G1,20,2,1,1.0,1.0
+G2_vs_G0,20,4,0,0.125,0.375

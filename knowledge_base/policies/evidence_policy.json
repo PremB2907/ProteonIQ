@@ -1,0 +1,15 @@
+{
+  "policy_version": "1.0.0",
+  "aggregation_mode": "categorical_rule_based",
+  "allow_arbitrary_weighted_scores": false,
+  "required_evidence_fields": ["evidence_id", "subject", "predicate", "obj", "source_provider"],
+  "abstention_conditions": [
+    "no_applicable_evidence",
+    "all_mappings_unverified",
+    "incomplete_reasoning_without_support"
+  ],
+  "limitations": [
+    "Categorical evidence evaluation is not a calibrated probability model."
+  ]
+}
+

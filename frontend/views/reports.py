@@ -3,11 +3,13 @@ ProteonIQ - Academic PDF Report Generator View Component
 """
 
 import streamlit as st
+from backend.export_sanitizer import build_provenance_json_export, export_sanitized_csv
 from backend.report_generator import pdf_report_generator
 from backend.search import search_coordinator
 from backend.expert_system import FactBase, forward_engine
 from backend.pubmed import pubmed_client
 from frontend.components.disclaimer import render_disclaimer
+from frontend.components.research_artifacts import get_research_snapshot
 
 
 def render_reports_page() -> None:
@@ -40,6 +42,7 @@ def render_reports_page() -> None:
     if "report_protein_select" not in st.session_state:
         st.session_state["report_protein_select"] = "TP53"
 
+    col1, col2 = st.columns(2)
     with col1:
         target_protein = st.selectbox(
             "Select Target Protein for Report",
@@ -103,3 +106,48 @@ def render_reports_page() -> None:
             mime="application/pdf",
             width="stretch",
         )
+
+        snapshot = get_research_snapshot()
+        kb_version = str((snapshot.get("kb_manifest") or {}).get("version") or "unavailable")
+        repro_hash = str((snapshot.get("stats_manifest") or {}).get("deterministic_hash") or "unavailable")
+        json_export = build_provenance_json_export(
+            payload={
+                "report_title": report_title,
+                "profile": profile.to_dict(),
+                "inferred_facts": inferred_facts,
+                "fired_rules": fired_rules,
+                "literature_count": len(literature) if isinstance(literature, list) else 0,
+            },
+            provenance={
+                "kb_version": kb_version,
+                "reproducibility_hash": repro_hash,
+                "uniprot_id": profile.uniprot_id,
+                "offline_mode": bool(st.session_state.get("offline_mode", False)),
+            },
+        )
+        csv_export = export_sanitized_csv(
+            rows=[
+                {
+                    "symbol": profile.symbol,
+                    "uniprot_id": profile.uniprot_id,
+                    "gene": profile.gene,
+                    "fired_rules_count": len(fired_rules),
+                    "inferred_facts": str(inferred_facts),
+                }
+            ]
+        )
+        ex_c1, ex_c2 = st.columns(2)
+        with ex_c1:
+            st.download_button(
+                label=f"📥 Download {target_protein}_Provenance.json",
+                data=json_export,
+                file_name=f"{target_protein}_Provenance.json",
+                mime="application/json",
+            )
+        with ex_c2:
+            st.download_button(
+                label=f"📥 Download {target_protein}_Summary.csv",
+                data=csv_export,
+                file_name=f"{target_protein}_Summary.csv",
+                mime="text/csv",
+            )

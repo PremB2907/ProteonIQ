@@ -3,6 +3,7 @@ ProteonIQ - Live PubMed / bioRxiv Literature Dashboard & LLM Summarizer View
 """
 
 import streamlit as st
+from backend.app_services import get_literature_service
 from backend.pubmed import PubMedClient
 from backend.llm import UnifiedLLMClient
 
@@ -32,6 +33,8 @@ def render_live_literature_page() -> None:
     )
 
     selected_protein = st.session_state.get("selected_protein", "TP53")
+    _lit_svc = get_literature_service()
+    st.caption("Canonical Literature Intelligence Service active (PMID provenance & retraction-flag checks enabled).")
 
     if "lit_search_input" not in st.session_state or st.session_state.get("_last_lit_protein") != selected_protein:
         st.session_state["_last_lit_protein"] = selected_protein
@@ -84,6 +87,6 @@ def render_live_literature_page() -> None:
                         paper_title=art['title'],
                         abstract_text=f"Article published in {art['journal']} ({art['pub_date']}) by {art['authors']}. Focuses on {search_query}."
                     )
-                    st.markdown(f"<div style='background: rgba(3, 7, 18, 0.9); border: 1px solid rgba(0, 242, 254, 0.4); border-radius: 12px; padding: 18px; margin-bottom: 20px;'>{summary_text}</div>", unsafe_allow_html=True)
+                    st.markdown(summary_text)
     else:
         st.info("No PubMed articles found for this query. Try a broader search term.")

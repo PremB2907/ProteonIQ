@@ -1,0 +1,12 @@
+{
+  "project_name": "ProteonIQ",
+  "proposed_version": "2.0.0-alpha",
+  "remote_commit": "da335c20a58d47bdc971e4408c088706fed77648",
+  "deterministic_hash": "0b880531be0925b3",
+  "python_version": "3.11.18",
+  "os": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "license_status": "NO_LICENSE_FILE",
+  "author_confirmation_status": "AUTHOR_CONFIRMATION_REQUIRED",
+  "total_classified_files": 478,
+  "zero_new_llm_calls": true
+}

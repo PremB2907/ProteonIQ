@@ -3,7 +3,9 @@ ProteonIQ - Dynamic AI Agent Chatbot & Multi-Persona Assistant View Component
 """
 
 import streamlit as st
+from backend.app_services import get_rag_pipeline
 from backend.llm import llm_client, PERSONA_PROMPTS
+from backend.rag import AblationCondition
 from backend.search import search_coordinator
 from frontend.components.disclaimer import render_disclaimer
 
@@ -27,6 +29,10 @@ def render_llm_assistant_page() -> None:
     )
 
     profile = search_coordinator.search(selected_protein)
+    rag_res = get_rag_pipeline().run(selected_protein, ablation=AblationCondition.A3_NO_LLM)
+    with st.expander("Evidence-Grounded RAG Context (Canonical Pipeline)", expanded=False):
+        st.caption(f"Corpus citations: {len(rag_res.citations)} | Abstained: {rag_res.abstained}")
+        st.text(rag_res.answer)
 
     context_text = f"""
     Symbol: {profile.symbol}
@@ -55,7 +61,7 @@ def render_llm_assistant_page() -> None:
 
     with col_key:
         with st.expander("🔑 API Key Settings (Groq / Gemini)"):
-            user_key = st.text_input("Enter Groq (gsk_...) or Gemini (AIzaSy...) Key", value=llm_client.api_key, type="password", placeholder="gsk_... or AIzaSy...")
+            user_key = st.text_input("Enter Groq (gsk_...) or Gemini (AIzaSy...) Key", value="", type="password", placeholder="gsk_... or AIzaSy...")
             if user_key:
                 llm_client.api_key = user_key
                 st.success("API key updated!")

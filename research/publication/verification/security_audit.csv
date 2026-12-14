@@ -1,0 +1,7 @@
+check_name,status,evidence
+Redacted Secret Scan,PASS,SECRET_HITS = 0 across tracked & untracked candidate files
+.gitignore Protection,PASS,Excludes .env .env.* .venv/ __pycache__/ .pytest_cache/ .streamlit/secrets.toml reports/*.pdf
+CSV Formula Injection,PASS,backend/export_sanitizer.py neutralizes = + - @ \t \r (tested in test_phase17_frontend.py)
+HTTP & Offline Boundary,PASS,SafeHTTPClient enforces allowlisted hosts/timeouts; test_offline_network_isolation_reproduction passes
+Clean Environment Install,CLEAN_INSTALLATION_NOT_VERIFIED,Verified in existing .venv (Python 3.11.18); fresh venv not built offline
+
